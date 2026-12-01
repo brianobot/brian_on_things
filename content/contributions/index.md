@@ -2,7 +2,7 @@
 title = "Contributions"
 description = "Merged pull requests by Brian Obot to other people's projects: a Rust UI component registry, a typed Rust SDK for Polymarket, Bevy games, and more."
 template = "contributions.html"
-updated = 2026-11-17
+updated = 2026-12-01
 
 [extra]
 toc = true
@@ -39,6 +39,16 @@ prs = [
 id = "collaborations"
 category = "Collaborations"
 blurb = "Projects I built alongside friends and other engineers."
+
+[[extra.groups.projects]]
+repo = "danielAsaboro/afterlist"
+description = "Turns a family's own photos into a room-by-room insurance claim list, read on-device with Firebase AI Logic hybrid inference."
+language = "TypeScript"
+more = 1
+prs = [
+  { number = 2, title = "Cloud scan with per-batch consent, on-device search, Wi-Fi device linking", date = 2026-11-29 },
+  { number = 1, title = "Firebase hybrid cloud setup and docs", date = 2026-11-25 },
+]
 
 [[extra.groups.projects]]
 repo = "Rwinkah/poly-rc"
