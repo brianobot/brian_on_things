@@ -5,8 +5,92 @@
     <link rel="self" type="application/atom+xml" href="https://brianobot.tech/atom.xml"/>
     <link rel="alternate" type="text/html" href="https://brianobot.tech"/>
     <generator uri="https://www.getzola.org/">Zola</generator>
-    <updated>2026-11-23T00:00:00+00:00</updated>
+    <updated>2026-12-01T00:00:00+00:00</updated>
     <id>https://brianobot.tech/atom.xml</id>
+    <entry xml:lang="en">
+        <title>Advent of Code Day One - 2026</title>
+        <published>2026-12-01T00:00:00+00:00</published>
+        <updated>2026-12-01T00:00:00+00:00</updated>
+        
+        <author>
+          <name>Brian Obot</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://brianobot.tech/blog/advent-of-code-2026-day-one/"/>
+        <id>https://brianobot.tech/blog/advent-of-code-2026-day-one/</id>
+        
+        <content type="html" xml:base="https://brianobot.tech/blog/advent-of-code-2026-day-one/">&lt;h2 id=&quot;introduction&quot;&gt;Introduction&lt;/h2&gt;
+&lt;p&gt;This post is part of my &lt;a href=&quot;https://brianobot.tech/blog/advent-of-code-2026/&quot;&gt;Advent of Code 2026 series&lt;/a&gt;. Before committing to this article, I hope you, the reader, have solved or attempted the &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://adventofcode.com/2026/day/1&quot;&gt;puzzle&lt;/a&gt; and are using this article as additional learning material to see how I went about solving mine. Whatever the case, Happy New Month 🎉&lt;/p&gt;
+&lt;p&gt;I can&#39;t help but express how much child-like excitement I got reading the prose for the first puzzle. The writing style and
+choice of words do a lot towards setting the tone for the season and the puzzle&#39;s setting. Thingamabobs and Thingamajobs were new words for me!&lt;/p&gt;
+&lt;h2 id=&quot;the-puzzle-in-plain-words&quot;&gt;The puzzle - In plain words&lt;/h2&gt;
+&lt;p&gt;The goal of the puzzle is to find the 3 most common numbers (IDs) in a list of numbers and multiply them together for part 1, then do the same thing for the 3 least common numbers for part 2.&lt;/p&gt;
+&lt;p&gt;Example:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-l-code z-d-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;1&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;5&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;4&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;3&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;1&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;7&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;2&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;5&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;1&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;3&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;From the list of numbers above, the most common numbers are &lt;code&gt;1&lt;/code&gt;, &lt;code&gt;5&lt;/code&gt; and &lt;code&gt;3&lt;/code&gt;, appearing 3, 2 and 2 times respectively, so their product is 1 × 5 × 3 = &lt;strong&gt;15&lt;/strong&gt;. The least common numbers are &lt;code&gt;4&lt;/code&gt;, &lt;code&gt;7&lt;/code&gt; and &lt;code&gt;2&lt;/code&gt;, appearing once each, so their product is 4 × 7 × 2 = &lt;strong&gt;56&lt;/strong&gt;. The puzzle provides a very long list of numbers, and the goal is the same, but now with programming logic.&lt;/p&gt;
+&lt;p&gt;What if two numbers are tied for 3rd place? The puzzle doesn&#39;t say how to break a tie, because its answer only makes sense when the top 3 is clear-cut. In the puzzle&#39;s own example, the counts are 6, 5, 4 and then 3, so there&#39;s a clear gap after 3rd place. My example works the same way: &lt;code&gt;1&lt;/code&gt;, &lt;code&gt;5&lt;/code&gt; and &lt;code&gt;3&lt;/code&gt; are the only numbers that appear more than once, and exactly three numbers appear only once.&lt;/p&gt;
+&lt;h2 id=&quot;the-solution-in-pseudocode&quot;&gt;The solution: In pseudocode&lt;/h2&gt;
+&lt;p&gt;I structure my solution scripts so that they read from a file that contains the input and then perform the analysis on that input.&lt;/p&gt;
+&lt;h3 id=&quot;step-1-read-input-from-a-file&quot;&gt;Step 1: Read input from a file&lt;/h3&gt;
+&lt;p&gt;Here is a cut section of the input for the puzzle:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-l-code z-d-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;213&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;317&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;772&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;444&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;...more lines of IDs&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;For step one, I read that input into a list of numbers. Notice that by default, values from a file are read as strings in most programming languages, so this is the step to do data cleaning and convert the IDs to integer values.&lt;/p&gt;
+&lt;h3 id=&quot;step-2-implement-a-function-that-returns-the-3-most-common-items-from-a-collection&quot;&gt;Step 2: Implement a function that returns the 3 most common items from a collection&lt;/h3&gt;
+&lt;h4 id=&quot;built-in-utility&quot;&gt;Built-in utility&lt;/h4&gt;
+&lt;p&gt;Most programming languages provide some utility that takes in a collection of items and returns a data structure that describes the
+count of each element in the original collection. For Python, there is the &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://docs.python.org/3/library/collections.html#collections.Counter&quot;&gt;&lt;code&gt;Counter&lt;/code&gt;&lt;/a&gt; class from the &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://docs.python.org/3/library/collections.html&quot;&gt;&lt;code&gt;collections&lt;/code&gt;&lt;/a&gt; module, which does exactly this for you. It even has a &lt;code&gt;most_common()&lt;/code&gt; method that returns the elements sorted by count, which covers Step 3 as well:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-l-code z-d-code&quot; &gt;&lt;code data-lang=&quot;python&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt;from&lt;/span&gt;&lt;span&gt; collections&lt;/span&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt; import&lt;/span&gt;&lt;span&gt; Counter&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;counts&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-5&quot;&gt; =&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt; Counter&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-4&quot;&gt;(&lt;/span&gt;&lt;span&gt;ids&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-4&quot;&gt;)&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;top_three&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-5&quot;&gt; =&lt;/span&gt;&lt;span&gt; counts&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-4&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;most_common&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-4&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;z-l-16 z-d-16&quot;&gt;3&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-4&quot;&gt;)&lt;/span&gt;&lt;span class=&quot;z-l-8 z-l-i z-d-4 z-d-i&quot;&gt;            #&lt;/span&gt;&lt;span class=&quot;z-l-8 z-l-i z-d-4 z-d-i&quot;&gt; [(1, 3), (5, 2), (3, 2)]&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;bottom_three&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-5&quot;&gt; =&lt;/span&gt;&lt;span&gt; counts&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-4&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;most_common&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-4&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-4&quot;&gt;)&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-4&quot;&gt;[&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-4&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-5&quot;&gt;-&lt;/span&gt;&lt;span class=&quot;z-l-16 z-d-16&quot;&gt;4&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-4&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-5&quot;&gt;-&lt;/span&gt;&lt;span class=&quot;z-l-16 z-d-16&quot;&gt;1&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-4&quot;&gt;]&lt;/span&gt;&lt;span class=&quot;z-l-8 z-l-i z-d-4 z-d-i&quot;&gt;  #&lt;/span&gt;&lt;span class=&quot;z-l-8 z-l-i z-d-4 z-d-i&quot;&gt; the 3 least common&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;For the programming languages that do not have a ready-made utility, it is straightforward to implement this logic yourself, which is the route I took for my solution in Rust.&lt;/p&gt;
+&lt;h4 id=&quot;custom-implementation&quot;&gt;Custom implementation&lt;/h4&gt;
+&lt;p&gt;Given a collection of numbers, the most straightforward way to count the number of times each number appears is to loop over the collection and use a hashmap or dictionary to keep track of the count, with the number as the key and the count as the value. On the first encounter of a number, you add it to the hashmap, set its value to 0, and then increment by 1.&lt;/p&gt;
+&lt;p&gt;Pseudocode implementation:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-l-code z-d-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;collection = collection_from_step_one()&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;hashmap = new empty_HashMap()&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;for each_element in collection&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    if each_element is not a key in hashmap already:&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;       add each_element to the hashmap and set its value to 0&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    increment the count (value) for each_element key in the hashmap&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;At the end of this process, the hashmap should contain all the elements from the input collection as keys, and their values would be the number of times each element appeared in the collection.&lt;/p&gt;
+&lt;p&gt;Our example list would produce this table:&lt;/p&gt;
+&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Key&lt;/th&gt;&lt;th&gt;Count&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;
+&lt;tr&gt;&lt;td&gt;1&lt;/td&gt;&lt;td&gt;3&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;5&lt;/td&gt;&lt;td&gt;2&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;4&lt;/td&gt;&lt;td&gt;1&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;3&lt;/td&gt;&lt;td&gt;2&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;7&lt;/td&gt;&lt;td&gt;1&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;2&lt;/td&gt;&lt;td&gt;1&lt;/td&gt;&lt;/tr&gt;
+&lt;/tbody&gt;&lt;/table&gt;
+&lt;h3 id=&quot;step-3-sort-the-entries-and-return-the-top-or-bottom-3&quot;&gt;Step 3: Sort the entries and return the top or bottom 3&lt;/h3&gt;
+&lt;p&gt;A hashmap has no order of its own, so take its key/count pairs, sort them by count, and return the top 3 or bottom 3 keys for the next and final step.&lt;/p&gt;
+&lt;p&gt;One gotcha in Rust: &lt;code&gt;HashMap&lt;/code&gt; iterates in a random order that changes from run to run. If two numbers ever did tie at the cutoff and you sorted by count alone, your answer could change between runs. Adding a tie-breaker on the key makes the sort deterministic:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-l-code z-d-code&quot; &gt;&lt;code data-lang=&quot;rust&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt;let&lt;/span&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt; mut&lt;/span&gt;&lt;span&gt; entries&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-5&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-13 z-l-i z-d-15 z-d-i&quot;&gt; Vec&lt;/span&gt;&lt;span class=&quot;z-l-1 z-d-3&quot;&gt;&amp;lt;&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-4&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt;u64&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-4&quot;&gt;,&lt;/span&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt; u64&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-4&quot;&gt;)&lt;/span&gt;&lt;span class=&quot;z-l-1 z-d-3&quot;&gt;&amp;gt;&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-5&quot;&gt; =&lt;/span&gt;&lt;span&gt; counts&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-5&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt;into_iter&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-4&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-4&quot;&gt;)&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-5&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt;collect&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-4&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-4&quot;&gt;)&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-4&quot;&gt;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-8 z-l-i z-d-4 z-d-i&quot;&gt;//&lt;/span&gt;&lt;span class=&quot;z-l-8 z-l-i z-d-4 z-d-i&quot;&gt; highest count first; equal counts fall back to the smaller ID&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;entries&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-5&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt;sort_by&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-4&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-5&quot;&gt;|&lt;/span&gt;&lt;span&gt;a&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-4&quot;&gt;,&lt;/span&gt;&lt;span&gt; b&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-5&quot;&gt;|&lt;/span&gt;&lt;span&gt; b&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-5&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;z-l-16 z-d-16&quot;&gt;1&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-4&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt;cmp&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-4&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-5&quot;&gt;&amp;amp;&lt;/span&gt;&lt;span&gt;a&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-5&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;z-l-16 z-d-16&quot;&gt;1&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-4&quot;&gt;)&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-5&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt;then&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-4&quot;&gt;(&lt;/span&gt;&lt;span&gt;a&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-5&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;z-l-16 z-d-16&quot;&gt;0&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-4&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt;cmp&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-4&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-5&quot;&gt;&amp;amp;&lt;/span&gt;&lt;span&gt;b&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-5&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;z-l-16 z-d-16&quot;&gt;0&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-4&quot;&gt;)&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-4&quot;&gt;)&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-4&quot;&gt;)&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-4&quot;&gt;;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h3 id=&quot;step-4-compute-the-product&quot;&gt;Step 4: Compute the product&lt;/h3&gt;
+&lt;p&gt;For the final step, calculate and return the product of the elements from the previous step. In my own implementation, I avoided a loop at this stage and went with a functional programming approach, reducing the list of the top or bottom 3 elements to a single value. In Python that is &lt;code&gt;math.prod(n for n, _ in top_three)&lt;/code&gt;, and in Rust it is &lt;code&gt;top_three.iter().product::&amp;lt;u64&amp;gt;()&lt;/code&gt;.&lt;/p&gt;
+&lt;h2 id=&quot;conclusion&quot;&gt;Conclusion&lt;/h2&gt;
+&lt;p&gt;It&#39;s another Advent of Code season and it&#39;s the Christmas season, so I am excited. The puzzle for the first day is, unsurprisingly, very easy and straightforward. I look forward to solving those of the coming days with the same excitement and passion. I did revisit a few concepts I had not used in a while. If you want to see my actual code implementation, it is available &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://github.com/brianobot/advent-of-code-solutions/tree/master/_2026&quot;&gt;here&lt;/a&gt; on GitHub.&lt;/p&gt;
+&lt;p&gt;Happy New Month once again 🎉✨&lt;/p&gt;
+</content>
+        
+    </entry>
     <entry xml:lang="en">
         <title>My Plans for Advent of Code - 2026</title>
         <published>2026-11-23T00:00:00+00:00</published>

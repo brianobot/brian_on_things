@@ -395,11 +395,12 @@ main { width: 100%; flex: 1 0 auto; }
 .avatar-story {
 	position: relative;
 	display: block;
-	padding: 0.3rem;
+	padding: 0.2rem;
 	border: 0;
 	border-radius: 9999px;
 	cursor: pointer;
-	background: conic-gradient(from 210deg, #feda75, #fa7e1e, #d62976, #962fbf, #4f5bd5, #d62976, #feda75);
+	/* muted take on the Instagram gradient: an accent, not a neon halo */
+	background: conic-gradient(from 210deg, #f2d48a, #ee9a62, #cf6390, #9a66bd, #6f7bcf, #cf6390, #f2d48a);
 	transition: transform 0.2s ease;
 }
 
@@ -423,16 +424,16 @@ main { width: 100%; flex: 1 0 auto; }
 		position: absolute;
 		inset: -0.25rem;
 		border-radius: inherit;
-		border: 2px solid #d62976;
+		border: 1px solid #cf6390;
 		opacity: 0;
-		animation: story-pulse 2.6s ease-out 1s 3;
+		animation: story-pulse 2.6s ease-out 1s 2;
 		pointer-events: none;
 	}
 }
 
 @keyframes story-pulse {
-	0% { opacity: 0.6; transform: scale(1); }
-	100% { opacity: 0; transform: scale(1.12); }
+	0% { opacity: 0.35; transform: scale(1); }
+	100% { opacity: 0; transform: scale(1.06); }
 }
 
 html:has(.story-viewer[open]) { overflow: hidden; }
@@ -582,11 +583,60 @@ html:has(.story-viewer[open]) { overflow: hidden; }
 	height: 100%;
 }
 
+.story-media { position: relative; }
+
 .story-media img,
 .story-media video {
 	display: block;
 	object-fit: contain;
 	pointer-events: none;
+	opacity: 0;
+	transition: opacity 0.25s ease;
+}
+
+.story-media.ready img,
+.story-media.ready video { opacity: 1; }
+
+/* Loading: a spinner over the frame, and the progress bar holds still. The
+   spinner waits 150ms before showing so cached media doesn't flash it. */
+.story-viewer.loading .story-bar.active i { animation-play-state: paused; }
+
+.story-viewer.loading .story-media::after {
+	content: "";
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	width: 2.25rem;
+	height: 2.25rem;
+	margin: -1.125rem 0 0 -1.125rem;
+	border-radius: 9999px;
+	border: 3px solid rgb(255 255 255 / 0.2);
+	border-top-color: #fff;
+	opacity: 0;
+	animation: story-spinner-in 0.2s ease 0.15s forwards, story-spin 0.8s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.story-viewer.loading .story-media::after {
+		border-color: rgb(255 255 255 / 0.6);
+		animation: story-spinner-in 0.2s ease 0.15s forwards, story-breathe 1.4s ease-in-out 0.35s infinite;
+	}
+}
+
+@keyframes story-spinner-in { to { opacity: 1; } }
+@keyframes story-spin { to { transform: rotate(360deg); } }
+@keyframes story-breathe { 50% { opacity: 0.35; } }
+
+.story-error {
+	position: absolute;
+	inset: 0;
+	display: grid;
+	place-items: center;
+	margin: 0;
+	padding: 1rem;
+	text-align: center;
+	font-size: 0.9rem;
+	color: rgb(255 255 255 / 0.7);
 }
 
 /* invisible, keyboard/screen-reader-only targets; pointer taps go to the stage */
@@ -2018,11 +2068,11 @@ html.dark .z-d-us { text-decoration: underline line-through; }
 			<div class="archive-summary">
 				<p class="muted">Guides and deep dives on Python, Rust and low-level systems, from first steps to the internals underneath. Expect backend engineering, notes from my maths and physics studies, and the occasional detour into movies, books and whatever else has my attention: some posts are polished guides, some are short rants.</p>
 				<p class="archive-stats">
-					<span>23 posts</span>
+					<span>24 posts</span>
 					<span aria-hidden="true">·</span>
-					<span>Oct 2025 – Nov 2026</span>
+					<span>Oct 2025 – Dec 2026</span>
 					<span aria-hidden="true">·</span>
-					<span>135 min of reading</span>
+					<span>139 min of reading</span>
 				</p>
 				<p class="archive-nb"><strong>NB:</strong> Everything here represents my own very personal opinions and does not reflect the views of my employer, clients, or anyone else unfortunate enough to share a surname with me. If you disagree with something — great, <a href="mailto:brianobot9@gmail.com">email me</a> or find me on <a rel="noopener external" target="_blank" href="https://x.com/i_am_brian_obot">X</a> and @ me.</p>
 			</div>
@@ -2039,10 +2089,29 @@ html.dark .z-d-us { text-decoration: underline line-through; }
 				<div class="year-group">
 					<h2 class="year-mark" aria-hidden="true"><samp>2026</samp></h2>
 					
-					<p class="year-count">13 posts</p>
+					<p class="year-count">14 posts</p>
 					<ul class="post-list archive-list">
 				
 				
+			
+
+			<li class="post-preview archive-row">
+				<a href="https://brianobot.tech/blog/advent-of-code-2026-day-one/">
+					<time class="post-date" datetime="2026-12-01">
+						Dec 1, 2026
+					</time>
+					<span class="post-title">
+						<span>Advent of Code Day One - 2026</span>
+<svg class="arrow" xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+     viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+	<line class="arrow-line" x1="5" y1="12" x2="19" y2="12"></line>
+	<polyline class="arrow-head" points="12 5 19 12 12 19"></polyline>
+</svg>
+
+					</span>
+				</a>
+			</li>
+		
 			
 
 			<li class="post-preview archive-row">

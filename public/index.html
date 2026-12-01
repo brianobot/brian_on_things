@@ -122,6 +122,13 @@
 				"blogPost": [
 					{
 						"@type": "BlogPosting",
+						"headline": "Advent of Code Day One - 2026",
+						"url": "https://brianobot.tech/blog/advent-of-code-2026-day-one/",
+						"datePublished": "2026-12-01T00:00:00+00:00",
+						"author": { "@id": "https://brianobot.tech/#person" }
+					},
+					{
+						"@type": "BlogPosting",
 						"headline": "My Plans for Advent of Code - 2026",
 						"url": "https://brianobot.tech/blog/advent-of-code-2026/",
 						"datePublished": "2026-11-23T00:00:00+00:00",
@@ -614,11 +621,12 @@ main { width: 100%; flex: 1 0 auto; }
 .avatar-story {
 	position: relative;
 	display: block;
-	padding: 0.3rem;
+	padding: 0.2rem;
 	border: 0;
 	border-radius: 9999px;
 	cursor: pointer;
-	background: conic-gradient(from 210deg, #feda75, #fa7e1e, #d62976, #962fbf, #4f5bd5, #d62976, #feda75);
+	/* muted take on the Instagram gradient: an accent, not a neon halo */
+	background: conic-gradient(from 210deg, #f2d48a, #ee9a62, #cf6390, #9a66bd, #6f7bcf, #cf6390, #f2d48a);
 	transition: transform 0.2s ease;
 }
 
@@ -642,16 +650,16 @@ main { width: 100%; flex: 1 0 auto; }
 		position: absolute;
 		inset: -0.25rem;
 		border-radius: inherit;
-		border: 2px solid #d62976;
+		border: 1px solid #cf6390;
 		opacity: 0;
-		animation: story-pulse 2.6s ease-out 1s 3;
+		animation: story-pulse 2.6s ease-out 1s 2;
 		pointer-events: none;
 	}
 }
 
 @keyframes story-pulse {
-	0% { opacity: 0.6; transform: scale(1); }
-	100% { opacity: 0; transform: scale(1.12); }
+	0% { opacity: 0.35; transform: scale(1); }
+	100% { opacity: 0; transform: scale(1.06); }
 }
 
 html:has(.story-viewer[open]) { overflow: hidden; }
@@ -801,11 +809,60 @@ html:has(.story-viewer[open]) { overflow: hidden; }
 	height: 100%;
 }
 
+.story-media { position: relative; }
+
 .story-media img,
 .story-media video {
 	display: block;
 	object-fit: contain;
 	pointer-events: none;
+	opacity: 0;
+	transition: opacity 0.25s ease;
+}
+
+.story-media.ready img,
+.story-media.ready video { opacity: 1; }
+
+/* Loading: a spinner over the frame, and the progress bar holds still. The
+   spinner waits 150ms before showing so cached media doesn't flash it. */
+.story-viewer.loading .story-bar.active i { animation-play-state: paused; }
+
+.story-viewer.loading .story-media::after {
+	content: "";
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	width: 2.25rem;
+	height: 2.25rem;
+	margin: -1.125rem 0 0 -1.125rem;
+	border-radius: 9999px;
+	border: 3px solid rgb(255 255 255 / 0.2);
+	border-top-color: #fff;
+	opacity: 0;
+	animation: story-spinner-in 0.2s ease 0.15s forwards, story-spin 0.8s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.story-viewer.loading .story-media::after {
+		border-color: rgb(255 255 255 / 0.6);
+		animation: story-spinner-in 0.2s ease 0.15s forwards, story-breathe 1.4s ease-in-out 0.35s infinite;
+	}
+}
+
+@keyframes story-spinner-in { to { opacity: 1; } }
+@keyframes story-spin { to { transform: rotate(360deg); } }
+@keyframes story-breathe { 50% { opacity: 0.35; } }
+
+.story-error {
+	position: absolute;
+	inset: 0;
+	display: grid;
+	place-items: center;
+	margin: 0;
+	padding: 1rem;
+	text-align: center;
+	font-size: 0.9rem;
+	color: rgb(255 255 255 / 0.7);
 }
 
 /* invisible, keyboard/screen-reader-only targets; pointer taps go to the stage */
@@ -2346,6 +2403,25 @@ I plan to also occasionally write on movies, books, arts and random stuff.</p>
 					
 					
 						<li class="post-preview">
+							<a href="https://brianobot.tech/blog/advent-of-code-2026-day-one/">
+								<time class="post-date" datetime="2026-12-01">
+									Dec 1, 2026
+								</time>
+								<span class="post-title">
+									<span>Advent of Code Day One - 2026</span>
+<svg class="arrow" xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+     viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+	<line class="arrow-line" x1="5" y1="12" x2="19" y2="12"></line>
+	<polyline class="arrow-head" points="12 5 19 12 12 19"></polyline>
+</svg>
+
+								</span>
+							</a>
+						</li>
+					
+					
+					
+						<li class="post-preview">
 							<a href="https://brianobot.tech/blog/advent-of-code-2026/">
 								<time class="post-date" datetime="2026-11-23">
 									Nov 23, 2026
@@ -2515,23 +2591,6 @@ I plan to also occasionally write on movies, books, arts and random stuff.</p>
 						</li>
 					
 					
-					
-						<li class="post-preview">
-							<a href="https://brianobot.tech/blog/i-finally-understand-references-and-lifetimes-in-rust/">
-								<time class="post-date" datetime="2026-01-31">
-									Jan 31, 2026
-								</time>
-								<span class="post-title">
-									<span>I Finally Understand References and Lifetimes in Rust</span>
-<svg class="arrow" xmlns="http://www.w3.org/2000/svg" width="16" height="16"
-     viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-	<line class="arrow-line" x1="5" y1="12" x2="19" y2="12"></line>
-	<polyline class="arrow-head" points="12 5 19 12 12 19"></polyline>
-</svg>
-
-								</span>
-							</a>
-						</li>
 					
 					
 					
@@ -2889,6 +2948,12 @@ I plan to also occasionally write on movies, books, arts and random stuff.</p>
 			barEls[index].classList.add('active')
 		}
 
+		let loadToken = 0
+		const setLoading = (on) => {
+			dlg.classList.toggle('loading', on)
+			media.setAttribute('aria-busy', String(on))
+		}
+
 		const setPaused = (p) => {
 			paused = p
 			dlg.classList.toggle('paused', p)
@@ -2905,30 +2970,74 @@ I plan to also occasionally write on movies, books, arts and random stuff.</p>
 			})
 			if (video) { video.pause(); video = null }
 			media.textContent = ''
+			media.classList.remove('ready')
+			bg.style.backgroundImage = ''
+			setLoading(true)
+
+			// Handlers check `token` so a slow file that finishes after the
+			// visitor has moved on can't start the wrong story's progress bar.
+			const token = ++loadToken
+			const current = () => token === loadToken && dlg.open
+			const ms = s.duration * 1000
+
+			const ready = (fallbackMs) => {
+				if (!current()) return
+				setLoading(false)
+				media.classList.add('ready')
+				startBar(ms || fallbackMs)
+			}
+
+			const failed = () => {
+				if (!current()) return
+				setLoading(false)
+				media.textContent = ''
+				const msg = document.createElement('p')
+				msg.className = 'story-error'
+				msg.textContent = "This story couldn't be loaded."
+				media.appendChild(msg)
+				media.classList.add('ready')
+				startBar(3000)
+			}
 
 			if (isVideo(s.src)) {
-				video = document.createElement('video')
-				video.src = s.src
-				video.playsInline = true
-				video.setAttribute('playsinline', '')
-				video.preload = 'auto'
-				if (s.alt) video.setAttribute('aria-label', s.alt)
-				video.addEventListener('loadedmetadata', () => {
-					if (video && stories[index] === s) {
-						startBar((s.duration * 1000) || (video.duration * 1000) || IMAGE_MS)
-						if (!paused) video.play().catch(() => { video.muted = true; video.play().catch(() => {}) })
-					}
+				const v = video = document.createElement('video')
+				v.playsInline = true
+				v.setAttribute('playsinline', '')
+				v.preload = 'auto'
+				if (s.alt) v.setAttribute('aria-label', s.alt)
+				// Call play() right away instead of waiting for `canplay`: phones (iOS
+				// Safari especially) download nothing until play() is called, so
+				// `canplay` would never fire there. The bar starts on the first frame.
+				v.addEventListener('playing', () => {
+					if (current()) ready((v.duration * 1000) || IMAGE_MS)
 				}, { once: true })
-				media.appendChild(video)
-				bg.style.backgroundImage = ''
+				// mid-play buffering: spinner on and the bar holds still until frames arrive
+				v.addEventListener('waiting', () => { if (current()) setLoading(true) })
+				v.addEventListener('playing', () => { if (current()) setLoading(false) })
+				v.addEventListener('error', failed, { once: true })
+				v.src = s.src
+				media.appendChild(v)
+				if (!paused) {
+					// sound needs a tap; when the browser refuses (auto-advance on
+					// iPhone), play muted rather than not at all
+					v.play().catch(() => {
+						if (!current()) return
+						v.muted = true
+						v.play().catch(() => {})
+					})
+				}
 			} else {
 				const img = new Image()
-				img.src = s.src
 				img.alt = s.alt
 				img.decoding = 'async'
+				img.addEventListener('load', () => {
+					if (!current()) return
+					bg.style.backgroundImage = 'url("' + s.src.replace(/"/g, '%22') + '")'
+					ready(IMAGE_MS)
+				}, { once: true })
+				img.addEventListener('error', failed, { once: true })
+				img.src = s.src
 				media.appendChild(img)
-				bg.style.backgroundImage = 'url("' + s.src.replace(/"/g, '%22') + '")'
-				startBar((s.duration * 1000) || IMAGE_MS)
 			}
 
 			// warm the next image so tapping forward feels instant
@@ -2971,6 +3080,8 @@ I plan to also occasionally write on movies, books, arts and random stuff.</p>
 		})
 
 		dlg.addEventListener('close', () => {
+			loadToken++
+			setLoading(false)
 			if (video) { video.pause(); video = null }
 			media.textContent = ''
 			barEls.forEach((b) => b.classList.remove('active'))
