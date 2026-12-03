@@ -13,18 +13,20 @@ og_image = "cover.webp"
 ## Introduction
 This post is part of my [Advent of Code 2026 series](@/blog/advent-of-code-2026/index.md). Before committing to this article, I hope you, the reader, have solved or attempted the [puzzle](https://adventofcode.com/2026/day/2) and are using this article as additional learning material to see how I went about solving mine. Whatever the case, happy reading 🎉
 
-Well well well! I can't say I didn't see the increased difficulty coming, and besides I got very busy with real-life stuff on day two and was only able to get a good look at it at night and I think my brain was mostly done for the day at that point. I slept on it and I solved it on the morning of day three.
+Well well well! I can't say I didn't see the increased difficulty coming, and besides, I got very busy with real-life stuff on day two and was only able to get a good look at it at night. By then, I think my brain was mostly done for the day. I slept on it and I solved it on the morning of day three.
 
 
-## The puzzle - In plain words
-The goal of the puzzle is to find the number of steps taken to complete moving through a repeating pattern of letters given a program that decides what the next letter to find is.
+## The puzzle: In plain words
 
-The repeating pattern to walk through
+### Part 1
+The goal of the puzzle is to count the steps taken to walk through a repeating pattern of letters, given a program that decides which letter to find next. The letters are the colours of the rainbow: **r**ed, **o**range, **y**ellow, **g**reen, **b**lue and **v**iolet.
+
+The repeating pattern:
 ```text
 roygbvroygbvroygbvroygbvroygbvroygbvroygbvroygbv...
 ```
 
-example program
+An example program:
 ```text
 obbvb
 ```
@@ -54,11 +56,15 @@ roygbvroygbvroygbvroygbvroygbvroygbvroygbvroygbv
 After the program is completed, the robot has travelled a total distance of 16. This example could be very easily completed
 by hand, but as is the nature of Advent of Code puzzles, the actual input for the problem is much longer.
 
-## The solution: In pseudocode-ish python
+### Part 2
+
+This part of the puzzle asks you to rearrange the codes in a program so that it produces the longest possible walk, without adding or removing any codes.
+
+## The solution: In pseudocode-ish Python
 I structure my solution scripts so that they read from a file that contains the input and then perform the analysis on that input.
 
 ### Step 1: Read input from a file
-Here is a cut section of the input for the puzzle:
+Here is a short excerpt of the input for the puzzle:
 ```text
 ogogbrrrbgovgrorgbvvgr...
 ```
@@ -67,9 +73,11 @@ It is the same kind of program as `obbvb`, just much longer. For step one, I rea
 ### Step 2 (Part 1): Implement a function that returns total distance walked
 
 #### Attempt 1
-The very first thing that stood out to me, was that I needed a way to represent the repeating pattern from the series of 6 letters. I immediately went with using the `cycle` iterators from the `itertools` module in python and for a very short while, it felt like I was on to something, my first implementation looked like this:
+The very first thing that stood out to me was that I needed a way to represent the repeating pattern from the series of 6 letters. I immediately went with the `cycle` iterator from Python's `itertools` module, and for a very short while it felt like I was on to something. My first implementation looked like this:
 
 ```python
+from itertools import cycle
+
 def calculate_walk_distance(program: str) -> int:
     base_pattern = "roygbv"
     walks = 0
@@ -105,6 +113,7 @@ return the final value of the walks count
 After doing some research, I now realize that the `cycle` iterator was a good idea and would have worked too. I just had to create the cycle once, outside the loop, like this:
 
 ```python
+walks = 0
 waypoints = cycle("roygbv")
 next(waypoints)  # robot starts on 'r', so skip it
 for code in program:
@@ -116,10 +125,22 @@ for code in program:
 
 Both versions give a total of 16 for the example.
 
-### Step 3 (Part 2): Coming soon
-> Part 2 explainer is coming soon, I am still working on solving it.
+### Step 3 (Part 2): Rearrange the program for the longest walk or not
+This part is just wow! In my first attempt I tried to reorder the program codes as I iterated over them. It got messy real quick, and I decided I didn't want to go down that path.
+
+I did a bit of reading on [Reddit](https://www.reddit.com/r/adventofcode/comments/1yatfbu/2026_day_2_part_2_it_looked_scary_for_a_little/) and found a neat bit of maths. A single move can never be longer than a full cycle of 6 steps, so a program of N codes can never make the robot walk more than 6 × N. The robot only gets the full 6 steps when the next code is the same letter it is already standing on, though. Every letter other than `r` (where the robot starts) has to be reached for the first time from a different letter, and that move always falls at least one step short of a full cycle. With five letters other than `r`, at least 5 steps are lost.
+
+You can lose exactly 5 by grouping identical codes together and visiting the groups in reverse order: all the `r`s first, then the `v`s, `b`s, `g`s, `y`s and finally the `o`s. Each move to the previous letter in the pattern takes 5 steps, and every repeat of the same letter takes the full 6.
+
+Here's the formula for the furthest distance a program can be rearranged to make the robot travel, assuming all six letters appear in the program:
+
+```text
+furthest distance = 6 × (number of codes) − 5
+```
+
+If some letters never appear, subtract the number of different letters other than `r` instead of 5.
 
 ## Conclusion
-Day two is not as easy and straightforward as the first day, and it gave me a reason to iterate and try things out on paper, which I love. It also had me revisiting a few concepts I had not used in a while, like using the modulus operator to simulate a cycle. If you want to see my actual code implementation, it is available [here](https://github.com/brianobot/advent-of-code-solutions/tree/master/_2026) on GitHub.
+Day two wasn't as easy and straightforward as the first day, and it gave me a reason to iterate and try things out on paper, which I love. It also had me revisiting a few concepts I had not used in a while, like using the modulus operator to simulate a cycle. If you want to see the actual code, you can find [my solution on GitHub](https://github.com/brianobot/advent-of-code-solutions/tree/master/_2026).
 
 Merry Christmas again 🎉✨

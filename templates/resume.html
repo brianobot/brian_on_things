@@ -1,0 +1,113 @@
+{% extends "_base.html" %}
+
+{% block title %}{% if page.extra.seo_title %}{{ page.extra.seo_title }}{% else %}{{ page.title }} • {{ config.title }}{% endif %}{% endblock title %}
+
+{% block main %}
+{# All of the resume lives in content/resume/index.md front matter; this file only lays it out. #}
+{% set sections = [
+	["summary", "Summary"],
+	["skills", "Skills"],
+	["experience", "Experience"],
+	["education", "Education"],
+	["languages", "Languages"]
+] %}
+<div class="page-layout resume">
+
+	{% if page.extra.toc %}
+	<aside id="sidebar">
+		<h2 class="toc-title">Table of contents</h2>
+		<ul class="toc">
+			{% for s in sections %}
+				<li><div class="toc-row"><span class="toc-bar"></span>
+					<a class="toc-item" href="#{{ s[0] }}">{{ s[1] }}</a></div></li>
+			{% endfor %}
+		</ul>
+	</aside>
+	{% endif %}
+
+	<article>
+		<div id="content-header" class="resume-header">
+			<div>
+				<h1>{{ config.extra.author }}</h1>
+				<p class="muted page-description">{{ page.extra.role }}</p>
+			</div>
+			{% if page.extra.download_url %}
+				<a class="pill-link" href="{{ page.extra.download_url }}" target="_blank" rel="noopener">
+					<svg class="download-icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><polyline points="7 10 12 15 17 10"/><path d="M5 20h14"/></svg>
+					<span>Download</span>
+				</a>
+			{% endif %}
+		</div>
+
+		<div id="content" class="prose">
+
+			<h2 id="summary">Summary</h2>
+			<p class="muted">{{ page.extra.summary | trim }}</p>
+
+			{% if page.extra.highlights %}
+				<div class="resume-highlights">
+					{% for h in page.extra.highlights %}
+						<div class="resume-highlight">
+							<span class="resume-highlight-value">{{ h.value }}</span>
+							<span class="resume-highlight-label">{{ h.label }}</span>
+						</div>
+					{% endfor %}
+				</div>
+			{% endif %}
+
+			<h2 id="skills">Skills</h2>
+			<div class="resume-skills">
+				{% for group in page.extra.skills %}
+					<div class="skill-row">
+						<h3>{{ group.category }}</h3>
+						<div class="skill-tags">
+							{% for item in group.items %}<span class="tag">{{ item }}</span>{% endfor %}
+						</div>
+					</div>
+				{% endfor %}
+			</div>
+
+			<h2 id="experience">Experience</h2>
+			<div class="resume-jobs">
+				{% for job in page.extra.experience %}
+					<details class="resume-job"{% if loop.first %} open{% endif %}>
+						<summary>
+							<span class="resume-job-head">
+								<span class="resume-job-title">{{ job.role }} <span class="muted">· {{ job.company }}</span></span>
+								<span class="resume-job-meta">{{ job.dates }}{% if job.location %} · {{ job.location }}{% endif %}</span>
+							</span>
+							<svg class="resume-chevron" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+						</summary>
+						<ul class="resume-points">
+							{% for p in job.points %}<li>{{ p }}</li>{% endfor %}
+						</ul>
+					</details>
+				{% endfor %}
+			</div>
+
+			<h2 id="education">Education</h2>
+			<div class="resume-list">
+				{% for e in page.extra.education %}
+					<div class="resume-list-row">
+						<div>
+							<div class="resume-list-title">{{ e.title }}</div>
+							<div class="muted">{{ e.place }}</div>
+						</div>
+						<span class="resume-job-meta">{{ e.dates }}</span>
+					</div>
+				{% endfor %}
+			</div>
+
+			<h2 id="languages">Languages</h2>
+			<div class="skill-tags">
+				{% for l in page.extra.languages %}<span class="tag">{{ l.name }} · {{ l.level }}</span>{% endfor %}
+			</div>
+
+		</div>
+	</article>
+</div>
+{% endblock main %}
+
+{% block scripts %}
+{% if page.extra.toc %}{% include "_toc_script.html" %}{% endif %}
+{% endblock scripts %}

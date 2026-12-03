@@ -16,13 +16,13 @@ profile_page = true
 
 I'm an Electrical and Electronic Engineer turned software engineer, based in Lagos. I build for the web, mostly the parts users never see: the APIs, the data models, the background jobs, and the quiet infrastructure that keeps everything upright.
 
-I'm currently the Lead Product Engineer at [ReadPulse](https://readpulse.app). 
+I'm currently the Founder and Lead Product Engineer at [ReadPulse](https://readpulse.app). 
 
 Lately I've been drawn further down the stack. I've become quite fond of bytes and the internals of software, how things actually work underneath the abstractions we reach for every day. Most of my work lives in [Python](https://python.org) 🐍 and [Rust](https://en.wikipedia.org/wiki/Rust_(programming_language)) 🦀, usually somewhere near a PostgreSQL database.
 
 I'm a strong believer in open source and learning in public (most of my personal learning has been from freely available public learning materials), which is a large part of why this blog exists at all.
 
-Looking for a Python or Rust developer? Here's [how we can work together](@/hire/index.md).
+Looking for a Python or Rust developer? Here's [my resume](@/resume/index.md) and [how we can work together](@/hire/index.md).
 
 <a class="pill-link" href="mailto:brianobot9@gmail.com"><span>Get in touch</span><svg class="arrow" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line class="arrow-line" x1="5" y1="12" x2="19" y2="12"></line><polyline class="arrow-head" points="12 5 19 12 12 19"></polyline></svg></a>
 

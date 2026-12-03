@@ -117,8 +117,9 @@ url = "mailto:brianobot9@gmail.com"
 icon = "email"
 
 [[extra.socials]]
-name = "CV"
-url = "https://docs.google.com/document/d/1B2H2nrA5RGMMaW0mi85NiByMme8RLFNpHrgdT3FHNjA/edit?tab=t.0"
+name = "Resume"
+# links without "://" (on this site) open in the same tab
+url = "/resume/"
 icon = "cv"
 
 # ---- Education ---------------------------------------------------------

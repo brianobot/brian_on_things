@@ -118,6 +118,8 @@
 						{% if s.icon == "email" %}
 							{# prefill the subject so every email says which post it is about #}
 							<a href="{{ s.url }}?subject=Feedback%3A%20{{ page.title | urlencode_strict }}">
+						{% elif "://" not in s.url %}
+							<a href="{{ s.url }}">
 						{% else %}
 							<a href="{{ s.url }}" target="_blank" rel="noopener">
 						{% endif %}

@@ -1955,6 +1955,123 @@ html:has(.story-viewer[open]) { overflow: hidden; }
 
 .field-error:empty { display: none; }
 
+/* ---------------------------------------------------------------------------
+   Resume page (templates/resume.html)
+   --------------------------------------------------------------------------- */
+.resume-header {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 1rem;
+}
+
+.resume-header .pill-link { flex-shrink: 0; align-self: flex-start; margin-top: 0.375rem; }
+.download-icon { width: 0.875rem; height: 0.875rem; }
+
+.resume-highlights {
+	display: grid;
+	grid-template-columns: repeat(2, 1fr);
+	gap: 0.75rem;
+	margin: 0 0 1.25rem;
+}
+
+.resume-highlight {
+	display: flex;
+	flex-direction: column;
+	gap: 0.25rem;
+	border: 1px solid hsl(var(--border));
+	border-radius: var(--radius-xl);
+	padding: 0.625rem 0.75rem;
+	transition: background-color 0.15s ease-in-out;
+}
+
+.resume-highlight:hover { background-color: hsl(var(--muted)); }
+.resume-highlight-value { font-size: 1.25rem; font-weight: 600; color: hsl(var(--primary)); line-height: 1.2; }
+.resume-highlight-label { font-size: 0.8125rem; line-height: 1.35; color: hsl(var(--muted-foreground)); }
+
+.resume-skills { display: flex; flex-direction: column; gap: 1rem; }
+.prose .resume-skills h3 { margin: 0; font-size: 1rem; font-weight: 500; }
+
+.resume-jobs { display: flex; flex-direction: column; gap: 0.75rem; }
+
+.resume-job {
+	border: 1px solid hsl(var(--border));
+	border-radius: var(--radius-xl);
+	transition: background-color 0.15s ease-in-out;
+}
+
+.resume-job summary {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.75rem;
+	padding: 0.5rem 0.75rem;
+	cursor: pointer;
+	list-style: none;
+	border-radius: var(--radius-xl);
+}
+
+.resume-job summary::-webkit-details-marker { display: none; }
+.resume-job summary:hover { background-color: hsl(var(--muted)); }
+.resume-job summary:focus-visible { outline: 2px solid hsl(var(--primary)); outline-offset: 2px; }
+
+.resume-job-head { display: flex; flex-direction: column; gap: 0.125rem; min-width: 0; }
+.resume-job-title { font-weight: 500; }
+.resume-job-meta { font-size: 0.8125rem; color: hsl(var(--muted-foreground)); }
+
+.resume-chevron {
+	flex-shrink: 0;
+	color: hsl(var(--muted-foreground));
+	transition: transform 0.3s ease;
+}
+
+.resume-job[open] .resume-chevron { transform: rotate(180deg); }
+
+.prose ul.resume-points {
+	margin: 0;
+	padding: 0.25rem 0.75rem 0.75rem 2rem;
+	font-size: 0.9375rem;
+	color: hsl(var(--muted-foreground));
+	animation: resume-reveal 0.3s ease-out;
+}
+
+@keyframes resume-reveal {
+	from { opacity: 0; transform: translateY(-0.25rem); }
+	to { opacity: 1; transform: none; }
+}
+
+.resume-list { display: flex; flex-direction: column; }
+
+.resume-list-row {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 1rem;
+	padding: 0.625rem 0;
+	border-bottom: 1px solid hsl(var(--border));
+}
+
+.resume-list-row:last-child { border-bottom: none; }
+.resume-list-title { font-weight: 500; }
+.resume-list-row .muted { font-size: 0.9375rem; }
+
+@media (min-width: 640px) {
+	.resume-highlights { grid-template-columns: repeat(4, 1fr); }
+	.resume-job-head { flex-direction: row; align-items: baseline; justify-content: space-between; flex: 1; gap: 1rem; }
+	.resume-job-title { min-width: 0; }
+	.resume-job-meta { white-space: nowrap; }
+}
+
+@media (min-width: 768px) {
+	.resume-skills .skill-row h3 { width: 25%; flex-shrink: 0; }
+	.resume-skills .skill-tags { width: 75%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.prose ul.resume-points { animation: none; }
+	.resume-chevron { transition: none; }
+}
+
 	</style>
 	
 	<style>
@@ -2800,7 +2917,7 @@ and adopt better and better approaches to constructing and crafting my backend i
 						</a>
 					
 						
-							<a href="https://docs.google.com/document/d/1B2H2nrA5RGMMaW0mi85NiByMme8RLFNpHrgdT3FHNjA/edit?tab=t.0" target="_blank" rel="noopener">
+							<a href="/resume/">
 						
 							
 <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
@@ -2809,7 +2926,7 @@ and adopt better and better approaches to constructing and crafting my backend i
 	
 </svg>
 
-							<span>CV</span>
+							<span>Resume</span>
 						</a>
 					
 				</div>
