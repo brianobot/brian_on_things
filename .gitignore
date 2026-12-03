@@ -24,6 +24,7 @@
 !static/stories/*.mp4
 
 !*Brian_Obot_Resume.pdf
+!*brian-obot-resume.pdf
 !*og-default.jpg
 !*robots.txt
 !*llms.txt
