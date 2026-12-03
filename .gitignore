@@ -12,6 +12,7 @@
 !*.md
 !*.png
 !*.scss
+!*.css
 !*.jpeg
 !*.jpg
 !*.webp
