@@ -1958,6 +1958,123 @@ html:has(.story-viewer[open]) { overflow: hidden; }
 
 .field-error:empty { display: none; }
 
+/* ---------------------------------------------------------------------------
+   Resume page (templates/resume.html)
+   --------------------------------------------------------------------------- */
+.resume-header {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 1rem;
+}
+
+.resume-header .pill-link { flex-shrink: 0; align-self: flex-start; margin-top: 0.375rem; }
+.download-icon { width: 0.875rem; height: 0.875rem; }
+
+.resume-highlights {
+	display: grid;
+	grid-template-columns: repeat(2, 1fr);
+	gap: 0.75rem;
+	margin: 0 0 1.25rem;
+}
+
+.resume-highlight {
+	display: flex;
+	flex-direction: column;
+	gap: 0.25rem;
+	border: 1px solid hsl(var(--border));
+	border-radius: var(--radius-xl);
+	padding: 0.625rem 0.75rem;
+	transition: background-color 0.15s ease-in-out;
+}
+
+.resume-highlight:hover { background-color: hsl(var(--muted)); }
+.resume-highlight-value { font-size: 1.25rem; font-weight: 600; color: hsl(var(--primary)); line-height: 1.2; }
+.resume-highlight-label { font-size: 0.8125rem; line-height: 1.35; color: hsl(var(--muted-foreground)); }
+
+.resume-skills { display: flex; flex-direction: column; gap: 1rem; }
+.prose .resume-skills h3 { margin: 0; font-size: 1rem; font-weight: 500; }
+
+.resume-jobs { display: flex; flex-direction: column; gap: 0.75rem; }
+
+.resume-job {
+	border: 1px solid hsl(var(--border));
+	border-radius: var(--radius-xl);
+	transition: background-color 0.15s ease-in-out;
+}
+
+.resume-job summary {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.75rem;
+	padding: 0.5rem 0.75rem;
+	cursor: pointer;
+	list-style: none;
+	border-radius: var(--radius-xl);
+}
+
+.resume-job summary::-webkit-details-marker { display: none; }
+.resume-job summary:hover { background-color: hsl(var(--muted)); }
+.resume-job summary:focus-visible { outline: 2px solid hsl(var(--primary)); outline-offset: 2px; }
+
+.resume-job-head { display: flex; flex-direction: column; gap: 0.125rem; min-width: 0; }
+.resume-job-title { font-weight: 500; }
+.resume-job-meta { font-size: 0.8125rem; color: hsl(var(--muted-foreground)); }
+
+.resume-chevron {
+	flex-shrink: 0;
+	color: hsl(var(--muted-foreground));
+	transition: transform 0.3s ease;
+}
+
+.resume-job[open] .resume-chevron { transform: rotate(180deg); }
+
+.prose ul.resume-points {
+	margin: 0;
+	padding: 0.25rem 0.75rem 0.75rem 2rem;
+	font-size: 0.9375rem;
+	color: hsl(var(--muted-foreground));
+	animation: resume-reveal 0.3s ease-out;
+}
+
+@keyframes resume-reveal {
+	from { opacity: 0; transform: translateY(-0.25rem); }
+	to { opacity: 1; transform: none; }
+}
+
+.resume-list { display: flex; flex-direction: column; }
+
+.resume-list-row {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 1rem;
+	padding: 0.625rem 0;
+	border-bottom: 1px solid hsl(var(--border));
+}
+
+.resume-list-row:last-child { border-bottom: none; }
+.resume-list-title { font-weight: 500; }
+.resume-list-row .muted { font-size: 0.9375rem; }
+
+@media (min-width: 640px) {
+	.resume-highlights { grid-template-columns: repeat(4, 1fr); }
+	.resume-job-head { flex-direction: row; align-items: baseline; justify-content: space-between; flex: 1; gap: 1rem; }
+	.resume-job-title { min-width: 0; }
+	.resume-job-meta { white-space: nowrap; }
+}
+
+@media (min-width: 768px) {
+	.resume-skills .skill-row h3 { width: 25%; flex-shrink: 0; }
+	.resume-skills .skill-tags { width: 75%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.prose ul.resume-points { animation: none; }
+	.resume-chevron { transition: none; }
+}
+
 	</style>
 	
 	<style>
@@ -2154,10 +2271,10 @@ html.dark .z-d-us { text-decoration: underline line-through; }
 		<div id="content" class="prose">
 			<h2 id="brian-obot">Brian Obot</h2>
 <p>I'm an Electrical and Electronic Engineer turned software engineer, based in Lagos. I build for the web, mostly the parts users never see: the APIs, the data models, the background jobs, and the quiet infrastructure that keeps everything upright.</p>
-<p>I'm currently the Lead Product Engineer at <a rel="noopener external" target="_blank" href="https://readpulse.app">ReadPulse</a>.</p>
+<p>I'm currently the Founder and Lead Product Engineer at <a rel="noopener external" target="_blank" href="https://readpulse.app">ReadPulse</a>.</p>
 <p>Lately I've been drawn further down the stack. I've become quite fond of bytes and the internals of software, how things actually work underneath the abstractions we reach for every day. Most of my work lives in <a rel="noopener external" target="_blank" href="https://python.org">Python</a> 🐍 and <a rel="noopener external" target="_blank" href="https://en.wikipedia.org/wiki/Rust_(programming_language)">Rust</a> 🦀, usually somewhere near a PostgreSQL database.</p>
 <p>I'm a strong believer in open source and learning in public (most of my personal learning has been from freely available public learning materials), which is a large part of why this blog exists at all.</p>
-<p>Looking for a Python or Rust developer? Here's <a href="https://brianobot.tech/hire/">how we can work together</a>.</p>
+<p>Looking for a Python or Rust developer? Here's <a href="https://brianobot.tech/resume/">my resume</a> and <a href="https://brianobot.tech/hire/">how we can work together</a>.</p>
 <p><a class="pill-link" href="mailto:brianobot9@gmail.com"><span>Get in touch</span><svg class="arrow" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line class="arrow-line" x1="5" y1="12" x2="19" y2="12"></line><polyline class="arrow-head" points="12 5 19 12 12 19"></polyline></svg></a></p>
 <h2 id="what-i-m-working-on">What I'm working on</h2>
 <ul>

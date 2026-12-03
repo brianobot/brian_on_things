@@ -29,7 +29,7 @@
 		{% if config.extra.headline %}<p class="headline">{{ config.extra.headline }}</p>{% endif %}
 		<div class="socials">
 			{% for s in config.extra.socials %}
-				<a href="{{ s.url }}"{% if s.icon != "email" %} target="_blank" rel="noopener"{% endif %}>
+				<a href="{{ s.url }}"{% if s.icon != "email" and "://" in s.url %} target="_blank" rel="noopener"{% endif %}>
 					{% include "_social_icon.html" %}
 					<span>{{ s.name }}</span>
 				</a>
