@@ -170,6 +170,15 @@ email = "brianobot9@gmail.com"
 # link_text = "Read the post"
 
 [[extra.stories]]
+image = "stories/top-songs-2026.webp"
+title = "My 2026 on repeat."
+caption = "The songs I played most this year, according to Spotify Wrapped."
+alt = "Spotify Wrapped cover reading Your Top Songs 2026 over a dark, iridescent background"
+date = "2026-12-03"
+link = "https://open.spotify.com/playlist/37i9dQZEVXgx5SHhU7lvCY"
+link_text = "Listen on Spotify"
+
+[[extra.stories]]
 image = "stories/github-wrapped-2026.webp"
 title = "My 2026 Year in Code."
 caption = "3,337 contributions, a 159-day streak, and Rust as my top language."
