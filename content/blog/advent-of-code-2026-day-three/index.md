@@ -1,146 +1,109 @@
 +++
-title = "Advent of Code Day Two - 2026"
-date = 2026-12-03
-description = "Explainer for day two's puzzles, walking through my approach step by step in pseudocode, with my Python solution linked on GitHub"
-draft = true
+title = "Advent of Code Day Three - 2026"
+date = 2026-12-04
+description = "Explainer for day three's puzzles, walking through my approach step by step in pseudocode, with my Python and Rust solution linked on GitHub"
+draft = false
 
 [extra]
-seo_title = "Advent of Code Day Two - 2026"
+seo_title = "Advent of Code Day Three - 2026"
 toc = true
 og_image = "cover.webp"
 +++
 
 ## Introduction
-This post is part of my [Advent of Code 2026 series](@/blog/advent-of-code-2026/index.md). Before committing to this article, I hope you, the reader, have solved or attempted the [puzzle](https://adventofcode.com/2026/day/2) and are using this article as additional learning material to see how I went about solving mine. Whatever the case, happy reading 🎉
+This post is part of my [Advent of Code 2026 series](@/blog/advent-of-code-2026/index.md). Before committing to this article, I hope you, the reader, have solved or attempted the [puzzle](https://adventofcode.com/2026/day/3) and are using this article as additional learning material to see how I went about solving mine. Whatever the case, happy reading 🎉
 
-Well well well! I can't say I didn't see the increased difficulty coming, and besides, I got very busy with real-life stuff on day two and was only able to get a good look at it at night. By then, I think my brain was mostly done for the day. I slept on it and I solved it on the morning of day three.
+I read the questions for part 1 and I did understand the English alright, but! I found myself lost on where to even start from, I knew deep inside of me that this was some grid-based problem, but where and how? Looking back now, I know what made me confused, I saw an animation for the solution while completing day two's problem and looking through other people's process on reddit, and my mind tried to think of the solution from the POV of the animation I had seen.
+
+Like many a problem in life, what it took from me was taking steps back and a hand drawn plan that revealed an obvious pattern than my brain understand trivially by sight.
 
 
 ## The puzzle: In plain words
 
 ### Part 1
-The goal of the puzzle is to count the steps taken to walk through a repeating pattern of letters, given a program that decides which letter to find next. The letters are the colours of the rainbow: **r**ed, **o**range, **y**ellow, **g**reen, **b**lue and **v**iolet.
+The goal of the puzzle is to count the number of squares that can be mapped out from a grid where each node can either be a dot representing a spot in a forest without a tree or an # represent a spot with a tree. In order words the goal is to count the number 
+times that four trees occur exactly at the four corners of a grid-aligned square.
 
-The repeating pattern:
+
+An example forest:
 ```text
-roygbvroygbvroygbvroygbvroygbvroygbvroygbvroygbv...
+#...#
+.....
+.....
+.....
+#...#
 ```
-
-An example program:
-```text
-obbvb
-```
-
-From the example above, the robot, the agent following the program, would have to walk along the repeating pattern and count the steps taken to reach each code in the program. The robot starts on the first `r`, and every move takes at least one step, so if the next code matches the letter the robot is standing on, it has to walk a full cycle of 6 to reach the next one (that is what happens with the two `b`s in a row below).
+This forest contains one square
 
 ```text
-roygbvroygbvroygbvroygbvroygbvroygbvroygbvroygbv
-^ initial robot position
-
-roygbvroygbvroygbvroygbvroygbvroygbvroygbvroygbv
- ^ robot travels distance 1 to next orange waypoint
-
-roygbvroygbvroygbvroygbvroygbvroygbvroygbvroygbv
-    ^ robot travels distance 3 to next blue waypoint
-
-roygbvroygbvroygbvroygbvroygbvroygbvroygbvroygbv
-          ^ robot travels distance 6 to next blue waypoint
-
-roygbvroygbvroygbvroygbvroygbvroygbvroygbvroygbv
-           ^ robot travels distance 1 to next violet waypoint
-
-roygbvroygbvroygbvroygbvroygbvroygbvroygbvroygbv
-                ^ robot travels distance 5 to next blue waypoint
+#..#
+.##.
+.##.
+#..#
 ```
+This forest contains two squares
 
-After the program is completed, the robot has travelled a total distance of 16. This example could be very easily completed
-by hand, but as is the nature of Advent of Code puzzles, the actual input for the problem is much longer.
+Counting by hand, it is quite easy to get the count for the number of squares formed by the trees, but like is the nature of the puzzles in the series, we have to develop an algorithm for solving this programmatically.
 
 ### Part 2
 
-This part of the puzzle asks you to rearrange the codes in a program so that it produces the longest possible walk, without adding or removing any codes.
+> Yet to complete this part
 
 ## The solution: In pseudocode-ish Python
 I structure my solution scripts so that they read from a file that contains the input and then perform the analysis on that input.
 
 ### Step 1: Read input from a file
-Here is a short excerpt of the input for the puzzle:
+Here is a short excerpt of a sample input for the puzzle:
 ```text
-ogogbrrrbgovgrorgbvvgr...
+#...#
+.....
+.....
+.....
+#...#
 ```
-It is the same kind of program as `obbvb`, just much longer. For step one, I read that input into a string.
+After reading this from a file, in order to better reflect the grid-based nature of the problem, I converted the input from a string to a list of list where the inner list represent rows and each element in it the columns.
 
-### Step 2 (Part 1): Implement a function that returns total distance walked
+### Step 2 (Part 1): Implement the main logic for the count
 
-#### Attempt 1
-The very first thing that stood out to me was that I needed a way to represent the repeating pattern from the series of 6 letters. I immediately went with the `cycle` iterator from Python's `itertools` module, and for a very short while it felt like I was on to something. My first implementation looked like this:
+#### Attempt 1 - Which was the only attempt even though it stretched out a bit
+Before writing any code logic, I tried to make sense of what it meant to be a square, I mean, ofcourse it's obvious from looking, four sides of equal lengths and 90° angle between each vertices. while tracing out a few points by hand, I developed a decision tree, a node `A` was part of a square only if another node at horizontal distance `x` to the right of `A` was also an `#` and another node `x` distance below `A` was also `#` and lastly a third node `x` distance to the right of `A` and `x` distance below was also an `#`
 
-```python
-from itertools import cycle
+From this little decision tree, all I really cared about was finding the top left node for a potential square and validating that it's part of a square by checking the same `x` distance for the other three nodes. For each valid one, I would keep record of it and continue with the check until the array of array was exhausted.
 
-def calculate_walk_distance(program: str) -> int:
-    base_pattern = "roygbv"
-    walks = 0
-    for code in program:
-        for waypoint in cycle(base_pattern):
-            if waypoint == code:
-                break
-            walks += 1
-    return walks
-```
+![Animation scanning a 6×6 forest grid row by row: each tree is tried as the top-left corner A, and for every distance x the right, below and diagonal corners are checked in turn until four squares are found](square-scan.gif)
 
-This was my very first attempt at the problem, but there are a few issues with this approach:
-- Each time a code is matched with the waypoint, the inner loop starts a fresh cycle iterator of the repeating pattern, so every code is counted from `r` instead of from where the robot actually is
-- The code is compared with the waypoint before a step is taken, which would cause a code of `r` to match on zero steps instead of six
-
-#### Attempt 2 - My actual solution
-From my mistakes in the first attempt, I needed a way to index into the `cycle` iterator so that after a match was made, the loop continued from the last waypoint. I did a bit of experimenting to see if the `cycle` iterator supported indexing and immediately found the answer to be no. So instead of using the builtin `cycle` iterator, I decided to use the modulus operator to keep the index into the waypoints bounded. If modular arithmetic is new to you, [this introduction to modular arithmetic](https://en.wikipedia.org/wiki/Modular_arithmetic) explains how the modulus operator can be used to simulate a cycle.
-
-Because the robot starts at index 0, the total number of steps walked so far is also the robot's position, so the current waypoint is simply `pattern[walks % 6]`.
-
+Solution pseudocode
 ```text
-initialize the walks count to zero
-loop over the code in the program:
-    run an inner loop, preferably a while loop:
-        increment the walks by 1
-        look up the waypoint at pattern[walks % 6]
-        if the current waypoint matches the code:
-            end the inner loop and continue the outer loop
+forest = read_input_into_an_array_of_array()
 
-return the final value of the walks count
+squares count = 0
+rows, cols = number the lines in the puzzle input, length of each line in the puzzle input
+
+for each row_index, line in enumerated(forest):
+  for each col_index, spot in enumerated(line):
+  
+    if the spot if not a tree ignore it and continue the inner loop 
+    # this line below assumes that the range has an exclusive upper bound like in Python and Rust
+    for each x in the range of 1 to minimum_of(rows - row_index, cols - col_index)
+
+      if it 
+        ( 
+          has_a_tree_to_right_at_distance(x) 
+          and has_a_tree_to_the_bottom_at_distance(x) 
+          and has_a_tree_to_the_right_bottom_diagonal(x)
+        ):
+          increment the squares count by 1
+
+the final squares count would show the total number of squares 
+
 ```
 
-After doing some research, I now realize that the `cycle` iterator was a good idea and would have worked too. I just had to create the cycle once, outside the loop, like this:
+### Step 3 (Part 2): Coming soon
+> Yet to complete this 🫠
 
-```python
-walks = 0
-waypoints = cycle("roygbv")
-next(waypoints)  # robot starts on 'r', so skip it
-for code in program:
-    for waypoint in waypoints:
-        walks += 1
-        if waypoint == code:
-            break
-```
 
-Both versions give a total of 16 for the example.
-
-### Step 3 (Part 2): Rearrange the program for the longest walk or not
-This part is just wow! In my first attempt I tried to reorder the program codes as I iterated over them. It got messy real quick, and I decided I didn't want to go down that path.
-
-I did a bit of reading on [Reddit](https://www.reddit.com/r/adventofcode/comments/1yatfbu/2026_day_2_part_2_it_looked_scary_for_a_little/) and found a neat bit of maths. A single move can never be longer than a full cycle of 6 steps, so a program of N codes can never make the robot walk more than 6 × N. The robot only gets the full 6 steps when the next code is the same letter it is already standing on, though. Every letter other than `r` (where the robot starts) has to be reached for the first time from a different letter, and that move always falls at least one step short of a full cycle. With five letters other than `r`, at least 5 steps are lost.
-
-You can lose exactly 5 by grouping identical codes together and visiting the groups in reverse order: all the `r`s first, then the `v`s, `b`s, `g`s, `y`s and finally the `o`s. Each move to the previous letter in the pattern takes 5 steps, and every repeat of the same letter takes the full 6.
-
-Here's the formula for the furthest distance a program can be rearranged to make the robot travel, assuming all six letters appear in the program:
-
-```text
-furthest distance = 6 × (number of codes) − 5
-```
-
-If some letters never appear, subtract the number of different letters other than `r` instead of 5.
 
 ## Conclusion
-Day two wasn't as easy and straightforward as the first day, and it gave me a reason to iterate and try things out on paper, which I love. It also had me revisiting a few concepts I had not used in a while, like using the modulus operator to simulate a cycle. If you want to see the actual code, you can find [my solution on GitHub](https://github.com/brianobot/advent-of-code-solutions/tree/master/_2026).
+Day three was, well, day three. As of the moment of writing this, I am yet to solve the second part. I felt very good after solving the first part, and as part of my commitment to problem solving muscle training, all solutions are my own, from my own research and not AI generated. If you want to see the actual code, you can find [my solution on GitHub](https://github.com/brianobot/advent-of-code-solutions/tree/master/_2026).
 
-Merry Christmas again 🎉✨
+Merry Christmas 🎉✨

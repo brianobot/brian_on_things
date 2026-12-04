@@ -5,8 +5,92 @@
     <link rel="self" type="application/atom+xml" href="https://brianobot.tech/atom.xml"/>
     <link rel="alternate" type="text/html" href="https://brianobot.tech"/>
     <generator uri="https://www.getzola.org/">Zola</generator>
-    <updated>2026-12-03T00:00:00+00:00</updated>
+    <updated>2026-12-04T00:00:00+00:00</updated>
     <id>https://brianobot.tech/atom.xml</id>
+    <entry xml:lang="en">
+        <title>Advent of Code Day Three - 2026</title>
+        <published>2026-12-04T00:00:00+00:00</published>
+        <updated>2026-12-04T00:00:00+00:00</updated>
+        
+        <author>
+          <name>Brian Obot</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://brianobot.tech/blog/advent-of-code-2026-day-three/"/>
+        <id>https://brianobot.tech/blog/advent-of-code-2026-day-three/</id>
+        
+        <content type="html" xml:base="https://brianobot.tech/blog/advent-of-code-2026-day-three/">&lt;h2 id=&quot;introduction&quot;&gt;Introduction&lt;/h2&gt;
+&lt;p&gt;This post is part of my &lt;a href=&quot;https://brianobot.tech/blog/advent-of-code-2026/&quot;&gt;Advent of Code 2026 series&lt;/a&gt;. Before committing to this article, I hope you, the reader, have solved or attempted the &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://adventofcode.com/2026/day/3&quot;&gt;puzzle&lt;/a&gt; and are using this article as additional learning material to see how I went about solving mine. Whatever the case, happy reading 🎉&lt;/p&gt;
+&lt;p&gt;I read the questions for part 1 and I did understand the English alright, but! I found myself lost on where to even start from, I knew deep inside of me that this was some grid-based problem, but where and how? Looking back now, I know what made me confused, I saw an animation for the solution while completing day two&#39;s problem and looking through other people&#39;s process on reddit, and my mind tried to think of the solution from the POV of the animation I had seen.&lt;/p&gt;
+&lt;p&gt;Like many a problem in life, what it took from me was taking steps back and a hand drawn plan that revealed an obvious pattern than my brain understand trivially by sight.&lt;/p&gt;
+&lt;h2 id=&quot;the-puzzle-in-plain-words&quot;&gt;The puzzle: In plain words&lt;/h2&gt;
+&lt;h3 id=&quot;part-1&quot;&gt;Part 1&lt;/h3&gt;
+&lt;p&gt;The goal of the puzzle is to count the number of squares that can be mapped out from a grid where each node can either be a dot representing a spot in a forest without a tree or an # represent a spot with a tree. In order words the goal is to count the number
+times that four trees occur exactly at the four corners of a grid-aligned square.&lt;/p&gt;
+&lt;p&gt;An example forest:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-l-code z-d-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;#...#&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;.....&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;.....&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;.....&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;#...#&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;This forest contains one square&lt;/p&gt;
+&lt;pre class=&quot;giallo z-l-code z-d-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;#..#&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;.##.&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;.##.&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;#..#&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;This forest contains two squares&lt;/p&gt;
+&lt;p&gt;Counting by hand, it is quite easy to get the count for the number of squares formed by the trees, but like is the nature of the puzzles in the series, we have to develop an algorithm for solving this programmatically.&lt;/p&gt;
+&lt;h3 id=&quot;part-2&quot;&gt;Part 2&lt;/h3&gt;
+&lt;blockquote&gt;
+&lt;p&gt;Yet to complete this part&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h2 id=&quot;the-solution-in-pseudocode-ish-python&quot;&gt;The solution: In pseudocode-ish Python&lt;/h2&gt;
+&lt;p&gt;I structure my solution scripts so that they read from a file that contains the input and then perform the analysis on that input.&lt;/p&gt;
+&lt;h3 id=&quot;step-1-read-input-from-a-file&quot;&gt;Step 1: Read input from a file&lt;/h3&gt;
+&lt;p&gt;Here is a short excerpt of a sample input for the puzzle:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-l-code z-d-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;#...#&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;.....&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;.....&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;.....&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;#...#&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;After reading this from a file, in order to better reflect the grid-based nature of the problem, I converted the input from a string to a list of list where the inner list represent rows and each element in it the columns.&lt;/p&gt;
+&lt;h3 id=&quot;step-2-part-1-implement-the-main-logic-for-the-count&quot;&gt;Step 2 (Part 1): Implement the main logic for the count&lt;/h3&gt;
+&lt;h4 id=&quot;attempt-1-which-was-the-only-attempt-even-though-it-stretched-out-a-bit&quot;&gt;Attempt 1 - Which was the only attempt even though it stretched out a bit&lt;/h4&gt;
+&lt;p&gt;Before writing any code logic, I tried to make sense of what it meant to be a square, I mean, ofcourse it&#39;s obvious from looking, four sides of equal lengths and 90° angle between each vertices. while tracing out a few points by hand, I developed a decision tree, a node &lt;code&gt;A&lt;/code&gt; was part of a square only if another node at horizontal distance &lt;code&gt;x&lt;/code&gt; to the right of &lt;code&gt;A&lt;/code&gt; was also an &lt;code&gt;#&lt;/code&gt; and another node &lt;code&gt;x&lt;/code&gt; distance below &lt;code&gt;A&lt;/code&gt; was also &lt;code&gt;#&lt;/code&gt; and lastly a third node &lt;code&gt;x&lt;/code&gt; distance to the right of &lt;code&gt;A&lt;/code&gt; and &lt;code&gt;x&lt;/code&gt; distance below was also an &lt;code&gt;#&lt;/code&gt;&lt;/p&gt;
+&lt;p&gt;From this little decision tree, all I really cared about was finding the top left node for a potential square and validating that it&#39;s part of a square by checking the same &lt;code&gt;x&lt;/code&gt; distance for the other three nodes. For each valid one, I would keep record of it and continue with the check until the array of array was exhausted.&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;https://brianobot.tech/blog/advent-of-code-2026-day-three/square-scan.gif&quot; alt=&quot;Animation scanning a 6×6 forest grid row by row: each tree is tried as the top-left corner A, and for every distance x the right, below and diagonal corners are checked in turn until four squares are found&quot; /&gt;&lt;/p&gt;
+&lt;p&gt;Solution pseudocode&lt;/p&gt;
+&lt;pre class=&quot;giallo z-l-code z-d-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;forest = read_input_into_an_array_of_array()&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;squares count = 0&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;rows, cols = number the lines in the puzzle input, length of each line in the puzzle input&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;for each row_index, line in enumerated(forest):&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  for each col_index, spot in enumerated(line):&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  &lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    if the spot if not a tree ignore it and continue the inner loop &lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    # this line below assumes that the range has an exclusive upper bound like in Python and Rust&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    for each x in the range of 1 to minimum_of(rows - row_index, cols - col_index)&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;      if it &lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;        ( &lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;          has_a_tree_to_right_at_distance(x) &lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;          and has_a_tree_to_the_bottom_at_distance(x) &lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;          and has_a_tree_to_the_right_bottom_diagonal(x)&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;        ):&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;          increment the squares count by 1&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;the final squares count would show the total number of squares &lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h3 id=&quot;step-3-part-2-coming-soon&quot;&gt;Step 3 (Part 2): Coming soon&lt;/h3&gt;
+&lt;blockquote&gt;
+&lt;p&gt;Yet to complete this 🫠&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h2 id=&quot;conclusion&quot;&gt;Conclusion&lt;/h2&gt;
+&lt;p&gt;Day three was, well, day three. As of the moment of writing this, I am yet to solve the second part. I felt very good after solving the first part, and as part of my commitment to problem solving muscle training, all solutions are my own, from my own research and not AI generated. If you want to see the actual code, you can find &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://github.com/brianobot/advent-of-code-solutions/tree/master/_2026&quot;&gt;my solution on GitHub&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;Merry Christmas 🎉✨&lt;/p&gt;
+</content>
+        
+    </entry>
     <entry xml:lang="en">
         <title>Advent of Code Day Two - 2026</title>
         <published>2026-12-03T00:00:00+00:00</published>
