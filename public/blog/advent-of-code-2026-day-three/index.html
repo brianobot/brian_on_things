@@ -20,7 +20,7 @@
 		
 	
 
-	<meta name="description" content="Explainer for day three&#39;s puzzles, walking through my approach step by step in pseudocode, with my Python and Rust solution linked on GitHub">
+	<meta name="description" content="Explainer for day three&#39;s puzzles, walking through my approach step by step in pseudocode, with my Python and Rust solutions linked on GitHub">
 	<meta name="author" content="Brian Obot">
 	<link rel="canonical" href="https://brianobot.tech/blog/advent-of-code-2026-day-three/">
 	
@@ -41,7 +41,7 @@
 	
 		
 	
-	<meta property="og:description" content="4 min read · Explainer for day three&#39;s puzzles, walking through my approach step by step in pseudocode, with my Python and Rust solution linked on GitHub">
+	<meta property="og:description" content="4 min read · Explainer for day three&#39;s puzzles, walking through my approach step by step in pseudocode, with my Python and Rust solutions linked on GitHub">
 	<meta property="og:url" content="https://brianobot.tech/blog/advent-of-code-2026-day-three/">
 	<meta property="og:locale" content="en_US">
 
@@ -71,7 +71,7 @@
 		<meta name="twitter:card" content="summary_large_image">
 	
 	<meta name="twitter:title" content="Advent of Code Day Three - 2026">
-	<meta name="twitter:description" content="4 min read · Explainer for day three&#39;s puzzles, walking through my approach step by step in pseudocode, with my Python and Rust solution linked on GitHub">
+	<meta name="twitter:description" content="4 min read · Explainer for day three&#39;s puzzles, walking through my approach step by step in pseudocode, with my Python and Rust solutions linked on GitHub">
 	
 		<meta name="twitter:label1" content="Reading time">
 		<meta name="twitter:data1" content="4 min read">
@@ -88,7 +88,7 @@
 		"@context": "https://schema.org",
 		"@type": "BlogPosting",
 		"headline": "Advent of Code Day Three - 2026",
-		"description": "Explainer for day three's puzzles, walking through my approach step by step in pseudocode, with my Python and Rust solution linked on GitHub",
+		"description": "Explainer for day three's puzzles, walking through my approach step by step in pseudocode, with my Python and Rust solutions linked on GitHub",
 		"url": "https://brianobot.tech/blog/advent-of-code-2026-day-three/",
 		"mainEntityOfPage": "https://brianobot.tech/blog/advent-of-code-2026-day-three/",
 		"datePublished": "2026-12-04T00:00:00+00:00",
@@ -2248,13 +2248,6 @@ html.dark .z-d-us { text-decoration: underline line-through; }
 								</div>
 							</li>
 						
-							<li>
-								<div class="toc-row">
-									<span class="toc-bar"></span>
-									<a class="toc-item" href="#part-2" aria-label="Scroll to section: Part 2">Part 2</a>
-								</div>
-							</li>
-						
 					</ul>
 				
 			</li>
@@ -2324,7 +2317,7 @@ html.dark .z-d-us { text-decoration: underline line-through; }
 				<h1>Advent of Code Day Three - 2026</h1>
 
 				
-					<blockquote class="post-description"><q>Explainer for day three&#39;s puzzles, walking through my approach step by step in pseudocode, with my Python and Rust solution linked on GitHub</q></blockquote>
+					<blockquote class="post-description"><q>Explainer for day three&#39;s puzzles, walking through my approach step by step in pseudocode, with my Python and Rust solutions linked on GitHub</q></blockquote>
 				
 			</div>
 
@@ -2334,72 +2327,66 @@ html.dark .z-d-us { text-decoration: underline line-through; }
 		<div id="content" class="prose">
 			<h2 id="introduction">Introduction</h2>
 <p>This post is part of my <a href="https://brianobot.tech/blog/advent-of-code-2026/">Advent of Code 2026 series</a>. Before committing to this article, I hope you, the reader, have solved or attempted the <a rel="noopener external" target="_blank" href="https://adventofcode.com/2026/day/3">puzzle</a> and are using this article as additional learning material to see how I went about solving mine. Whatever the case, happy reading 🎉</p>
-<p>I read the questions for part 1 and I did understand the English alright, but! I found myself lost on where to even start from, I knew deep inside of me that this was some grid-based problem, but where and how? Looking back now, I know what made me confused, I saw an animation for the solution while completing day two's problem and looking through other people's process on reddit, and my mind tried to think of the solution from the POV of the animation I had seen.</p>
-<p>Like many a problem in life, what it took from me was taking steps back and a hand drawn plan that revealed an obvious pattern than my brain understand trivially by sight.</p>
+<p>I read the questions for part 1 and I did understand the English alright, but! I found myself lost on where to even start. I knew deep inside of me that this was some grid-based problem, but where and how? Looking back now, I know what confused me. While completing day two's problem and looking through other people's process on Reddit, I saw an animation of the solution, and my mind tried to think of the solution from the POV of the animation I had seen.</p>
+<p>Like many a problem in life, what it took was a few steps back and a hand-drawn plan that spelled out the pattern my brain picks up trivially by sight.</p>
 <h2 id="the-puzzle-in-plain-words">The puzzle: In plain words</h2>
 <h3 id="part-1">Part 1</h3>
-<p>The goal of the puzzle is to count the number of squares that can be mapped out from a grid where each node can either be a dot representing a spot in a forest without a tree or an # represent a spot with a tree. In order words the goal is to count the number
-times that four trees occur exactly at the four corners of a grid-aligned square.</p>
+<p>The goal of the puzzle is to count the number of squares that can be mapped out from a grid where each node can either be a dot representing a spot in a forest without a tree or a <code>#</code> representing a spot with a tree. In other words, the goal is to count the number of times that four trees occur exactly at the four corners of a grid-aligned square.</p>
 <p>An example forest:</p>
 <pre class="giallo z-l-code z-d-code" ><code data-lang="plain"><span class="giallo-l"><span>#...#</span></span>
 <span class="giallo-l"><span>.....</span></span>
 <span class="giallo-l"><span>.....</span></span>
 <span class="giallo-l"><span>.....</span></span>
 <span class="giallo-l"><span>#...#</span></span></code></pre>
-<p>This forest contains one square</p>
+<p>This forest contains one square.</p>
 <pre class="giallo z-l-code z-d-code" ><code data-lang="plain"><span class="giallo-l"><span>#..#</span></span>
 <span class="giallo-l"><span>.##.</span></span>
 <span class="giallo-l"><span>.##.</span></span>
 <span class="giallo-l"><span>#..#</span></span></code></pre>
-<p>This forest contains two squares</p>
-<p>Counting by hand, it is quite easy to get the count for the number of squares formed by the trees, but like is the nature of the puzzles in the series, we have to develop an algorithm for solving this programmatically.</p>
-<h3 id="part-2">Part 2</h3>
-<blockquote>
-<p>Yet to complete this part</p>
-</blockquote>
+<p>This forest contains two squares.</p>
+<p>Counting by hand, it is quite easy to get the count for the number of squares formed by the trees, but as is the nature of the puzzles in this series, we have to develop an algorithm for solving this programmatically.</p>
 <h2 id="the-solution-in-pseudocode-ish-python">The solution: In pseudocode-ish Python</h2>
 <p>I structure my solution scripts so that they read from a file that contains the input and then perform the analysis on that input.</p>
 <h3 id="step-1-read-input-from-a-file">Step 1: Read input from a file</h3>
 <p>Here is a short excerpt of a sample input for the puzzle:</p>
-<pre class="giallo z-l-code z-d-code" ><code data-lang="plain"><span class="giallo-l"><span>#...#</span></span>
-<span class="giallo-l"><span>.....</span></span>
-<span class="giallo-l"><span>.....</span></span>
-<span class="giallo-l"><span>.....</span></span>
-<span class="giallo-l"><span>#...#</span></span></code></pre>
-<p>After reading this from a file, in order to better reflect the grid-based nature of the problem, I converted the input from a string to a list of list where the inner list represent rows and each element in it the columns.</p>
+<pre class="giallo z-l-code z-d-code" ><code data-lang="plain"><span class="giallo-l"><span>#..#</span></span>
+<span class="giallo-l"><span>.##.</span></span>
+<span class="giallo-l"><span>.##.</span></span>
+<span class="giallo-l"><span>#..#</span></span></code></pre>
+<p>After reading this from a file, in order to better reflect the grid-based nature of the problem, I converted the input from a string to a list of lists, where the inner lists represent rows and each element in them a column.</p>
 <h3 id="step-2-part-1-implement-the-main-logic-for-the-count">Step 2 (Part 1): Implement the main logic for the count</h3>
 <h4 id="attempt-1-which-was-the-only-attempt-even-though-it-stretched-out-a-bit">Attempt 1 - Which was the only attempt even though it stretched out a bit</h4>
-<p>Before writing any code logic, I tried to make sense of what it meant to be a square, I mean, ofcourse it's obvious from looking, four sides of equal lengths and 90° angle between each vertices. while tracing out a few points by hand, I developed a decision tree, a node <code>A</code> was part of a square only if another node at horizontal distance <code>x</code> to the right of <code>A</code> was also an <code>#</code> and another node <code>x</code> distance below <code>A</code> was also <code>#</code> and lastly a third node <code>x</code> distance to the right of <code>A</code> and <code>x</code> distance below was also an <code>#</code></p>
-<p>From this little decision tree, all I really cared about was finding the top left node for a potential square and validating that it's part of a square by checking the same <code>x</code> distance for the other three nodes. For each valid one, I would keep record of it and continue with the check until the array of array was exhausted.</p>
+<p>Before writing any code logic, I tried to make sense of what it meant to be a square, I mean, of course it's obvious from looking: four sides of equal length and a 90° angle at every corner. While tracing out a few points by hand, I developed a decision tree: a node <code>A</code> was the top-left corner of a square only if another node at a horizontal distance <code>x</code> to the right of <code>A</code> was also a <code>#</code>, another node <code>x</code> distance below <code>A</code> was also a <code>#</code>, and lastly a third node <code>x</code> distance to the right of <code>A</code> and <code>x</code> distance below was also a <code>#</code>.</p>
+<p>From this little decision tree, all I really cared about was finding the top left node for a potential square and validating that it's part of a square by checking the same <code>x</code> distance for the other three nodes. For each valid one, I would keep a record of it and continue with the check until the array of arrays was exhausted.</p>
 <p><img src="https://brianobot.tech/blog/advent-of-code-2026-day-three/square-scan.gif" alt="Animation scanning a 6×6 forest grid row by row: each tree is tried as the top-left corner A, and for every distance x the right, below and diagonal corners are checked in turn until four squares are found" /></p>
-<p>Solution pseudocode</p>
+<p>Solution pseudocode:</p>
 <pre class="giallo z-l-code z-d-code" ><code data-lang="plain"><span class="giallo-l"><span>forest = read_input_into_an_array_of_array()</span></span>
 <span class="giallo-l"></span>
 <span class="giallo-l"><span>squares count = 0</span></span>
-<span class="giallo-l"><span>rows, cols = number the lines in the puzzle input, length of each line in the puzzle input</span></span>
+<span class="giallo-l"><span>rows, cols = number of lines in the puzzle input, length of each line in the puzzle input</span></span>
 <span class="giallo-l"></span>
 <span class="giallo-l"><span>for each row_index, line in enumerated(forest):</span></span>
 <span class="giallo-l"><span>  for each col_index, spot in enumerated(line):</span></span>
 <span class="giallo-l"><span>  </span></span>
-<span class="giallo-l"><span>    if the spot if not a tree ignore it and continue the inner loop </span></span>
+<span class="giallo-l"><span>    if the spot is not a tree ignore it and continue the inner loop </span></span>
 <span class="giallo-l"><span>    # this line below assumes that the range has an exclusive upper bound like in Python and Rust</span></span>
 <span class="giallo-l"><span>    for each x in the range of 1 to minimum_of(rows - row_index, cols - col_index)</span></span>
 <span class="giallo-l"></span>
 <span class="giallo-l"><span>      if it </span></span>
 <span class="giallo-l"><span>        ( </span></span>
-<span class="giallo-l"><span>          has_a_tree_to_right_at_distance(x) </span></span>
+<span class="giallo-l"><span>          has_a_tree_to_the_right_at_distance(x) </span></span>
 <span class="giallo-l"><span>          and has_a_tree_to_the_bottom_at_distance(x) </span></span>
 <span class="giallo-l"><span>          and has_a_tree_to_the_right_bottom_diagonal(x)</span></span>
 <span class="giallo-l"><span>        ):</span></span>
 <span class="giallo-l"><span>          increment the squares count by 1</span></span>
 <span class="giallo-l"></span>
-<span class="giallo-l"><span>the final squares count would show the total number of squares </span></span>
+<span class="giallo-l"><span>the final squares count is the total number of squares</span></span>
 <span class="giallo-l"></span></code></pre><h3 id="step-3-part-2-coming-soon">Step 3 (Part 2): Coming soon</h3>
 <blockquote>
 <p>Yet to complete this 🫠</p>
 </blockquote>
 <h2 id="conclusion">Conclusion</h2>
-<p>Day three was, well, day three. As of the moment of writing this, I am yet to solve the second part. I felt very good after solving the first part, and as part of my commitment to problem solving muscle training, all solutions are my own, from my own research and not AI generated. If you want to see the actual code, you can find <a rel="noopener external" target="_blank" href="https://github.com/brianobot/advent-of-code-solutions/tree/master/_2026">my solution on GitHub</a>.</p>
+<p>Day three was, well, day three. As of the moment of writing this, I am yet to solve the second part. I felt very good after solving the first part, and as part of my commitment to problem-solving muscle training, all solutions are my own, from my own research, and not AI-generated. If you want to see the actual code, you can find <a rel="noopener external" target="_blank" href="https://github.com/brianobot/advent-of-code-solutions/tree/master/_2026">my solution on GitHub</a>.</p>
 <p>Merry Christmas 🎉✨</p>
 
 		</div>

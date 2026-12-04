@@ -13,7 +13,7 @@ This is the personal blog of Brian Obot, a software engineer and Python & Rust d
 
 ## Posts
 
-- [Advent of Code Day Three - 2026](https://brianobot.tech/blog/advent-of-code-2026-day-three/): Explainer for day three's puzzles, walking through my approach step by step in pseudocode, with my Python and Rust solution linked on GitHub
+- [Advent of Code Day Three - 2026](https://brianobot.tech/blog/advent-of-code-2026-day-three/): Explainer for day three's puzzles, walking through my approach step by step in pseudocode, with my Python and Rust solutions linked on GitHub
 - [Advent of Code Day Two - 2026](https://brianobot.tech/blog/advent-of-code-2026-day-two/): Explainer for day two's puzzles, walking through my approach step by step in pseudocode, with my Python solution linked on GitHub
 - [Advent of Code Day One - 2026](https://brianobot.tech/blog/advent-of-code-2026-day-one/): Explainer for day one's puzzles, walking through my approach step by step in pseudocode, with my Python and Rust solutions linked on GitHub
 - [My Plans for Advent of Code - 2026](https://brianobot.tech/blog/advent-of-code-2026/): My plan for Advent of Code 2026: 12 days of puzzles, no AI-generated code, solutions in Python, Rust and Pylox, and a write-up for each day's puzzles
