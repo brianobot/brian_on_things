@@ -21,7 +21,7 @@ A combinatorial optimization problem has three components. First, a finite [grou
 
 Take a concrete case. Five villages must be connected by road so that you can travel between any two of them, and each possible road has a construction cost. The ground set `E` is the list of all possible roads. A feasible solution `F` is any set of roads that connects all five villages. The cost of a solution is the sum of its road costs. The problem is to find the cheapest feasible set.
 
-A single proble like the one above is called the problem, a particular input, such as these five villages with these exact costs, is called an **instance**. An algorithm must work for every instance, not just one.
+A single problem like the one above is called the problem, a particular input, such as these five villages with these exact costs, is called an **instance**. An algorithm must work for every instance, not just one.
 
 ## Why bother, when brute force is an option?
 The obvious method is to list every feasible solution, score each and then keep the best. This works for tiny instances and fails almost immediately for real ones. if you have n items and must choose a subset, there are 2^n subsets. For n=50, that is over a quadrillion. If you must order n cities into a tour, there are (n-1)!/2 distinct tours; for 25 cities that is about 3 X 10^23, which a computer doing billion tours per second would need million of years to enumerate. Now I dare you to try solving this by listing all feasible solutions and then scoring each.
@@ -35,3 +35,126 @@ The problem with these problem is not about writing code, its about finding a st
 
 These are closely related, and if you can solve the decision problem quickly, you can solve the optimization version by repeatedly asking the decision with different values of k (a binary search on k). This is why theorists mostly study the decision versions: the yes/no form is cleaner to analyze, and difficulty caries over to the optimization form.
 
+## Easy vs Hard: Complexity in Plain Language
+An algorithm runs in polynomial time if its running time grows like n^2 or n^3 as the input size n grows. it runs in exponential time if the running time grows like 2^n. The difference is dramatic, doubling n only multiplies it for a polynomial algorithm by a fixed factor, but it squares it for the exponential one.
+
+The class P contains the decision problems solvable in polynomial time (yes! the same P going around the media lately in relation to the P = NP math problem). The class NP contains the decision problems where, if someone hands you a proposed solution, you can check t quickly. It says nothing about being able to find the solution easily, only the verification is easy. Every problem in P is also in NP.
+
+### P 
+P stands for Polynomial time, These are problems that can be solved efficiently, e.g sorting a list
+  - O(n²)
+  - O(n³)
+  - O(n⁴)
+  - O(n⁵)
+  
+### NP
+NP stands for Nondeterministic Polynomial time. A problem is in NP if when someone gives you a proposed solution, you can verify whether that solution is correct in polynomial time. NP doesn't mean a problem is difficul to solve, it just means it can be verified easily
+
+> P is about solving and NP is about verifying
+
+### NP-Hard
+A problem is NP-hard if solving it quickly would let you solve every problem in NP quickly. This doesnt mean a problem can not be solved efficiently, it means we don't generally know a polynomial-time algorithm for NP-hard problems. This is a statement about the worst case over all instances. it's important to note that some NP-Hard problems are not in NP.
+
+### NP-Complete
+Problems that are both NP and NP-Hard. These are the hardest problems within NP.
+
+<hr/><br/>
+
+Before we continue, I think it's only neccesary to define some more grammar that would make the coming sections more easy to digest
+
+### More Definitions
+
+- **Reduction**: is a way to convert one problem into another to compare how hard they are.
+- **Lower bound**: is the minimum amount of work or resources an algorithm needs to solve a problem.
+- **Pseudo-polynomial**: are algorithms that work like polynomial time problems based value of the input and not the size of the input
+- **Approximation ratio**: is the worst-case guarantee of how close a fast (P) algorithm's answer get to the true optimal solution (OPT)
+
+
+## Recognizing a problem shape
+Before designing an algorithm for a problem, it is important to recognise the shape of the problem in order to know how to solve it.
+Many problems like connecting electricity substations, assigning workers to jobs, delivering packages scheduling meetings or placing security cameras might look like completely different problems. But mathematically, many of them are variations of a handful of classic problems.
+
+Most algorithmic optimizations problems have three ingredients
+1. Input: The information you're given
+2. Constraints: The rules your solutions must obey
+3. Objective: What you're trying to maximize or minimise
+
+Consider the problem 
+
+You have five cities and want to connect to them using roads. Every possible road has a construction cost. You want every city to be reachable from other city while spending as little money as possible.
+
+the ingredients for this problem:
+
+| Ingredient | Our example |
+| :--- | :--- |
+| Input | Fives cities and possible roads |
+| Constraint | Every city must be connected |
+| Objective | Minimize construction cost |
+
+This is an optimization problem.
+
+There might be thousands of possible combinations of roads, but we don't want just any combination. we want the cheapest valid combination. This creates a distinction between a feasible solution and an optimal solution, as a feasible solution satisfies all the constraints, but an optimal solution is the best feasible solution according to the objective.
+
+## Some classic problems
+### Minimum Spanning Tree
+**The Problem**: Imagine you're responsible for connecting five electricity substations. You have several possible connections, but each connection costs money. Your objective is connect every substation while spending as little as possible. This is exactly the minimum spanning tree problem.
+
+![Two graphs of five substations A to E. Left: all eight possible connections with costs 2 to 8. Right: the minimum spanning tree, highlighting links B–C (2), A–C (3), D–E (3) and B–D (5) for a total cost of 13](minimum-spanning-tree.webp)
+
+when connecting the vertices in the minimum spanning tree problem, cycles must be removed, and a simple math try to ensure this is the case is to ensure that the edges present in the connected graph at the end must one less than the number of vertices
+
+$$V - 1 \text{ edges}$$
+
+For our 5 substation example that is 4 edges.
+
+**How to Solve it**: There are two famous algorithms to solve this problem
+1. Kruskal's algorithm: 
+   - Sort all edges by increasing weights.
+   - Start with no edges selected.
+   - Pick the cheapest available edge.
+   - if adding it creates a cycle reject it.
+   - Otherwise, accept it.
+   - Continue until you have V - 1 edges.
+
+2. Prim's algorithm:
+   - Start from any vertex
+   - Look at all the edges connecting your current tree to an unvisited vertex
+   - Pick the cheapest one
+   - Add the vertex
+   - Repeat until every vertex is included
+
+Both of these algorithms are greedy algorithms. The important idea here is that they both make the cheapest locally valid optimal and in this particular problem, mathmatical properties guarantee that these choices produce a globally optimal solution.
+
+**When to Use MST**: Use this whenever a problems asks for the following 
+- Connect all locations.
+- Minimize the total connection cost.
+- Ensure everything is connected.
+- Avoid unneccerary connection.
+    
+### Shortest Path
+**The Problem**: This is easy to confuse with the MST problem in that they both use graphs with weighted edges. But for the shortest path problem the objective is to find the shortest route from a start to a destination from a set of routes. The aim is not to connect the vertices like in the MST problem, but to find the shortest route between two vertice and this means alot of vertices might not be involved in the solution route.
+
+| Route | Distance |
+|-------|----------|
+| A → B | 4 km |
+| A → C | 2 km |
+| C → B | 1 km |
+| B → D | 5 km |
+| C → D | 8 km |
+
+You want to travel from A to D.
+
+There are two possible routes worth considering:
+
+**Route 1:** A → B → D
+
+4 + 5 = **9 km**
+
+**Route 2:** A → C → B → D
+
+2 + 1 + 5 = **8 km**
+
+![Two copies of a graph with stops A, B, C and D. Left: route 1, A to B to D, highlighted for a total of 9 km. Right: route 2, A to C to B to D, highlighted for a total of 8 km](shortest-path.webp)
+
+
+**How to solve it**: Dijkstra's algorithm solves the shortest path problem when all the edge weights are non-negative.
