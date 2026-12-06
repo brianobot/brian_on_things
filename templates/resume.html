@@ -1,5 +1,7 @@
 {% extends "_base.html" %}
 
+{% block page_css %}{% set css_name = "resume" %}{% include "_css.html" %}{% endblock page_css %}
+
 {% block title %}{% if page.extra.seo_title %}{{ page.extra.seo_title }}{% else %}{{ page.title }} • {{ config.title }}{% endif %}{% endblock title %}
 
 {% block main %}

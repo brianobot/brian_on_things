@@ -1,5 +1,7 @@
 {% extends "_base.html" %}
 
+{% block page_css %}{% set css_name = "not-found" %}{% include "_css.html" %}{% endblock page_css %}
+
 {% block title %}Page not found • {{ config.title }}{% endblock title %}
 
 {# a 404 should never be indexed, whatever URL it was served under #}

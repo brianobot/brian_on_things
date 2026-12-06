@@ -14,7 +14,7 @@
 		</div>
 
 		<div id="content" class="prose">
-			{{ page.content | safe }}
+			{% set html = page.content %}{% include "_content.html" %}
 		</div>
 	</article>
 

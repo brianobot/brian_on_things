@@ -1,0 +1,12 @@
+{#- One stylesheet from sass/, named by `css_name` (set just before including this).
+    Production builds inline it, so no stylesheet request blocks the first render (and
+    minify_html shrinks it). `zola serve` links the compiled /<name>.css instead: it doesn't
+    re-render pages when only sass/ changes, so inlined CSS would go stale while editing.
+    Every page gets "base" from _base.html; a template adds its own sheet in {% block page_css %}. -#}
+{% if config.mode == "build" %}
+	<style>
+{{ load_data(path="sass/" ~ css_name ~ ".scss", format="plain") | safe }}
+	</style>
+{% else %}
+	<link rel="stylesheet" href="{{ get_url(path=css_name ~ '.css', trailing_slash=false) }}">
+{% endif %}

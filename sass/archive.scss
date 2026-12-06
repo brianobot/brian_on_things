@@ -1,0 +1,73 @@
+/* Archive — templates/archive.html (the blog section).
+   Plain CSS on purpose: production builds paste this file into each page that needs it
+   (see templates/_css.html), so it must not use Sass features. */
+
+/* ---------------------------------------------------------------------------
+   Archive — posts grouped by year, with the year as a ghosted watermark
+   --------------------------------------------------------------------------- */
+.archive #content-header h1 { margin-bottom: 1.5rem; }
+.archive #content-header h1:has(+ .archive-summary) { margin-bottom: 0.5rem; }
+
+.archive-summary { margin-bottom: 2rem; }
+.archive-summary p { margin: 0; }
+.archive-nb {
+	margin-top: 1.25rem !important;
+	padding-inline-start: 0.75rem;
+	border-inline-start: 2px solid hsl(var(--border));
+	font-size: 0.875rem;
+	color: hsl(var(--muted-foreground));
+}
+.archive-nb strong { color: hsl(var(--foreground)); }
+.archive-stats {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.25rem 0.5rem;
+	margin-top: 0.5rem !important;
+	font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+	font-size: 0.8125rem;
+	color: hsl(var(--muted-foreground));
+}
+
+.year-group {
+	position: relative;
+	margin-top: 5rem;
+}
+
+.year-mark {
+	position: absolute;
+	inset-inline-start: -1.5rem;
+	top: -4rem;
+	z-index: 0;
+	margin: 0;
+	font-size: 8rem;
+	font-weight: 700;
+	line-height: 1;
+	color: transparent;
+	opacity: 0.1;
+	-webkit-text-stroke: 2px hsl(var(--foreground));
+	user-select: none;
+}
+
+.year-count {
+	position: relative;
+	z-index: 1;
+	margin: 0 0 0.25rem;
+	padding-inline: 1.25rem;
+	color: hsl(var(--muted-foreground));
+}
+
+.archive-list { gap: 0; }
+
+/* borderless rows so the watermark reads through behind them */
+.archive-row {
+	position: relative;
+	z-index: 1;
+	border: 0;
+	background-color: transparent;
+	padding-block: 0.5rem;
+}
+
+@media (max-width: 639px) {
+	.year-mark { font-size: 5.5rem; top: -2.75rem; inset-inline-start: -0.5rem; }
+	.year-group { margin-top: 3.5rem; }
+}

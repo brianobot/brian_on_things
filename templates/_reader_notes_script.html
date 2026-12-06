@@ -1,0 +1,443 @@
+<script>
+	// Reader notes (markup in _reader_notes.html). Notes are kept in localStorage under
+	// "reader-notes:<path>" as [{ id, quote, anchor, note, at }] and only leave the browser when
+	// the reader presses one of the send buttons, which open their own email / WhatsApp / X.
+	//
+	// Adding a note:
+	//  - mouse: hovering a paragraph (or list item, heading, image, code block…) shows a square +
+	//    in the right margin. If text in that block is selected, the note quotes the selection,
+	//    otherwise the start of the block. Blocks with notes get a count square in the margin.
+	//  - touch: no hover, so selecting text shows an "Add note" button docked at the bottom.
+	(function () {
+		const panel = document.getElementById('reader-notes')
+		const content = document.getElementById('content')
+		if (!panel || !content) return
+
+		// storage can be blocked (private mode, strict settings): keep the feature hidden then
+		const KEY = 'reader-notes:' + location.pathname
+		let notes
+		try {
+			notes = JSON.parse(localStorage.getItem(KEY) || '[]')
+			if (!Array.isArray(notes)) notes = []
+			localStorage.setItem('reader-notes:probe', '1')
+			localStorage.removeItem('reader-notes:probe')
+		} catch {
+			return
+		}
+
+		const $ = (id) => document.getElementById(id)
+		const addBtn = $('rn-add'), plusBtn = $('rn-plus'), composer = $('rn-composer'), fab = $('rn-fab')
+		const quoteEl = $('rn-composer-quote'), textEl = $('rn-text'), statusEl = $('rn-status')
+		const { title, url, email, whatsapp, xId } = panel.dataset
+		const mouse = window.matchMedia('(hover: hover) and (pointer: fine)').matches
+		const narrow = window.matchMedia('(max-width: 639px)')
+
+		// floating pieces live on <body> so the article layout can't clip or offset them
+		for (const el of [addBtn, plusBtn, composer, fab]) document.body.appendChild(el)
+		const markers = document.createElement('div')
+		markers.className = 'rn-markers'
+		document.body.appendChild(markers)
+
+		const norm = (s) => s.replace(/\s+/g, ' ').trim()
+		const clip = (s, n) => (s.length > n ? s.slice(0, n).replace(/\s+\S*$/, '') + '…' : s)
+		const persist = () => {
+			try {
+				if (notes.length) localStorage.setItem(KEY, JSON.stringify(notes))
+				else localStorage.removeItem(KEY)
+			} catch {}
+		}
+		let statusTimer
+		const status = (msg) => {
+			statusEl.textContent = msg
+			clearTimeout(statusTimer)
+			statusTimer = setTimeout(() => { statusEl.textContent = '' }, 6000)
+		}
+
+		// ---- the blocks a note can attach to -------------------------------------------------
+		const BLOCKS = ':scope > p, :scope > ul > li, :scope > ol > li, :scope > h2, :scope > h3, :scope > h4,'
+			+ ':scope > pre, :scope > blockquote, :scope > table, :scope > figure'
+		// cached: the hover tracker asks on every frame. Cleared when the layout changes.
+		let blockCache = null
+		const blocks = () => blockCache || (blockCache = Array.from(content.querySelectorAll(BLOCKS))
+			.filter((el) => el.offsetHeight > 0 && (norm(el.textContent) || el.querySelector('img'))))
+
+		// what the block is called in a note: its text, or the image's alt text
+		// visible text only: rendered math keeps a hidden copy of its source for screen readers
+		function visibleText(el) {
+			if (!el.querySelector('.katex-mathml')) return el.textContent
+			const copy = el.cloneNode(true)
+			copy.querySelectorAll('.katex-mathml').forEach((n) => n.remove())
+			return copy.textContent
+		}
+		function blockLabel(el) {
+			const text = norm(visibleText(el))
+			const img = el.querySelector('img')
+			if (img && text.length < 3) return 'Image: ' + clip(norm(img.alt || 'untitled'), 90)
+			return clip(text, 100)
+		}
+		// stable key used to find the block again on the next visit
+		const anchorOf = (el) => norm(el.textContent).slice(0, 80) || 'img:' + (el.querySelector('img')?.getAttribute('src') || '')
+
+		function blockForNote(n, list) {
+			if (n.anchor) {
+				const hit = list.find((el) => anchorOf(el) === n.anchor)
+					|| list.find((el) => n.anchor.length > 20 && anchorOf(el).startsWith(n.anchor.slice(0, 40)))
+				if (hit) return hit
+			}
+			// older notes only have the quote: look for the block containing it
+			const q = (n.quote || '').replace(/…$/, '')
+			return q ? list.find((el) => norm(el.textContent).includes(q)) : null
+		}
+
+		// ---- the message that gets sent ------------------------------------------------------
+		function message() {
+			const lines = [`Notes on "${title}"`, url, '']
+			notes.forEach((n, i) => {
+				lines.push(`${i + 1}. ${n.quote ? `"${n.quote}"` : '(general note)'}`)
+				lines.push('   ' + n.note.replace(/\n/g, '\n   '))
+				lines.push('')
+			})
+			return lines.join('\n').trim()
+		}
+
+		function updateLinks() {
+			const msg = encodeURIComponent(message())
+			const mail = $('rn-email'), wa = $('rn-whatsapp'), x = $('rn-x')
+			mail.hidden = !email
+			if (email) mail.href = `mailto:${email}?subject=${encodeURIComponent('Notes on: ' + title)}&body=${msg}`
+			const digits = (whatsapp || '').replace(/\D/g, '')
+			wa.hidden = !digits
+			if (digits) wa.href = `https://wa.me/${digits}?text=${msg}`
+			x.hidden = !xId
+			if (xId) x.href = `https://x.com/messages/compose?recipient_id=${encodeURIComponent(xId)}&text=${msg}`
+		}
+
+		async function copy() {
+			try {
+				await navigator.clipboard.writeText(message())
+				return true
+			} catch {
+				return false
+			}
+		}
+
+		// ---- margin geometry -----------------------------------------------------------------
+		const SIZE = 28 // px, the + and count squares
+		function gutterX() {
+			const col = content.getBoundingClientRect()
+			// just right of the text; on very narrow desktop windows stay inside the viewport
+			return Math.min(col.right + 8, document.documentElement.clientWidth - SIZE - 4) + window.scrollX
+		}
+		function blockTop(el) {
+			const r = el.getBoundingClientRect()
+			const line = parseFloat(getComputedStyle(el).lineHeight) || 28
+			// centre on the first line of text (or the top of an image/code block)
+			return r.top + window.scrollY + Math.max(0, (Math.min(line, r.height) - SIZE) / 2)
+		}
+
+		// ---- count squares next to blocks that have notes -------------------------------------
+		const marked = new Set() // blocks that currently show a count square
+		function placeMarkers() {
+			markers.replaceChildren()
+			marked.clear()
+			if (!mouse) return
+			const list = blocks()
+			const counts = new Map()
+			for (const n of notes) {
+				const el = blockForNote(n, list)
+				if (el) counts.set(el, (counts.get(el) || 0) + 1)
+			}
+			const x = gutterX()
+			for (const [el, k] of counts) {
+				const b = document.createElement('button')
+				b.type = 'button'
+				b.className = 'rn-marker'
+				b.textContent = k
+				b.setAttribute('aria-label', `${k} note${k === 1 ? '' : 's'} on this part, show them`)
+				b.style.left = x + 'px'
+				b.style.top = blockTop(el) + 'px'
+				b.addEventListener('click', () => showNotesFor(el))
+				markers.append(b)
+				marked.add(el)
+			}
+		}
+
+		function showNotesFor(el) {
+			const list = blocks()
+			const ids = new Set(notes.filter((n) => blockForNote(n, list) === el).map((n) => n.id))
+			const cards = Array.from(document.querySelectorAll('.rn-card')).filter((c) => ids.has(c.dataset.id))
+			if (!cards.length) return
+			cards[0].scrollIntoView({ behavior: 'smooth', block: 'center' })
+			for (const c of cards) {
+				c.classList.remove('flash')
+				void c.offsetWidth // restart the animation
+				c.classList.add('flash')
+			}
+		}
+
+		// ---- the notes list ------------------------------------------------------------------
+		let panelInView = false
+		function render() {
+			const list = $('rn-list')
+			list.replaceChildren()
+			for (const n of notes) {
+				const li = document.createElement('li')
+				li.className = 'rn-card'
+				li.dataset.id = n.id
+				if (n.quote) {
+					const q = document.createElement('blockquote')
+					q.className = 'rn-quote'
+					q.textContent = `“${n.quote}”`
+					li.append(q)
+				}
+				const p = document.createElement('p')
+				p.className = 'rn-note'
+				p.textContent = n.note
+				const del = document.createElement('button')
+				del.type = 'button'
+				del.className = 'rn-del'
+				del.textContent = '×'
+				del.setAttribute('aria-label', 'Delete this note')
+				del.addEventListener('click', () => {
+					notes = notes.filter((m) => m.id !== n.id)
+					persist()
+					render()
+					status('Note deleted.')
+				})
+				li.append(p, del)
+				list.append(li)
+			}
+			const k = notes.length
+			$('rn-count').textContent = k ? `${k} on this post` : ''
+			panel.hidden = k === 0 // the feedback card only grows a notes section once there are notes
+			$('rn-send').hidden = $('rn-foot').hidden = k === 0
+			$('rn-fab-label').textContent = `${k} note${k === 1 ? '' : 's'} · Share`
+			fab.hidden = k === 0 || panelInView
+			updateLinks()
+			placeMarkers()
+		}
+
+		// ---- composing a note ----------------------------------------------------------------
+		let pending = { quote: '', anchor: '' }, returnFocus = null
+
+		function selectionIn(root) {
+			const sel = window.getSelection()
+			if (!sel || sel.isCollapsed || !sel.rangeCount) return null
+			const range = sel.getRangeAt(0)
+			if (!root.contains(range.commonAncestorContainer)) return null
+			const text = norm(sel.toString())
+			if (text.length < 2) return null
+			return { range, text: text.slice(0, 600) }
+		}
+		const blockOfNode = (node) => {
+			const el = node.nodeType === 1 ? node : node.parentElement
+			return blocks().find((b) => b.contains(el)) || null
+		}
+
+		// open under `target` (the block, selected range or button it belongs to), as wide as the
+		// article; a bottom sheet on phones or when there is no target
+		let composerTarget = null
+		function openComposer(quote, anchor, target) {
+			returnFocus = document.activeElement
+			quoteEl.textContent = quote ? `“${quote}”` : ''
+			quoteEl.hidden = !quote
+			pending = { quote, anchor }
+			textEl.value = ''
+			addBtn.hidden = true
+			plusBtn.hidden = true
+			composer.hidden = false
+			const sheet = narrow.matches || !target
+			composerTarget = sheet ? null : target
+			composer.classList.toggle('sheet', sheet)
+			composer.style.top = ''
+			if (sheet) {
+				document.body.appendChild(composer)
+			} else {
+				// live inside the article and take 100% of its width, so the CSS keeps it exactly as
+				// wide as the prose at every screen size (and through resizes) without crossing the TOC
+				const host = content.closest('article') || content.parentElement
+				host.classList.add('rn-host')
+				host.appendChild(composer)
+				placeComposer()
+			}
+			textEl.focus({ preventScroll: true })
+			if (!sheet) revealComposer()
+		}
+
+		// just under its target; re-run when the text reflows so it never ends up over the text
+		function placeComposer() {
+			if (composer.hidden || !composerTarget) return
+			const host = composer.parentElement
+			composer.style.top = composerTarget.getBoundingClientRect().bottom - host.getBoundingClientRect().top + 10 + 'px'
+		}
+		window.addEventListener('resize', placeComposer)
+
+		// bring the whole composer on screen if it opened below the fold (or under the sticky
+		// header); scroll-margin in the CSS keeps it clear of the header and the window edge
+		function revealComposer() {
+			const r = composer.getBoundingClientRect()
+			const header = document.querySelector('.header')
+			const topLimit = header ? header.getBoundingClientRect().bottom : 0
+			if (r.top >= topLimit && r.bottom <= window.innerHeight) return
+			const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+			composer.scrollIntoView({ block: 'nearest', behavior: still ? 'auto' : 'smooth' })
+		}
+
+		function closeComposer() {
+			composer.hidden = true
+			if (returnFocus && document.contains(returnFocus)) returnFocus.focus({ preventScroll: true })
+		}
+
+		function saveNote() {
+			const note = textEl.value.trim()
+			if (!note) { textEl.focus(); return }
+			notes.push({
+				id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+				quote: pending.quote,
+				anchor: pending.anchor,
+				note,
+				at: new Date().toISOString(),
+			})
+			persist()
+			closeComposer()
+			window.getSelection().removeAllRanges()
+			render()
+			status('Note saved.')
+		}
+
+		$('rn-save').addEventListener('click', saveNote)
+		$('rn-cancel').addEventListener('click', closeComposer)
+		textEl.addEventListener('keydown', (e) => {
+			if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) { e.preventDefault(); saveNote() }
+		})
+		document.addEventListener('keydown', (e) => {
+			if (e.key === 'Escape' && !composer.hidden) closeComposer()
+		})
+		// clicking elsewhere closes an empty composer, but never throws away typed text
+		document.addEventListener('pointerdown', (e) => {
+			if (composer.hidden || composer.contains(e.target)) return
+			if (addBtn.contains(e.target) || plusBtn.contains(e.target)) return
+			if (!textEl.value.trim()) composer.hidden = true
+		})
+
+		const general = (e) => openComposer('', '', e.currentTarget)
+		$('rn-add-more').addEventListener('click', general)
+
+		// ---- mouse: the + in the right margin --------------------------------------------------
+		if (mouse) {
+			let current = null, frame = 0, lastX = 0, lastY = 0
+
+			function track() {
+				frame = 0
+				if (!composer.hidden) return
+				const col = content.getBoundingClientRect()
+				const overPlus = plusBtn.matches(':hover')
+				// only react while the pointer is over the article column or its right margin
+				if (!overPlus && (lastX < col.left - 24 || lastX > col.right + SIZE + 40 || lastY < col.top || lastY > col.bottom)) {
+					plusBtn.hidden = true
+					current = null
+					return
+				}
+				if (!overPlus) {
+					const hit = blocks().find((el) => {
+						const r = el.getBoundingClientRect()
+						return lastY >= r.top - 6 && lastY <= r.bottom + 6
+					})
+					if (!hit) { plusBtn.hidden = true; current = null; return }
+					current = hit
+					plusBtn.style.left = gutterX() + 'px'
+					// a block with notes already has a count square there: sit the + just below it
+					plusBtn.style.top = blockTop(hit) + (marked.has(hit) ? SIZE + 6 : 0) + 'px'
+				}
+				plusBtn.hidden = false
+				// faint while reading, solid once the pointer heads for the margin
+				plusBtn.classList.toggle('near', overPlus || lastX > col.right - 140)
+			}
+
+			document.addEventListener('mousemove', (e) => {
+				lastX = e.clientX
+				lastY = e.clientY
+				if (!frame) frame = requestAnimationFrame(track)
+			}, { passive: true })
+			document.addEventListener('scroll', () => { if (!plusBtn.hidden && !frame) frame = requestAnimationFrame(track) }, { passive: true })
+
+			plusBtn.addEventListener('pointerdown', (e) => e.preventDefault()) // keep any selection alive
+			plusBtn.addEventListener('click', () => {
+				if (!current) return
+				// selected text inside this block is quoted as-is, otherwise the start of the block
+				const s = selectionIn(current)
+				const quote = s ? s.text : blockLabel(current)
+				openComposer(quote, anchorOf(current), s ? s.range : current)
+			})
+
+			const reflow = () => { blockCache = null; placeMarkers(); placeComposer() }
+			window.addEventListener('resize', () => { plusBtn.hidden = true; reflow() })
+			// images, GIFs and math change the page height after load
+			if ('ResizeObserver' in window) new ResizeObserver(reflow).observe(content)
+		}
+
+		// ---- touch: select text, then "Add note" docked at the bottom --------------------------
+		if (!mouse) {
+			function updateAddButton() {
+				if (!composer.hidden) return
+				addBtn.hidden = !selectionIn(content)
+			}
+			const openFromSelection = (e) => {
+				e.preventDefault() // keep the selection alive while the button is pressed
+				const s = selectionIn(content)
+				if (!s) return
+				const block = blockOfNode(s.range.startContainer)
+				openComposer(s.text, block ? anchorOf(block) : '', null)
+			}
+			addBtn.classList.add('docked')
+			addBtn.addEventListener('pointerdown', openFromSelection)
+			addBtn.addEventListener('click', (e) => { if (composer.hidden) openFromSelection(e) })
+			let selTimer
+			document.addEventListener('selectionchange', () => {
+				clearTimeout(selTimer)
+				selTimer = setTimeout(updateAddButton, 150)
+			})
+		}
+
+		// ---- sending -------------------------------------------------------------------------
+		$('rn-email').addEventListener('click', async (e) => {
+			// some email apps cut off very long mailto: links, so long notes are copied as a backup
+			if (e.currentTarget.href.length > 1900 && await copy()) {
+				status('Your notes are long, so they were also copied. Paste them in if the email looks cut off.')
+			}
+		})
+		$('rn-copy').addEventListener('click', async () => {
+			const label = $('rn-copy-label')
+			if (await copy()) {
+				label.textContent = 'Copied'
+				status('Copied. Paste them anywhere you can reach me.')
+			} else {
+				status('Copying was blocked by the browser. Select the notes above and copy them instead.')
+			}
+			setTimeout(() => { label.textContent = 'Copy' }, 2000)
+		})
+		$('rn-clear').addEventListener('click', () => {
+			if (!confirm(`Delete all ${notes.length} notes on this post?`)) return
+			notes = []
+			persist()
+			render()
+			status('All notes deleted.')
+		})
+
+		// ---- the floating "N notes · Share" pill -----------------------------------------------
+		fab.addEventListener('click', () => {
+			panel.scrollIntoView({ behavior: 'smooth', block: 'center' })
+		})
+		if ('IntersectionObserver' in window) {
+			new IntersectionObserver(([entry]) => {
+				panelInView = entry.isIntersecting
+				fab.hidden = notes.length === 0 || panelInView
+			}).observe(panel)
+		}
+
+		render()
+		window.addEventListener('load', () => { blockCache = null; placeMarkers() })
+		// math renders lazily (see post.html) and changes the text of the paragraphs it is in
+		document.addEventListener('katex:rendered', () => { blockCache = null; placeMarkers(); placeComposer() })
+	})()
+</script>
