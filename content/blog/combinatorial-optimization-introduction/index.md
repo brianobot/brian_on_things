@@ -8,6 +8,7 @@ draft = true
 seo_title = "Combinationatorial Optimization"
 toc = true
 og_image = "cover.webp"
+math = true
 +++
 
 ## Motivation
@@ -148,13 +149,57 @@ There are two possible routes worth considering:
 
 **Route 1:** A → B → D
 
-4 + 5 = **9 km**
+$$4 + 5 = 9 \text{ km}$$
 
 **Route 2:** A → C → B → D
 
-2 + 1 + 5 = **8 km**
+$$2 + 1 + 5 = 8 \text{ km}$$
 
 ![Two copies of a graph with stops A, B, C and D. Left: route 1, A to B to D, highlighted for a total of 9 km. Right: route 2, A to C to B to D, highlighted for a total of 8 km](shortest-path.webp)
 
 
 **How to solve it**: Dijkstra's algorithm solves the shortest path problem when all the edge weights are non-negative.
+
+The idea behind it is surprisingly simple once it clicks. You keep a running "best known distance" for every vertex. The start vertex gets 0, and every other vertex gets infinity, because at the beginning we know nothing about how far away they are. Then you repeat these steps:
+- Pick the unvisited vertex with the smallest known distance.
+- For each of its neighbours, check if going through the current vertex is shorter than the best distance you already have. If it is, update it and remember which vertex you came from.
+- Mark the current vertex as visited. Its distance is now final.
+- Repeat until the destination is visited.
+
+Running it on our example, A starts at 0, and B and C get 4 and 2 from the direct roads. C is the closest unvisited vertex, so we visit it next, and this is where it gets interesting! Going A → C → B costs 2 + 1 = 3 km, which beats the 4 km direct road, so B gets updated. From B, D becomes 3 + 5 = 8 km, which beats the 10 km we found through C. Finally, following the "came from" trail backwards from D gives us D ← B ← C ← A, which is exactly route 2.
+
+![Animation of Dijkstra's algorithm on the A, B, C, D graph: starting from A at 0 km, it visits A, C, B and D in order of distance, updates B from 4 km to 3 km and D from 10 km to 8 km, then traces the shortest path A → C → B → D of 8 km](dijkstra.gif)
+
+Just like Kruskal's and Prim's algorithms, Dijkstra's algorithm is greedy: it always commits to the closest vertex it hasn't visited yet. The reason this works is that once a vertex is visited, no later path can make it shorter, because every remaining path can only add distance. This is also why the edge weights must be non-negative, a negative edge breaks that promise.
+
+**When to use shortest path**: Use this whenever the problems asks the following question
+- Find the cheapest route between two locations.
+- Find the minimum travel distance.
+- Find the minimum network latency.
+- ind the least expensive sequence of transitions.
+
+
+### Interval Scheduling 
+**The Problem**: This problem is easier to understand with a practical example. Imagine you're managing a conference room and people request the room for different periods. The goal of the problem is to accept as many meeting requests as possible without overlaps.
+
+**How to solve it**: The algorithm below is used to solve this problem, you might naively think that starting with the shortest meeting would help you fit more meetings into the interval, but this does not always work, the algoritm that works is starting with the meeting that finishes earliest, cause this would allow you to have more time to allocate for subsequent meetings.
+
+![Two timelines of the same eight meeting requests between 9:00 and 17:00. Picking the shortest meetings first books B, D and F, only 3 meetings, because each short meeting overlaps two longer ones. Picking the meeting that finishes earliest books A, C, E and G back to back, 4 meetings](interval-scheduling.webp)
+
+The Algorithm
+- Sort meetings according to their finishing time
+- Accept the first meeting
+- Look at the remaining meetings
+- Accept a meeting if it starting time does not overlap with the previously accepted meeting
+- Repeat
+
+> There is a variant of a problem called interval partitioning, even though it sounds similar to interval scheduling, this one is more concerned with minimizing the number of rooms needed to accomodate a set of meeting requests.
+
+**When to use interval scheduling/partitioning**: Whenever you encouter any of these questions:
+- Booking Systems.
+- Meeting room allocations.
+- CPU task scheduling with time intervals.
+- Selecting non-overlapping events.
+- Maximising the number of compatible activities.
+
+### Knapsack

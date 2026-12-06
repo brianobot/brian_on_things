@@ -125,7 +125,7 @@ Zola works by convention: where a file lives decides what URL it gets and how it
 │   ├── projects.html         # /projects
 │   ├── search.html           # /search and its JavaScript
 │   └── _*.html               # Small partials: table of contents, icons, arrows
-├── sass/style.scss           # All styling; compiled to /style.css
+├── sass/                     # Plain CSS, one file per page type (see Styling)
 ├── static/                   # Copied as-is to the site root (favicon, avatar)
 ├── .github/workflows/deploy.yml  # Build + publish to GitHub Pages
 ├── Makefile                  # `make run-local`
@@ -276,7 +276,7 @@ Everything lives in `zola.toml`.
 | `title`              | Site name in the header, page titles and social cards.                                     |
 | `description`        | Default meta description when a page has none.                                             |
 | `author`             | `<meta name="author">` and `article:author`.                                               |
-| `compile_sass`       | Must stay `true`; that is how `sass/style.scss` becomes `style.css`.                        |
+| `compile_sass`       | Must stay `true`; `zola serve` links the compiled `sass/*.scss` files as `.css`.            |
 | `build_search_index` | Must stay `true`; the search page reads the generated `search_index.en.js`.                 |
 | `[markdown.highlighting]` | `style = "class"` plus `light_theme` / `dark_theme`. Zola emits `giallo-light.css` and `giallo-dark.css`, and the theme toggle switches between them. Any theme name Zola supports works. |
 
@@ -299,13 +299,27 @@ Everything lives in `zola.toml`.
 
 ## Styling
 
-All CSS is in `sass/style.scss`. Colours are defined once as CSS custom properties at the top of the file, as
-HSL triplets: a `:root` block for light mode, followed by an override block for dark mode.
+CSS lives in `sass/`, split so each page only gets the rules it uses:
+
+| File | Loaded on |
+| ---- | --------- |
+| `base.scss` | every page (fonts, colours, header, footer, post lists, prose) |
+| `home.scss` | home page |
+| `post.scss` | blog posts (includes reader notes) |
+| `projects.scss` | `/projects` and `/contributions` |
+| `archive.scss`, `search.scss`, `feedback.scss`, `resume.scss`, `not-found.scss` | their own page |
+
+A template picks its sheet with `{% block page_css %}{% set css_name = "post" %}{% include "_css.html" %}{% endblock page_css %}`.
+`zola build` inlines the file into a `<style>` tag (read raw with `load_data`, so **write plain CSS, no Sass
+syntax**), and `minify_html = true` compresses it; `zola serve` links the compiled `.css` instead.
+
+Colours are defined once as CSS custom properties at the top of `sass/base.scss`, as HSL triplets: a `:root`
+block for light mode, followed by an override block for dark mode.
 
 ```scss
 :root {
     --background: 210 33% 99%;
-    --primary: 200 29% 45%;     // links and accents
+    --primary: 200 29% 45%;     /* links and accents */
     --highlight-color: #659eb9;
     ...
 }
@@ -391,9 +405,9 @@ set.
 
 ### Step 6: Make it look like yours (optional)
 
-- Change the colours at the top of `sass/style.scss` (see [Styling](#styling)).
+- Change the colours at the top of `sass/base.scss` (see [Styling](#styling)).
 - Change `light_theme` / `dark_theme` under `[markdown.highlighting]` for different code colours.
-- Swap the Inter font link in `templates/_base.html` and the `font-family` in `style.scss`.
+- Swap the Inter font link in `templates/_base.html` and the `font-family` in `sass/base.scss`.
 
 ### Step 7: Tidy up the extras (optional)
 

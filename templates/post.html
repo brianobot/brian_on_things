@@ -1,9 +1,77 @@
 {% extends "_base.html" %}
 
+{% block page_css %}{% set css_name = "post" %}{% include "_css.html" %}{% endblock page_css %}
+
 {#- posts use their own title only: the site name already reaches Google via og:site_name
     and structured data, and the suffix pushed most titles past ~60 chars.
     `seo_title` under [extra] overrides it when the post title itself is too long. -#}
 {% block title %}{{ page.extra.seo_title | default(value=page.title) }}{% endblock title %}
+
+{#- KaTeX is self-hosted (static/katex/, v0.19.1) and only used by posts that set `math = true`
+    under [extra]. Even then nothing is downloaded up front: a tiny loader watches the paragraphs
+    that contain formulas and fetches KaTeX's CSS + JS when the first one comes within ~1200px of
+    the screen, then auto-render turns $$…$$ / \[…\] (display) and \(…\) (inline) into math.
+    That keeps ~290 KB (uncompressed) off the critical path; formulas usually sit far below the fold.
+    Bare $…$ is deliberately not a delimiter, so prices like "$5 and $10" are never taken for math. -#}
+{% block head %}
+{% if page.extra.math %}
+	<script>
+		document.addEventListener('DOMContentLoaded', function () {
+			var content = document.getElementById('content')
+			if (!content) return
+			var CSS = '{{ get_url(path="katex/katex.min.css", trailing_slash=false) }}'
+			var JS = ['{{ get_url(path="katex/katex.min.js", trailing_slash=false) }}',
+				'{{ get_url(path="katex/auto-render.min.js", trailing_slash=false) }}']
+			var hasMath = /\$\$|\\\[|\\\(/
+			var targets = Array.prototype.filter.call(
+				content.querySelectorAll('p, li, td, th, blockquote, h2, h3, h4'),
+				function (el) { return hasMath.test(el.textContent) })
+			if (!targets.length) return
+
+			function script(src) {
+				return new Promise(function (resolve, reject) {
+					var s = document.createElement('script')
+					s.src = src
+					s.onload = resolve
+					s.onerror = reject
+					document.head.appendChild(s)
+				})
+			}
+			var started = false
+			function load() {
+				if (started) return
+				started = true
+				var link = document.createElement('link')
+				link.rel = 'stylesheet'
+				link.href = CSS
+				document.head.appendChild(link)
+				script(JS[0]).then(function () { return script(JS[1]) }).then(function () {
+					renderMathInElement(content, {
+						delimiters: [
+							{ left: '$$', right: '$$', display: true },
+							{ left: '\\[', right: '\\]', display: true },
+							{ left: '\\(', right: '\\)', display: false }
+						],
+						throwOnError: false
+					})
+					// e.g. reader notes re-measure paragraphs whose text just changed
+					document.dispatchEvent(new CustomEvent('katex:rendered'))
+				})
+			}
+
+			if (!('IntersectionObserver' in window)) return load()
+			var io = new IntersectionObserver(function (entries) {
+				if (entries.some(function (e) { return e.isIntersecting })) { io.disconnect(); load() }
+			}, { rootMargin: '1200px 0px' })
+			targets.forEach(function (t) { io.observe(t) })
+		})
+	</script>
+	<style>
+		/* long display formulas scroll sideways instead of widening the page on phones */
+		.katex-display { overflow-x: auto; overflow-y: hidden; padding: 0.25em 0; }
+	</style>
+{% endif %}
+{% endblock head %}
 
 {% block main %}
 <div class="page-layout">
@@ -48,7 +116,7 @@
 		</div>
 
 		<div id="content" class="prose">
-			{{ page.content | safe }}
+			{% set html = page.content %}{% include "_content.html" %}
 		</div>
 
 		{# readers who reach the end are the likeliest to support; plain link, no widget script #}
@@ -113,8 +181,14 @@
 			<aside class="post-feedback" aria-labelledby="feedback-title">
 				<h2 id="feedback-title" class="feedback-title">Thoughts on this post?</h2>
 				<p class="feedback-text">Found a mistake, have a question, or just want to say hi? I'd like to hear it.</p>
+				{# on when [extra.reader_notes] exists in zola.toml; `notes = false` under [extra] hides it for one post #}
+				{% if config.extra.reader_notes and (page.extra.notes is not defined or page.extra.notes) %}
+					{% include "_reader_notes.html" %}
+				{% endif %}
 				<div class="socials">
+					{# the resume link belongs on the home page, not in post feedback #}
 					{% for s in config.extra.socials %}
+						{% if s.icon == "cv" %}{% continue %}{% endif %}
 						{% if s.icon == "email" %}
 							{# prefill the subject so every email says which post it is about #}
 							<a href="{{ s.url }}?subject=Feedback%3A%20{{ page.title | urlencode_strict }}">
@@ -136,6 +210,10 @@
 
 {% block scripts %}
 {% if page.extra.toc and page.toc %}{% include "_toc_script.html" %}{% endif %}
+{% if config.extra.socials and (page.extra.feedback is not defined or page.extra.feedback)
+	and config.extra.reader_notes and (page.extra.notes is not defined or page.extra.notes) %}
+	{% include "_reader_notes_script.html" %}
+{% endif %}
 <script>
 	const copyBtn = document.getElementById('copy-link')
 	const copyLabel = document.getElementById('copy-link-label')

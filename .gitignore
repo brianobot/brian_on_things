@@ -30,6 +30,7 @@
 !*robots.txt
 !*llms.txt
 !*square-scan.gif
+!*dijkstra.gif
 
 CLAUDE.md
 current_feature.md

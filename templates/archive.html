@@ -1,5 +1,7 @@
 {% extends "_base.html" %}
 
+{% block page_css %}{% set css_name = "archive" %}{% include "_css.html" %}{% endblock page_css %}
+
 {% block title %}{{ section.title }} • {{ config.title }}{% endblock title %}
 
 {% block main %}

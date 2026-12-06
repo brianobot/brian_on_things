@@ -196,19 +196,12 @@
 	{# lets feed readers find the feed from any page's URL #}
 	<link rel="alternate" type="application/atom+xml" title="{{ config.title }}" href="{{ get_url(path='atom.xml', trailing_slash=false) }}">
 
-	{# self-hosted font (see @font-face in style.scss); preload so it starts downloading alongside the CSS #}
+	{# self-hosted font (see @font-face in sass/base.scss); preload so it starts downloading alongside the CSS #}
 	<link rel="preload" href="{{ get_url(path='fonts/inter-latin.woff2', trailing_slash=false) }}" as="font" type="font/woff2" crossorigin>
-	{# Production builds inline all CSS, so no stylesheet request blocks the first render.
-	   `zola serve` links the compiled style.css instead: it doesn't re-render pages when only
-	   sass/ changes, so inlined CSS would go stale while editing. Code highlighting for both
-	   themes is in _syntax.scss, scoped by the html.dark class the script below sets. #}
-	{% if config.mode == "build" %}
-	<style>
-{{ load_data(path="sass/style.scss", format="plain") | safe }}
-	</style>
-	{% else %}
-	<link rel="stylesheet" href="{{ get_url(path='style.css') }}">
-	{% endif %}
+	{# shared styles on every page, then the page's own sheet (see _css.html) #}
+	{% set css_name = "base" %}{% include "_css.html" %}
+	{% block page_css %}{% endblock page_css %}
+	{# code highlighting for both themes, scoped by the html.dark class the script below sets #}
 	<style>
 {{ load_data(path="sass/_syntax.scss", format="plain") | safe }}
 	</style>

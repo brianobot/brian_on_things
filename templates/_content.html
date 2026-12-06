@@ -1,0 +1,13 @@
+{#- Renders `html` (a page's Markdown output) with images below the fold lazy-loaded, so a post
+    with several figures doesn't download them all before the reader gets there. An image that
+    opens the article (within the first ~2000 characters, e.g. a cover) stays eager: it is usually
+    the largest thing on screen at first paint, and lazy-loading it would delay that paint.
+    Zola writes Markdown images as `<img src=…>`, and `<` inside code blocks is escaped, so
+    splitting on "<img " only ever touches real images. -#}
+{%- set parts = html | split(pat="<img ") -%}
+{%- for part in parts -%}
+	{%- if loop.first -%}{{ part | safe }}
+	{%- elif loop.index == 2 and parts | first | length < 2000 -%}<img decoding="async" {{ part | safe }}
+	{%- else -%}<img loading="lazy" decoding="async" {{ part | safe }}
+	{%- endif -%}
+{%- endfor -%}

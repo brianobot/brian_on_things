@@ -20,6 +20,10 @@ feed_filenames = ["atom.xml", "llms.txt"]
 # Whether to automatically compile all Sass files in the sass directory
 compile_sass = true
 
+# Strip whitespace and comments from every page, including the CSS and JS inlined in it
+# (production pages carry their stylesheet inline, so this shrinks every page).
+minify_html = true
+
 # Whether to build a search index to be used later on by a JavaScript library
 build_search_index = true
 
@@ -150,6 +154,21 @@ items = ["PostgreSQL", "Redis", "Docker", "AWS", "Kafka", "RabbitMQ", "+9"]
 [extra.feedback]
 form_action = "https://formspree.io/f/mbggnkgz"
 email = "brianobot9@gmail.com"
+
+# ---- Reader notes (end of every post) ----------------------------------
+# Readers select text in a post, attach notes, and send them to you from the
+# "Thoughts on this post?" box. Notes stay in the reader's browser until they press
+# a send button. Remove this block to turn the feature off everywhere;
+# `notes = false` under a post's [extra] turns it off for that post.
+[extra.reader_notes]
+# Defaults to [extra.feedback].email above
+# email = "brianobot9@gmail.com"
+# WhatsApp number in international format, digits only (e.g. "2348012345678").
+# Empty hides the WhatsApp button. The number is visible in the page source.
+whatsapp = ""
+# Your numeric X user ID (not the @handle) for the "DM on X" button; your DMs must be open
+# to everyone. Empty hides the button.
+x_recipient_id = ""
 
 # ---- Stories (homepage avatar) -----------------------------------------
 # Add at least one story and the avatar gets an Instagram-style ring; clicking it
