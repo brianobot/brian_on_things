@@ -410,3 +410,7 @@ html:has(.story-viewer[open]) { overflow: hidden; }
 @media (min-width: 1024px) {
 	.home-content { width: 83.333%; }
 }
+
+/* "+N" and "More" skill tags link to the resume's Skills section */
+a.tag-more { text-decoration: none; transition: color 0.15s, border-color 0.15s; }
+a.tag-more:hover, a.tag-more:focus-visible { color: hsl(var(--primary)); border-color: hsl(var(--primary) / 0.5); }

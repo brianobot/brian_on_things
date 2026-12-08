@@ -104,20 +104,41 @@
 	</section>
 	{% endif %}
 
-	{% if config.extra.skills %}
+	{#- Skills come from the resume (content/resume/index.md) so there is one list to maintain.
+	    [extra.home_skills] in zola.toml sets how many categories and how many items per
+	    category show here; the rest are counted into "+N" links to the resume's skills. -#}
+	{% set resume = get_page(path="resume/index.md") %}
+	{% if resume.extra.skills %}
+	{% set max_rows = config.extra.home_skills.categories | default(value=4) %}
+	{% set max_items = config.extra.home_skills.per_category | default(value=6) %}
+	{% set skills_url = resume.permalink ~ "#skills" %}
 	<section class="home-section">
 		<div class="section-label"><h2>Skills</h2></div>
 		<div class="section-body">
-			{% for group in config.extra.skills %}
+			{% for group in resume.extra.skills %}{% if loop.index <= max_rows %}
 				<div class="skill-row">
 					<h3>{{ group.category }}</h3>
 					<div class="skill-tags">
-						{% for item in group.items %}
+						{% for item in group.items %}{% if loop.index <= max_items %}
 							<span class="tag">{{ item }}</span>
-						{% endfor %}
+						{% endif %}{% endfor %}
+						{% set hidden = group.items | length - max_items %}
+						{% if hidden > 0 %}
+							<a class="tag tag-more" href="{{ skills_url }}" aria-label="{{ hidden }} more {{ group.category }} skills on my resume">+{{ hidden }}</a>
+						{% endif %}
 					</div>
 				</div>
-			{% endfor %}
+			{% endif %}{% endfor %}
+			{% if resume.extra.skills | length > max_rows %}
+				<div class="skill-row">
+					<h3>More</h3>
+					<div class="skill-tags">
+						{% for group in resume.extra.skills %}{% if loop.index > max_rows %}
+							<a class="tag tag-more" href="{{ skills_url }}">{{ group.category }} <span aria-hidden="true">({{ group.items | length }})</span></a>
+						{% endif %}{% endfor %}
+					</div>
+				</div>
+			{% endif %}
 		</div>
 	</section>
 	{% endif %}

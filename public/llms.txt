@@ -34,10 +34,10 @@ on performance, reliability and observability.
 
 ## Skills
 
-- **Languages:** Python, Rust, SQL, PHP
+- **Languages:** Python, Rust, Pylox, PHP, SQL, JavaScript, C, C#
 - **Frameworks:** Django, FastAPI, Flask, Axum, Laravel, Pydantic
-- **Data & Messaging:** PostgreSQL, MySQL, SQLite, Redis, Kafka, RabbitMQ, Celery, Amazon SQS
-- **Cloud & DevOps:** AWS (ECS, RDS, S3, SQS, CloudWatch), Kubernetes, Terraform, Docker, GitHub Actions
+- **Data & Messaging:** PostgreSQL, MySQL, SQLite, Redis, Kafka, RabbitMQ, Celery, Amazon SQS, SQLAlchemy, Alembic, Django ORM
+- **Cloud & DevOps:** AWS (ECS, RDS, S3, SQS, CloudWatch), Google Cloud, Kubernetes, Terraform, Docker, GitHub Actions, CI/CD, Linux, Nginx
 - **Observability & Testing:** Prometheus, Grafana, OpenTelemetry, k6, Pytest
 - **Architecture:** REST APIs, WebSockets, Event-driven, Microservices, Async programming, SLO/SLI design, ADRs
 - **AI & Automation:** LLM evaluation, RLHF, Claude Code, Codex, n8n
@@ -107,6 +107,7 @@ Nov 2022 – Sep 2023 · Windsor, Canada · Remote
 ## Projects and open source
 
 - **ReadPulse** (https://readpulse.app): A web service monitor — watches your endpoints and tells you the moment one stops answering, includes security checks too.
+- **Pylox** (https://github.com/brianobot/py-lox): My own implementation of the Lox programming language from Crafting Interpreters, in Python: a scanner, a recursive-descent parser, a resolver and a tree-walking interpreter. I use it to solve some Advent of Code puzzles.
 - **FastAPI Project Structure** (https://github.com/brianobot/fastAPI_project_structure): A production-ready FastAPI boilerplate enforcing clean architecture: structured layouts, JWT security, Pydantic v2 validation and scalable dependency injection.
 - **Django Project Structure** (https://github.com/brianobot/django_project_structure): The same idea for Django: clean architecture, JWT security, DRF, CORS headers, Spectacular and a custom user model, wired up and ready.
 - **FastAPI Project Gen8** (https://github.com/brianobot/fastapi-project-gen8): A lightweight CLI that scaffolds clean, production-ready FastAPI projects at warp speed.

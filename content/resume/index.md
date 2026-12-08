@@ -39,7 +39,7 @@ label = "Availability held on core services"
 # ---- Skills --------------------------------------------------------------
 [[extra.skills]]
 category = "Languages"
-items = ["Python", "Rust", "SQL", "PHP"]
+items = ["Python", "Rust", "Pylox", "PHP", "SQL", "JavaScript", "C", "C#"]
 
 [[extra.skills]]
 category = "Frameworks"
@@ -47,11 +47,11 @@ items = ["Django", "FastAPI", "Flask", "Axum", "Laravel", "Pydantic"]
 
 [[extra.skills]]
 category = "Data & Messaging"
-items = ["PostgreSQL", "MySQL", "SQLite", "Redis", "Kafka", "RabbitMQ", "Celery", "Amazon SQS"]
+items = ["PostgreSQL", "MySQL", "SQLite", "Redis", "Kafka", "RabbitMQ", "Celery", "Amazon SQS", "SQLAlchemy", "Alembic", "Django ORM"]
 
 [[extra.skills]]
 category = "Cloud & DevOps"
-items = ["AWS (ECS, RDS, S3, SQS, CloudWatch)", "Kubernetes", "Terraform", "Docker", "GitHub Actions"]
+items = ["AWS (ECS, RDS, S3, SQS, CloudWatch)", "Google Cloud", "Kubernetes", "Terraform", "Docker", "GitHub Actions", "CI/CD", "Linux", "Nginx"]
 
 [[extra.skills]]
 category = "Observability & Testing"

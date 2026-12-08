@@ -16,6 +16,11 @@ url = "https://readpulse.app"
 repo = ""
 
 [[extra.featured]]
+name = "Pylox"
+description = "My own implementation of the Lox programming language from Crafting Interpreters, in Python: a scanner, a recursive-descent parser, a resolver and a tree-walking interpreter. I use it to solve some Advent of Code puzzles."
+repo = "brianobot/py-lox"
+
+[[extra.featured]]
 name = "FastAPI Project Structure"
 description = "A production-ready FastAPI boilerplate enforcing clean architecture: structured layouts, JWT security, Pydantic v2 validation and scalable dependency injection."
 repo = "brianobot/fastAPI_project_structure"
@@ -75,7 +80,6 @@ category = "Systems & internals"
 blurb = "Rebuilding things to find out how they actually work."
 repos = [
   { name = "C_learning", description = "A comprehensive journey through C: memory management, pointers, data structures and low-level optimization." },
-  { name = "py-lox", description = "The Lox programming language from Crafting Interpreters, implemented in Python." },
   { name = "redis-clone-python", description = "Redis, rebuilt from scratch in Python as a coding challenge." },
   { name = "codecrafters-redis-python", description = "The CodeCrafters 'build your own Redis' track." },
   { name = "learning-system-programming", description = "Notes and experiments in systems programming." },
