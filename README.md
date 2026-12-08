@@ -293,7 +293,7 @@ Everything lives in `zola.toml`.
 | `og_image`              | everywhere  | Default social preview image, a filename in `static/`. Optional; a post's own `og_image` overrides it. |
 | `[[extra.socials]]`     | home        | `name`, `url`, `icon`. `icon` must be `github`, `linkedin`, `twitter` or `email`. |
 | `[[extra.education]]`   | home        | `school`, `degree`, `note`. Remove all entries to hide the section.     |
-| `[[extra.skills]]`      | home        | `category` and an `items` list. Remove all entries to hide the section. |
+| `[extra.home_skills]`   | home        | `categories` and `per_category`: how much of the resume's skills list (`content/resume/index.md`) the home page shows. The rest become "+N" links to the resume. |
 
 ---
 

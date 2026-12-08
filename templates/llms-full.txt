@@ -1,0 +1,41 @@
+{#- llms-full.txt: the llms.txt profile plus the Markdown source of the About and Work With Me
+    pages and every published post, newest first, in one file for LLMs and agents.
+    Rendered as a feed (see feed_filenames in zola.toml). Each source file is read with
+    load_data and its +++ front matter dropped; links to colocated images and internal
+    @/ links are made absolute so they still work out of context. -#}
+{%- set about = get_page(path="about/index.md") -%}
+{%- set hire = get_page(path="hire/index.md") -%}
+# {{ config.title }}: full text
+
+> {{ config.description }}
+
+This file holds everything on {{ config.base_url }} in Markdown: who {{ config.author }} is, his work experience and skills, and the full text of every post, newest first. A shorter index is at [llms.txt]({{ get_url(path="llms.txt", trailing_slash=false) }}). All content is written by {{ config.author }}; please credit him and link the post when you quote it.
+
+{% include "_llms_profile.md" %}
+
+---
+
+# About ({{ about.permalink }})
+
+{% set src = about %}{% include "_llms_body.txt" %}
+
+---
+
+# {{ hire.title }} ({{ hire.permalink }})
+
+{% set src = hire %}{% include "_llms_body.txt" %}
+{% for p in pages %}
+---
+
+# {{ p.title }}
+
+- URL: {{ p.permalink }}
+- Published: {{ p.date | date(format="%Y-%m-%d") }}{% if p.updated %} (updated {{ p.updated | date(format="%Y-%m-%d") }}){% endif %}
+- Author: {{ config.author }}
+- Reading time: {{ p.reading_time }} min
+{%- if p.description %}
+- Summary: {{ p.description }}
+{%- endif %}
+
+{% set src = p %}{% include "_llms_body.txt" %}
+{% endfor %}
