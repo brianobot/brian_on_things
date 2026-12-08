@@ -1,0 +1,15 @@
+{#- Used by llms-full.txt with `src` set to a page: its Markdown source without the +++ front
+    matter, with colocated image links and internal @/ links made absolute so they work out of
+    context. -#}
+{%- set raw = load_data(path="content/" ~ src.relative_path, format="plain") -%}
+{#- everything after the second +++ (rejoined, in case the post itself contains +++) -#}
+{%- set_global md = "" -%}
+{%- for part in raw | split(pat="+++") -%}
+{%- if loop.index == 3 %}{% set_global md = part %}{% elif loop.index > 3 %}{% set_global md = md ~ "+++" ~ part %}{% endif -%}
+{%- endfor -%}
+{%- set_global md = md | trim -%}
+{%- for a in src.assets -%}
+{%- set name = a | split(pat="/") | last -%}
+{%- set_global md = md | replace(from="](" ~ name ~ ")", to="](" ~ src.permalink ~ name ~ ")") -%}
+{%- endfor -%}
+{{ md | replace(from="](@/", to="](" ~ config.base_url ~ "/") | replace(from="/_index.md)", to="/)") | replace(from="/index.md)", to="/)") }}
