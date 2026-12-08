@@ -258,3 +258,18 @@ The fourth step is important to separate a good algorithm from a hunch, because 
 ### How to Prove a greedy algorithm
 It is not enough to show that a greedy algorithm works on some examples; proofs are needed to show that no other solution can generate more optimal solutions than that of the greedy algorithm rule you selected.
 
+- Stays Ahead: This is an inductive proof technique that works by proving that at each step the choice made by the greedy algorithm is at least as good as any other valid solution's partial progress according to a specific metric. The name implies the process, which is that the greedy algorithm's choice at each step stays ahead of the optimal solution's value at that same step.
+
+To represent this, we can represent the choices made by the greedy algorithm as follows
+
+$$g_1, g_2, g_3, \cdots, g_k$$
+
+where each $g_k$ represent the kth choice made by the greedy algorithm. Let these represent the optimal solution values
+
+$$o_1, o_2, o_3, \cdots, o_m$$
+
+For example 
+- g1 means greedy's first choice
+- g2 means greedy's second choice
+- o1 means optimal solution's first value
+- o2 means optimal solution's second choice

@@ -52,7 +52,7 @@ dark_theme = "catppuccin-mocha"
 home_title = "Brian Obot – Software Engineer, Python & Rust Developer"
 
 # Seasonal: puts a Santa hat on the "B" of the nav brand. Set false after the holidays.
-festive = false
+festive = true
 
 # ---- Social preview ----------------------------------------------------
 og_locale = "en_US"
