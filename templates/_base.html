@@ -195,6 +195,8 @@
 
 	{# lets feed readers find the feed from any page's URL #}
 	<link rel="alternate" type="application/atom+xml" title="{{ config.title }}" href="{{ get_url(path='atom.xml', trailing_slash=false) }}">
+	{# guide for LLMs and agents (https://llmstxt.org): profile, resume and every post in Markdown #}
+	<link rel="alternate" type="text/markdown" title="{{ config.title }} for LLMs" href="{{ get_url(path='llms.txt', trailing_slash=false) }}">
 
 	{# self-hosted font (see @font-face in sass/base.scss); preload so it starts downloading alongside the CSS #}
 	<link rel="preload" href="{{ get_url(path='fonts/inter-latin.woff2', trailing_slash=false) }}" as="font" type="font/woff2" crossorigin>

@@ -15,7 +15,7 @@ description = "Practical guides to Python, Rust and backend systems by software 
 generate_feeds = true
 # llms.txt (https://llmstxt.org) is rendered like a feed from templates/llms.txt, so it
 # always lists every published post without being maintained by hand.
-feed_filenames = ["atom.xml", "llms.txt"]
+feed_filenames = ["atom.xml", "llms.txt", "llms-full.txt"]
 
 # Whether to automatically compile all Sass files in the sass directory
 compile_sass = true

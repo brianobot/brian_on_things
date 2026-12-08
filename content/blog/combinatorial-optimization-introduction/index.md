@@ -1,11 +1,11 @@
 +++
-title = "Combinationatorial Optimization"
+title = "Combinatorial Optimization"
 date = 2026-12-05
-description = "This is one of those deep dives that would definitely reward you for commiting to it. Do so at your our risk"
+description = "Combinatorial optimization explained: P vs NP in plain language, plus minimum spanning trees, Dijkstra's shortest path, interval scheduling, knapsack and set cover."
 draft = true
 
 [extra]
-seo_title = "Combinationatorial Optimization"
+seo_title = "Combinatorial Optimization"
 toc = true
 og_image = "cover.webp"
 math = true
@@ -203,3 +203,58 @@ The Algorithm
 - Maximising the number of compatible activities.
 
 ### Knapsack
+This is a classic NP-Hard problem, where you need to pick values from a set of values with weight and values in order to maximize the value and ensure the total weight does not exceed a set limit. Choosing the most value items first is not neccesarily optimal.
+
+![A 10 kg bag and three items: a laptop (6 kg, $30), a camera (5 kg, $20) and rice (5 kg, $20). Taking the most valuable item first packs only the laptop, leaving 4 kg empty, for $30. The best whole-item choice is the camera and the rice, filling the bag exactly for $40. If items can be split, taking the laptop and 4 kg of rice gives $46](knapsack.webp)
+
+#### Fractional Knapsack
+In this version of the problem, you can take fractions of the item to maximize the selection. Imagine if you had a bag of rice, you don't have to take the entire bag, you can take half of it
+
+The greedy strategy is to calculate:
+
+Value density = Value / Weight
+
+
+#### 0/1 Knapsack
+**The Problem**: In this version of the problem, a rule is made where a particular item can not be taken in fraction, it is wither taken as a whole or not taken at all. It is called 0/1 Knapsack because every item has possible decisions:
+
+x ∈ {0, 1}
+
+- 0 means don't take the item
+- 1 means take the item
+
+**How to solve it**: To solve the 0/1 knapsack problem, we use Dynamic Programming, the central idea is to break the problem into smaller subproblems. Instead of asking, "What is the best combination of all of these?", we ask "what is the best value I can obtain using the first i items with a capacity of w?"
+
+Using the same laptop, camera and rice from earlier, we build a table where each row adds one more item and each column is a bag size from 0 to 10 kg. For every cell, we make one small decision: skip the item and keep the value from the row above, or take it and add its value to the best we could already do with the weight that's left. Whichever is bigger wins. The magic here is that we never have to think about all the combinations at once, every cell only looks at answers we have already worked out. The bottom-right cell ends up at $40, and walking back up the table tells us exactly which items got us there: the camera and the rice, not the laptop the greedy approach went for.
+
+![Animation of the dynamic programming table for a 10 kg bag with a laptop (6 kg, $30), a camera (5 kg, $20) and rice (5 kg, $20). Rows add one item at a time and columns are bag capacities from 0 to 10 kg. Each cell takes the larger of skipping the item (the value above) or taking it (its value plus the best value for the weight left over). The bottom-right cell reaches $40, and walking back up the table shows the rice and the camera were taken, while the laptop was not](knapsack-dp.gif)
+
+**When to use knapsack**:
+- A limited budget or capacity problem.
+- Items with different costs and values.
+- A requirement to choose a subset.
+- An objective to maximise value without exceeding a constraint.
+
+
+### Set Cover
+**The Problem**: In this problem, you are given a set of objects that have some area coverage and the objective it to cover a specific area with as few objects as possible. A concrete example is trying to give network coverage to a span of area with a specific number of network towers to cover a particular neighbourhood.
+
+![Two maps of the same 16 houses and 6 possible tower sites, each tower reaching a circle around it. Left: all 6 candidate towers and their overlapping coverage. Right: towers 1, 3 and 5 together reach every house, the fewest possible, since no 2 towers can](set-cover.webp)
+
+
+## Greedy Algorithms
+These are algorithms that builds a solution one decision at a time, they do so by taking the best looking option at each step of the process, according to a fixed rule and they don't undo those choices as they proceed. Imagine you're traveling and have to choose which road to take at every junction. At each junction you choose the road that looks shortest at the moment. These sort of algorithms are attractive because the logic for making those decisions at each stage are usually fast and easy to implement. It is however dangerous because the intuition that a locally best choice leads to a globally best result is not always true. Most times the more important skill to apply is not writing the greedy algorithm but deciding whether a greedy algorithm is correct and proving it.
+
+> It's important to emphasize that once a decision is made, it is not revisted to be remade or changed.
+
+### Parts of a Greedy Algorithm
+1. Definition of what a partial solution looks like what one step adds it to.
+2. A greedy criterion, a rule that ranks that available choices 
+3. The loop that repeated pick the best-ranked choice that keeps the partial solution feasible.
+4. A proof that the final result is optimal or a bound on how far from the optimal it can be.
+
+The fourth step is important to seperate a good algorithm from a hunch, because an algorithm that looks and work correctly for certain inputs might not work the same for some unforseen inputs and hence a proof of it's validity is part of the algorithm identity. A proof is a logical argument that explains why it works for every valid input.
+
+### How to Proof a greedy algorithm
+It is not enough to show that a greedy algorithm works on some examples, proofs are needed to show that no other solution can generate more optimal solutions than that of the greedy algorithm rule you selected.
+
