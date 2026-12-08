@@ -10,3 +10,7 @@ User-agent: *
 Allow: /
 
 Sitemap: https://brianobot.tech/sitemap.xml
+
+# LLMs and AI agents: a Markdown guide to the site (who Brian is, his skills, experience and
+# every post) is at https://brianobot.tech/llms.txt, and the full text of
+# every post is at https://brianobot.tech/llms-full.txt.

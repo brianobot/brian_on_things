@@ -10,3 +10,7 @@ User-agent: *
 Allow: /
 
 Sitemap: {{ get_url(path="sitemap.xml", trailing_slash=false) }}
+
+# LLMs and AI agents: a Markdown guide to the site (who Brian is, his skills, experience and
+# every post) is at {{ get_url(path="llms.txt", trailing_slash=false) }}, and the full text of
+# every post is at {{ get_url(path="llms-full.txt", trailing_slash=false) }}.
