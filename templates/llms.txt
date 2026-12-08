@@ -29,7 +29,7 @@ The full text of every post, plus this profile, is in one file: [llms-full.txt](
 - [{{ about.extra.seo_title | default(value=about.title) }}]({{ about.permalink }}): who Brian is, what he is working on, and why the blog exists
 - [{{ resume.extra.seo_title | default(value=resume.title) }}]({{ resume.permalink }}): {{ resume.description }}
 - [{{ hire.extra.seo_title | default(value=hire.title) }}]({{ hire.permalink }}): {{ hire.description }}
-- [Projects]({{ projects.permalink }}): {{ projects.description }}
+- [Projects]({{ projects.permalink }}): {{ projects.description | replace(from="by me", to="by " ~ config.author) }}
 - [Contributions]({{ contributions.permalink }}): {{ contributions.description }}
 
 {#- Posts are grouped by matching words in the title; the first group that matches wins,
