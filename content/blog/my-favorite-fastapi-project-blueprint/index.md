@@ -13,7 +13,7 @@ toc = true
 ## TL;DR
 
 If you just want to use the template FastAPI structure directly in your project, check out
-[this GitHub repo](#) for the complete project structure.
+[this GitHub repo](https://github.com/brianobot/fastAPI_project_structure) for the complete project structure.
 
 ## Introduction
 

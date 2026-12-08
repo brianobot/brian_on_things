@@ -19,18 +19,17 @@ Be mindful of specific Rust behaviors, such as explicit flushing of standard out
 
 ## Table of Contents
 
-- 1\. Explicit Call to Flush Standard Output
-- 2\. Understanding Ownership and Borrowing
-- 3\. Error Handling: Comparisons between Rust and Python
-- 4\. Differences in Concurrency Models
-- 5\. Memory Management: Safe and Unsafe Rust
-- 6\. Performance Challenges and Optimization Tips
-- 7\. Conclusion
-- 8\. Technical Deep-Dive Sections
-- 8.1 Advanced Ownership and Borrowing
-- 8.2 In-Depth Error Handling Techniques
-- 8.3 Concurrency Control in Depth
-- 9\. Summary and Further Reading
+- [1. Explicit Call to Flush Standard Output](#1-explicit-call-to-flush-standard-output)
+- [2. Understanding Ownership and Borrowing](#2-understanding-ownership-and-borrowing)
+- [3. Error Handling: Comparisons between Rust and Python](#3-error-handling-comparisons-between-rust-and-python)
+- [4. Differences in Concurrency Models](#4-differences-in-concurrency-models)
+- [5. Memory Management: Safe and Unsafe Rust](#5-memory-management-safe-and-unsafe-rust)
+- [6. Performance Challenges and Optimization Tips](#6-performance-challenges-and-optimization-tips)
+- [7. Technical Deep-Dive Sections](#7-technical-deep-dive-sections)
+    - [7.1 Advanced Ownership and Borrowing](#7-1-advanced-ownership-and-borrowing)
+    - [7.2 In-Depth Error Handling Techniques](#7-2-in-depth-error-handling-techniques)
+    - [7.3 Concurrency Control in Depth](#7-3-concurrency-control-in-depth)
+- [8. Summary and Further Reading](#8-summary-and-further-reading)
 
 ---
 
@@ -201,7 +200,7 @@ In Python, threading is limited by the GIL, allowing only one thread to execute 
 
 ### Practical Tips:
 
-- Utilize Rust’s concurrency features, such as `rayon`, for more straightforward parallel data processing without manual thread management.
+- Utilize crates from the Rust ecosystem, such as `rayon`, for more straightforward parallel data processing without manual thread management.
 - When translating Python code to Rust, assess if operations can be concurrent and leverage Rust’s concurrency abstractions for efficiency.
 
 ## 5. Memory Management: Safe and Unsafe Rust
@@ -227,7 +226,7 @@ Utilizing unsafe features allows manipulation of memory in powerful ways; howeve
 
 ### Practical Tips:
 
-- Review crates such as `unsafe-code-guidelines` to further your understanding of best practices when working with unsafe code.
+- Review the Rust project’s [Unsafe Code Guidelines](https://rust-lang.github.io/unsafe-code-guidelines/) and [the Rustonomicon](https://doc.rust-lang.org/nomicon/) to further your understanding of best practices when working with unsafe code.
 - Regularly evaluate whether your code can accomplish needs without unsafe blocks; strive to keep unsafe code isolated and manageable.
 
 ## 6. Performance Challenges and Optimization Tips
@@ -245,9 +244,9 @@ fn process_data(data: &Vec<i32>) {
 }
 ```
 
-1. Profile Your Code: Utilize profiling tools such as `cargo flamegraph` or `cargo bench` for pinpointing performance bottlenecks. Profiling provides insights into where optimizations can save processing time.
-2. Utilize Smart Pointers: Use smart pointers, including `Rc`, `Arc`, and `RefCell`, to manage complex data ownership situations. For straightforward heap allocations, `Box` is a great choice.
-3. Opt For Idiomatic Rust Before Optimizing: Start with writing intuitive and maintainable code. Only engage in optimization when profiling reveals specific performance concerns to address.
+2. Profile Your Code: Utilize profiling tools such as `cargo flamegraph` or `cargo bench` for pinpointing performance bottlenecks. Profiling provides insights into where optimizations can save processing time.
+3. Utilize Smart Pointers: Use smart pointers, including `Rc`, `Arc`, and `RefCell`, to manage complex data ownership situations. For straightforward heap allocations, `Box` is a great choice.
+4. Opt For Idiomatic Rust Before Optimizing: Start with writing intuitive and maintainable code. Only engage in optimization when profiling reveals specific performance concerns to address.
 
 ### Example of Optimized Code:
 

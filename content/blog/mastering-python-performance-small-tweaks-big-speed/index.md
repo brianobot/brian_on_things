@@ -93,9 +93,7 @@ print(fibonacci(30))  # Efficiently computed using caching
 
 By applying caching, you avoid redundant computations, which can save considerable time, particularly in recursive algorithms.
 
-### Technical Deep-Dive Sections
-
-### Deep-Dive Section 1: Understanding Python’s Memory Management
+## Deep-Dive Section 1: Understanding Python’s Memory Management
 
 ### Introduction to Memory Management
 
@@ -131,7 +129,7 @@ with ThreadPoolExecutor(max_workers=5) as executor:
 
 These strategies aim to optimize memory access and allocation, reducing the overhead of data processing in Python applications.
 
-### Deep-Dive Section 2: Algorithm Complexity Analysis
+## Deep-Dive Section 2: Algorithm Complexity Analysis
 
 ### Introduction to Big O Notation
 
@@ -139,7 +137,7 @@ Understanding how operations scale with data input sizes is crucial for optimizi
 
 ### Analyzing Common Python Algorithms
 
-Analyze the time and space complexity of common operations, explaining distinctions between lists, sets, and dictionaries. Consider the following:
+Every data structure has a price tag, and it's worth knowing what you're paying before you reach for one. Lists, sets and dictionaries can hold the same data, but they behave very differently as that data grows. These are the costs I keep in mind:
 
 - Sorting Lists: O(n log n)
 - Searching through Sets/Dictionaries: O(1) average
@@ -162,7 +160,7 @@ In this code, using a set for lookups maintains O(1) complexity for checking the
 
 ### Practical Examples
 
-Providing code snippets illustrating computational complexities in realistic scenarios solidifies understanding. Here’s an example of an efficient search function:
+Big O only really clicks once you see it in real code. Here’s a search function that uses the fact that the data is sorted to do far less work than checking every item one by one:
 
 ```python
 def binary_search(arr, target):
@@ -180,7 +178,7 @@ def binary_search(arr, target):
 
 The binary search algorithm operates in O(log n) time, making it significantly more efficient for large, sorted datasets compared to the linear search.
 
-### Deep-Dive Section 3: Optimizing I/O-Bound Operations
+## Deep-Dive Section 3: Optimizing I/O-Bound Operations
 
 ### Exploring I/O-Bound Performance Challenges
 
@@ -208,7 +206,7 @@ With `asyncio`, you can perform I/O operations without stalling other processes,
 
 ### Multi-threading and Parallel Processing
 
-### Benefits of Multi-threading
+#### Benefits of Multi-threading
 
 When dealing with I/O-bound tasks, consider applying multi-threading alongside asynchronous I/O. Python’s `threading` module allows for concurrent execution of code, which can improve responsiveness in applications that require simultaneous operations.
 
@@ -229,7 +227,7 @@ for thread in threads:
 
 By launching multiple threads, you can manage several tasks in parallel, thereby reducing the total execution time for operations such as web scraping or downloading multiple files.
 
-### Exploring Multi-processing
+#### Exploring Multi-processing
 
 For CPU-bound tasks, consider using the `multiprocessing` module, which allows you to create processes that run in their own memory space. This approach can bypass the limitations imposed by the GIL and effectively utilize multiple CPU cores.
 

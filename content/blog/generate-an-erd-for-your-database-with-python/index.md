@@ -44,7 +44,7 @@ ERDs are used by software engineers, database administrators, and data analysts 
 
 ### Why This Matters
 
-In modern data-driven apps, your schema is a living thing; constantly evolving. An ERD keeps it **visible**,** understandable**, and** collaborative**.
+In modern data-driven apps, your schema is a living thing; constantly evolving. An ERD keeps it **visible**, **understandable**, and **collaborative**.
 
 As developers, we spend too much time spelunking through migrations and table definitions. Let’s give our eyes a break; and our diagrams some love.
 
@@ -62,7 +62,7 @@ SYNC_DATABASE_URL = settings.DATABASE_URL.replace("+asyncpg", "")
 render_er(SYNC_DATABASE_URL, 'erd_from_sqlite.png')
 ```
 
-After running this script, an new image file will be created with the name you passed the second argument to the `render_er` function.
+After running this script, a new image file will be created with the name you passed as the second argument to the `render_er` function.
 
 ### Common Tips & Pitfalls
 

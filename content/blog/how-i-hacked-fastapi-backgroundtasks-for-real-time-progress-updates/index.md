@@ -38,9 +38,9 @@ FastAPI supports background tasks through the `BackgroundTasks` dependency. But 
 
 ## Solution
 
-FastApi comes with a BackgroundTasks for managing Background tasks in a route, but it posses no native way of interacting with those background task once they have been initiated.
+FastAPI comes with a BackgroundTasks for managing background tasks in a route, but it possesses no native way of interacting with those background tasks once they have been initiated.
 
-below is a simple example of a route that initiates a background task that prints the numbers to a million
+Below is a simple example of a route that initiates a background task that prints the numbers to a million:
 
 ```python
 # main.py
@@ -69,13 +69,13 @@ async def initiate_task(background_task: BackgroundTasks):
     return {"detail": "Task Started Successfully"}
 ```
 
-You can run the FastAPI application with the followings commands
+You can run the FastAPI application with the following commands:
 
 ```bash
 fastapi dev main.py
 ```
 
-if you visit the endpoint you would immediately get a response that says
+If you visit the endpoint you would immediately get a response that says:
 
 ```bash
 curl localhost:8000/tasks -X POST
@@ -83,13 +83,13 @@ curl localhost:8000/tasks -X POST
 # {"detail":"Task Started Successfully"}%  
 ```
 
-And if you look at your application logs, you would see that numbers were printed from 1 through 999999
+And if you look at your application logs, you would see that numbers were printed from 1 through 999999.
 
-This shows that the route started the count_to function in the background and immediately returned a message to the client
+This shows that the route started the count_to function in the background and immediately returned a message to the client.
 
-Now, There is no direct way to obtain information about the running background task and report to the client (this can be setup with Redis and other Background process tools but for a simple case like us).
+Now, there is no direct way to obtain information about the running background task and report to the client (this can be set up with Redis and other background process tools but for a simple case like us).
 
-I achieved this by making a global data structure to keep track of all the background task so that at any point after the background task has been started I can refer to this data structure to get update about the current state of the task and possibly it result
+I achieved this by making a global data structure to keep track of all the background tasks so that at any point after the background task has been started I can refer to this data structure to get updates about the current state of the task and possibly its result.
 
 ```python
 import uuid 
@@ -198,7 +198,7 @@ When it finishes:
 
 Now your background task is no longer mute—it talks back through the global dictionary.
 
-The route called initiate_task is a post route, that generate a unique id on each call to be able to track each task individually, the default task structure is registered in the task database (dict in our case), an inner function is defined within the route, this is important because this function would be passed into the background task as an argument to the function (task) we are tying to process in the background, now it is up to you to call the update_progress functions at different points in your background task function to update the progress of the function execution, This way, the background functions talks back through the global data structure (dict)on it current state.
+The route called initiate_task is a post route that generates a unique id on each call to be able to track each task individually. The default task structure is registered in the task database (dict in our case). An inner function is defined within the route; this is important because this function would be passed into the background task as an argument to the function (task) we are trying to process in the background. Now it is up to you to call the update_progress function at different points in your background task function to update the progress of the function execution. This way, the background function talks back through the global data structure (dict) on its current state.
 
 > “That’s it. Your FastAPI now moonlights as a background worker. Tell your boss you just saved $10K in server costs—or buy yourself snacks. You earned it.”
 

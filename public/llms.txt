@@ -106,7 +106,7 @@ Nov 2022 – Sep 2023 · Windsor, Canada · Remote
 
 ## Projects and open source
 
-- **ReadPulse** (https://readpulse.app): A web service monitor — watches your endpoints and tells you the moment one stops answering, includes security checks too
+- **ReadPulse** (https://readpulse.app): A web service monitor — watches your endpoints and tells you the moment one stops answering, includes security checks too.
 - **FastAPI Project Structure** (https://github.com/brianobot/fastAPI_project_structure): A production-ready FastAPI boilerplate enforcing clean architecture: structured layouts, JWT security, Pydantic v2 validation and scalable dependency injection.
 - **Django Project Structure** (https://github.com/brianobot/django_project_structure): The same idea for Django: clean architecture, JWT security, DRF, CORS headers, Spectacular and a custom user model, wired up and ready.
 - **FastAPI Project Gen8** (https://github.com/brianobot/fastapi-project-gen8): A lightweight CLI that scaffolds clean, production-ready FastAPI projects at warp speed.

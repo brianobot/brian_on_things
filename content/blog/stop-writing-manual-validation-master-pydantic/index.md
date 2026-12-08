@@ -17,8 +17,6 @@ Validation is a crucial part of any software that collects data from users or ot
 
 Pydantic is a library in the Python ecosystem that elegantly solves both use cases. To benefit greatly from the content of this article, it is assumed that you have familiarity with Python programming and a basic understanding of Object-Oriented Programming in Python.
 
-## Why Pydantic
-
 ## Understanding Data Validation in Traditional Python
 
 Before diving into Pydantic code, let’s explore how data validation can be handled for a practical scenario in plain, regular Python. Assume we have a software application for students in a university to register their courses for the semester.
@@ -107,7 +105,7 @@ In just a few lines, we leverage Pydantic to define validations, resulting in cl
 
 ## Key Features of Pydantic
 
-## Type Annotation: The Power of Conventions
+### Type Annotation: The Power of Conventions
 
 Pydantic’s expressive validation derives from Python’s type annotation system, allowing developers to explicitly define variable types. Here’s how type annotation works:
 
@@ -119,14 +117,14 @@ height_in_feets: float = 6.4
 
 This flexibility enables you to define types without runtime enforcement. However, Pydantic utilizes annotations to enforce these checks when models are instantiated.
 
-## Common Type Annotations in Pydantic
+### Common Type Annotations in Pydantic
 
 - str: Represents any string type, useful for names and addresses.
 - int: Represents whole numbers.
 - float: Represents floating-point numbers.
 - EmailStr: A specialized type to validate email formats right out of the box.
 
-## Data Coercion with Pydantic
+### Data Coercion with Pydantic
 
 Pydantic performs automatic data coercion, allowing types to be converted when possible to match defined schemas. This feature lessens the need for redundant conversion checks.
 
@@ -139,8 +137,6 @@ print(example.age)  # Output: 25
 ```
 
 In this instance, Pydantic auto-converts the string `'25'` to the integer `25`, enhancing code robustness and reducing potential user error.
-
-## Technical Deep-Dive Sections
 
 ## Advanced Validation Techniques
 
