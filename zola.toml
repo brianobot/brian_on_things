@@ -136,7 +136,7 @@ note = "2017 - 2022"
 # ---- Skills ------------------------------------------------------------
 [[extra.skills]]
 category = "Languages"
-items = ["Python", "Rust", "Pylox'", "PHP", "SQL", "Javascript", "C", "C#"]
+items = ["Python", "Rust", "Pylox", "PHP", "SQL", "JavaScript", "C", "C#"]
 
 [[extra.skills]]
 category = "Frameworks"

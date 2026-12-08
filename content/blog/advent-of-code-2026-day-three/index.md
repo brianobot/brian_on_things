@@ -60,7 +60,7 @@ After reading this from a file, in order to better reflect the grid-based nature
 ### Step 2 (Part 1): Implement the main logic for the count
 
 #### Attempt 1 - Which was the only attempt even though it stretched out a bit
-Before writing any code logic, I tried to make sense of what it meant to be a square, I mean, of course it's obvious from looking: four sides of equal length and a 90° angle at every corner. While tracing out a few points by hand, I developed a decision tree: a node `A` was the top-left corner of a square only if another node at a horizontal distance `x` to the right of `A` was also a `#`, another node `x` distance below `A` was also a `#`, and lastly a third node `x` distance to the right of `A` and `x` distance below was also a `#`.
+Before writing any code logic, I tried to make sense of what it meant to be a square. I mean, of course it's obvious from looking: four sides of equal length and a 90° angle at every corner. While tracing out a few points by hand, I developed a decision tree: a node `A` was the top-left corner of a square only if another node at a horizontal distance `x` to the right of `A` was also a `#`, another node `x` distance below `A` was also a `#`, and lastly a third node `x` distance to the right of `A` and `x` distance below was also a `#`.
 
 From this little decision tree, all I really cared about was finding the top left node for a potential square and validating that it's part of a square by checking the same `x` distance for the other three nodes. For each valid one, I would keep a record of it and continue with the check until the array of arrays was exhausted.
 

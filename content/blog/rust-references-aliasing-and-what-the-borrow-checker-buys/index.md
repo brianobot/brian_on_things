@@ -5,13 +5,13 @@ description = ""
 draft = true
 
 [extra]
-seo_title = "Rust references and aliasing and it's use"
+seo_title = "Rust references and aliasing and its use"
 toc = true
 +++
 
-# Keys points
-- because 2 mutable references can not exist at a point, rust can reorder mutable refernces for speed and can store them across function calls which improves speed as compared to always reading their current value as is done in C and C++
-- Since Rust 2018's non-lexical lifetime, a borrow ends at it last use which makes codes like this compiles
+# Key points
+- Because 2 mutable references can not exist at a point, Rust can reorder mutable references for speed and can store them across function calls which improves speed as compared to always reading their current value as is done in C and C++
+- Since Rust 2018's non-lexical lifetime, a borrow ends at its last use which makes codes like this compile
   ```rust
   let mut v = vec![1, 2, 3];
   let first = &v[0];
@@ -19,7 +19,7 @@ toc = true
   // reference is technically only alive until it last usage, so this works
   println!("v = {v}");
   ```
-- in order to avoid compilations error around borrowing here are some tips that do not use clones
+- In order to avoid compilation errors around borrowing here are some tips that do not use clones
   - E0502: mutable borrow while a shared one lives 
     Fix: Move the read after the mutation or copy the small value of the container
     ```rust
@@ -48,7 +48,7 @@ toc = true
     let b = &mut right[0];    // fine: two slices that cannot overlap
     ```
   - E0506: assigning to a borrowed value
-    Fix: Shorten the borrow - it ends at it last use
+    Fix: Shorten the borrow - it ends at its last use
     ```rust
     let mut v = 32;
     let r = &v;

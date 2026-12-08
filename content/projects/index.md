@@ -11,7 +11,7 @@ github_user = "brianobot"
 # ---- Featured work ------------------------------------------------------
 [[extra.featured]]
 name = "ReadPulse"
-description = "A web service monitor — watches your endpoints and tells you the moment one stops answering, includes security checks too"
+description = "A web service monitor — watches your endpoints and tells you the moment one stops answering, includes security checks too."
 url = "https://readpulse.app"
 repo = ""
 

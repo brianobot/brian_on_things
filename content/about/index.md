@@ -32,28 +32,28 @@ Looking for a Python or Rust developer? Here's [my resume](@/resume/index.md) an
 - **Going lower in Software** — interpreters, memory, and the internals of the tools I use
   daily. The best way I know to understand a thing is to rebuild a small version
   of it.
-- **Game Development** - Experimenting with game developement with Bevy Game Engine in the Rust Ecosystem.
+- **Game Development** — Experimenting with game development with Bevy Game Engine in the Rust Ecosystem.
 - **This blog** — a long-running attempt to write things down while I still remember them.
 - **Rust** — currently my favourite way to be told I'm wrong by a compiler.
 
 ## About this blog
 
-I have procastinated on owning and managing a personal blog for more than 3 forevers,
-the major hestiation I think was largely that I found it stressful and unfun to 
+I have procrastinated on owning and managing a personal blog for more than 3 forevers.
+The major hesitation I think was largely that I found it stressful and unfun to 
 write articles and worry about building the [HTML](https://en.wikipedia.org/wiki/HTML) code to structure said article.
 [Link](https://brianobot.github.io/) to my former portfolio website.
 
-Secondly, I have tried using a blogging platform like Medium, it was fun for a very short while
-but it was not too long before i found that it became an unfun chore too, I found myself trying 
-to maintain a certain writing style I perceived to be perform better, ensuring that my articles 
+Secondly, I have tried using a blogging platform like Medium; it was fun for a very short while
+but it was not too long before I found that it became an unfun chore too. I found myself trying 
+to maintain a certain writing style I perceived to perform better, ensuring that my articles 
 reached a certain amount of words even when the idea and message behind them were truly shared, 
-and doing all manners of shenanigans with SEO to ensure that my articles even got seen by readers.
+and doing all manner of shenanigans with SEO to ensure that my articles even got seen by readers.
 
-This was not the idea I had for writing, I want to write and sound the way I feel when I am writing.
+This was not the idea I had for writing. I want to write and sound the way I feel when I am writing.
 It could be a single paragraph rant on some very niche topic, or an ungodly devotion-style deep dive into a
 topic. I want to do all of these and have full control of my structure, content and not worrying about
 trying to keep a reader who might be distracted by another buzz keyword SEO Optimized article showing 
-in the sidebar. Also if a reader really love my work, I am not opposed to getting support in form of
+in the sidebar. Also if a reader really loves my work, I am not opposed to getting support in the form of
 resharing the articles or tipping me <small style="color:grey">(You should definitely tip me sometime). </small>
 
 So one day, I wrote down the idea I wanted for my blog.
@@ -69,4 +69,4 @@ I'm always up for conversations about software, writing, physics, or movies. Rea
 If something here helped, or if I got something wrong, I'd genuinely like to hear
 about it.
 
-Don't want to miss any updates? You can follow this [RSS Feed](https://brianobot.tech/atom.xml)
+Don't want to miss any updates? You can follow this [RSS Feed](https://brianobot.tech/atom.xml).

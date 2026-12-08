@@ -14,7 +14,7 @@ og_image = "cover.webp"
 
 ## Introduction
 
-While working on the [Advent of Code](https://adventofcode.com/) Challenge for this year, I planned to solve the challenges in Python and the Rust Programming Language, and after solving the first 2 days in Python, I decided to solve those in Rust too, it didn’t take long before I realized how difficult I found it working with Rust programs without the benefits of a Language server like Rust Analyzer.
+While working on the [Advent of Code](https://adventofcode.com/) Challenge for this year, I planned to solve the challenges in Python and the Rust Programming Language, and after solving the first 2 days in Python, I decided to solve those in Rust too. It didn’t take long before I realized how difficult I found it working with Rust programs without the benefits of a language server like Rust Analyzer.
 
 ## The Problem
 
@@ -38,18 +38,18 @@ Unlike Python, where tooling scales gracefully from one file to one thousand, Ru
 
 ## Motivation
 
-Conventionally, when you start a new Rust project with `cargo new <project_name>`, cargo generates some configuration about your project which your Rust analyzer picks and uses to provide useful autocompletion features, go to definition support, and inline type hinting.
+Conventionally, when you start a new Rust project with `cargo new <project_name>`, Cargo generates some configuration about your project which your Rust Analyzer picks and uses to provide useful autocompletion features, go to definition support, and inline type hinting.
 
-But when working with simpler setups like a single Rust file, you lose out on the benefits that come with the Rust analyzer and the Cargo project configuration. Unlike Programming languages like Python, which can work straightforwardly as single files and as complex project structures. \
-Of course, with the benefits of the autocompletion and the rest, you can still very well write and compile single file rust programs.
+But when working with simpler setups like a single Rust file, you lose out on the benefits that come with the Rust Analyzer and the Cargo project configuration. Unlike programming languages like Python, which can work straightforwardly as single files and as complex project structures. \
+Of course, without the benefits of the autocompletion and the rest, you can still very well write and compile single file Rust programs.
 
-After stumbling into a bug while implementing a solution for the challenges in Advent of Code day 2 in Rust, and I realized how much harder it was to walkthrough the types in my program visually and get support for autocompletion, method names and signatures, I decided to do an internet search on how to configure Rust Analyzer to work for single file rust Project without Cargo.
+After stumbling into a bug while implementing a solution for the challenges in Advent of Code day 2 in Rust, and I realized how much harder it was to walk through the types in my program visually and get support for autocompletion, method names and signatures, I decided to do an internet search on how to configure Rust Analyzer to work for single file Rust project without Cargo.
 
-While searching, I came across many such advice;
+While searching, I came across many such advice:
 
 ![Reddit replies to a question about using Rust Analyzer without Cargo: most say to just use cargo, one points to the rust-project.json format](image-2.webp)
 
-People kept generally hinting at using cargo, but, like in my case, it was not reasonable to set up a cargo project for every single day’s challenge, and it was a multi-language environment, and not a Rust-specific project.
+People kept generally hinting at using Cargo, but, like in my case, it was not reasonable to set up a Cargo project for every single day’s challenge, and it was a multi-language environment, and not a Rust-specific project.
 
 In my case:
 
@@ -62,7 +62,7 @@ I wanted my editor to understand Rust.
 
 ## Solution
 
-Rust Analyzer has support for non-cargo based project, just like the use case I wished to use it for above, but to give Rust Analyzer details on your setup and directory to find standard Rust libraries, you have to provide these details in a rust-project.json file in the root directory containing the single Rust files you wish to work on without Cargo. See [details here](https://rust-analyzer.github.io/book/non_cargo_based_projects.html).
+Rust Analyzer has support for non-Cargo based projects, just like the use case I wished to use it for above, but to give Rust Analyzer details on your setup and directory to find standard Rust libraries, you have to provide these details in a rust-project.json file in the root directory containing the single Rust files you wish to work on without Cargo. See [details here](https://rust-analyzer.github.io/book/non_cargo_based_projects.html).
 
 With a small amount of explicit configuration, you can give Rust Analyzer everything it needs:
 
@@ -155,7 +155,7 @@ No Cargo required.
 ## Explanation:
 
 - **sysroot**: Tells Rust Analyzer where your Rust toolchain lives—the standard library, core, alloc, and compiler support crates.\
-  You can get this value by entering the following command
+  You can get this value by entering the following command:
 
 ```bash
 rustc --print sysroot
@@ -163,11 +163,11 @@ rustc --print sysroot
 
 - **crates**: An array describing each logical Rust crate in the workspace.\
   For simple setups, this often maps** one-to-one with a single **`.rs`** file**, but it can also represent larger module trees.\
-  Take note to pass the Absolute path of the `root_module` attribute
+  Take note to pass the absolute path of the `root_module` attribute.
 
-Notice that the first 3 crates are standard crates that Rust Analyzer needs to annotate builtin traits properly, ensure that you own defined crates (single Rust files) that depend on those traits to gain the complete type annotation benefits.
+Notice that the first 3 crates are standard crates that Rust Analyzer needs to annotate builtin traits properly. Ensure that your own defined crates (single Rust files) that depend on those traits to gain the complete type annotation benefits.
 
-After creating and saving this file to your working directory, you should reload your editor workspace to get all the great benefits of Rust Analyzer working on your single-file Rust Programs (non-Cargo projects)
+After creating and saving this file to your working directory, you should reload your editor workspace to get all the great benefits of Rust Analyzer working on your single-file Rust programs (non-Cargo projects).
 
 ## Conclusion
 
