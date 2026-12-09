@@ -150,8 +150,13 @@ Nov 2022 – Sep 2023 · Windsor, Canada · Remote
 - [My FastAPI Project Blueprint](https://brianobot.tech/blog/my-favorite-fastapi-project-blueprint/) (2025-10-14): The FastAPI project structure I use on every new project: how I lay out routers, schemas, settings, dependencies and middleware so large codebases stay sane.
 - [How I Hacked FastAPI BackgroundTasks for Real-Time Progress Updates (Without Celery)](https://brianobot.tech/blog/how-i-hacked-fastapi-backgroundtasks-for-real-time-progress-updates/) (2025-10-01): How I used FastAPI BackgroundTasks to run long AI jobs in the background and report real-time progress through a status endpoint, without reaching for Celery.
 
+## Posts: Algorithms and optimization
+
+- [Combinatorial Optimization](https://brianobot.tech/blog/combinatorial-optimization/) (2026-12-05): Combinatorial optimization explained: P vs NP in plain language, plus minimum spanning trees, Dijkstra's shortest path, interval scheduling, knapsack and set cover.
+
 ## Posts: Advent of Code
 
+- [Advent of Code Day Five - 2026](https://brianobot.tech/blog/advent-of-code-2026-day-five/) (2026-12-09): Explainer for day five's puzzles, walking through my approach step by step in pseudocode, with my Python solution linked on GitHub
 - [Advent of Code Day Three - 2026](https://brianobot.tech/blog/advent-of-code-2026-day-three/) (2026-12-04): Explainer for day three's puzzles, walking through my approach step by step in pseudocode, with my Python and Rust solutions linked on GitHub
 - [Advent of Code Day Two - 2026](https://brianobot.tech/blog/advent-of-code-2026-day-two/) (2026-12-03): Explainer for day two's puzzles, walking through my approach step by step in pseudocode, with my Python solution linked on GitHub
 - [Advent of Code Day One - 2026](https://brianobot.tech/blog/advent-of-code-2026-day-one/) (2026-12-01): Explainer for day one's puzzles, walking through my approach step by step in pseudocode, with my Python and Rust solutions linked on GitHub
