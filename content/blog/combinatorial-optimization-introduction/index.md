@@ -193,7 +193,9 @@ The Algorithm
 - Accept a meeting if its starting time does not overlap with the previously accepted meeting
 - Repeat
 
-> There is a variant of a problem called interval partitioning. Even though it sounds similar to interval scheduling, this one is more concerned with minimizing the number of rooms needed to accommodate a set of meeting requests.
+> There is a variant of a problem called interval partitioning. Even though it sounds similar to interval scheduling, this one is more concerned with minimizing the number of rooms needed to accommodate a set of meeting requests. In this case of interval partitioning the minimum number of rooms is determined by the largest number of meetings happening simultaneously, and it's called the depth of the schedule.
+
+In the case of interval partitioning problems, the algorithm that works is sorting by their start times as opposed to sorting by their finishing time for interval scheduling.
 
 **When to use interval scheduling/partitioning**: Whenever you encounter any of these questions:
 - Booking Systems.
@@ -258,7 +260,8 @@ The fourth step is important to separate a good algorithm from a hunch, because 
 ### How to Prove a greedy algorithm
 It is not enough to show that a greedy algorithm works on some examples; proofs are needed to show that no other solution can generate more optimal solutions than that of the greedy algorithm rule you selected.
 
-- Stays Ahead: This is an inductive proof technique that works by proving that at each step the choice made by the greedy algorithm is at least as good as any other valid solution's partial progress according to a specific metric. The name implies the process, which is that the greedy algorithm's choice at each step stays ahead of the optimal solution's value at that same step.
+1. #### Stays Ahead
+This is an inductive proof technique that works by proving that at each step the choice made by the greedy algorithm is at least as good as any other valid solution's partial progress according to a specific metric. The name implies the process, which is that the greedy algorithm's choice at each step stays ahead of the optimal solution's value at that same step.
 
 To represent this, we can represent the choices made by the greedy algorithm as follows
 
@@ -273,3 +276,38 @@ For example
 - g2 means greedy's second choice
 - o1 means optimal solution's first value
 - o2 means optimal solution's second choice
+
+This is mathematical induction. Therefore
+
+$$greedy(i) <= optimal(i)$$
+
+
+2. #### Exchange Argument
+This is another method that works by replacing the choices in the optimal solution set with that of the greedy solution that differ from it and proving that those replacement does not make the solution worse.
+
+Steps
+- Start with an optimal solution.
+- Find the first decision where it differs from greedy.
+- Replace that decision with greedy's choice.
+- Prove the replacement doesn't make the solution worse.
+- Repeat until the optimal solution agrees with greedy.
+
+If you can do this until the optimal solution agrees with the greedy algorithm's choices, we can prove that the greedy algorithm must also be optimal. 
+
+
+### How to diagnose any new problem
+When you suspect greedy might work, run through this routine. Look for a natural ordering by end time, ratio, deadline, weight, degree. Try each candidate rule on three or four tiny instances by hand and compare against exhaustive search. Ask whether, after one greedy choice, the leftover is a smaller instance of the same problem. Try to use the exchange argument or stays-ahead argument for the rule that survived. 
+
+
+### Why greedy works: Matroids and Submodularity
+it is not satisfying to simply find a greedy rule that makes an optimization problems and not understand the reason behind it, and why does it work for some problems and not others. The single idea behind this is called matroid. 
+
+A Matroid is an abstract structure and when your problem fits it, greedy is guaranteed optimal for every possible set of weights.
+
+Many optimization problems have this shape: there is a ground set of elements, each with a weight, and some subsets are allowed, called independent while others are not. If a set is allowed then every subset of that set is allowed too (hereditary). A family with this property is called an independence system. Greedy for such system is
+
+- sort elements from the heaviest to the lightest
+- add each element if the set stays independent
+
+
+
