@@ -161,6 +161,6 @@ def safe_guard(current_value: int, expression: int) -> int:
 ```
 
 ## Conclusion
-Day five was rewarding: I revisited concepts like combinations, permutations and the Cartesian product. If you want to see the actual code, you can find [my solution on GitHub](https://github.com/brianobot/advent-of-code-solutions/tree/master/_2026).
+Day five was rewarding: I revisited concepts like combinations, permutations and the Cartesian product. I feel burden with the task of finding a more optimal solution to part 2, but for now, i'd live with myself. If you want to see the actual code, you can find [my solution on GitHub](https://github.com/brianobot/advent-of-code-solutions/tree/master/_2026).
 
 Merry Christmas again 🎉✨
