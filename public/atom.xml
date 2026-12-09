@@ -5,8 +5,418 @@
     <link rel="self" type="application/atom+xml" href="https://brianobot.tech/atom.xml"/>
     <link rel="alternate" type="text/html" href="https://brianobot.tech"/>
     <generator uri="https://www.getzola.org/">Zola</generator>
-    <updated>2026-12-04T00:00:00+00:00</updated>
+    <updated>2026-12-09T00:00:00+00:00</updated>
     <id>https://brianobot.tech/atom.xml</id>
+    <entry xml:lang="en">
+        <title>Advent of Code Day Five - 2026</title>
+        <published>2026-12-09T00:00:00+00:00</published>
+        <updated>2026-12-09T00:00:00+00:00</updated>
+        
+        <author>
+          <name>Brian Obot</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://brianobot.tech/blog/advent-of-code-2026-day-five/"/>
+        <id>https://brianobot.tech/blog/advent-of-code-2026-day-five/</id>
+        
+        <content type="html" xml:base="https://brianobot.tech/blog/advent-of-code-2026-day-five/">&lt;h2 id=&quot;introduction&quot;&gt;Introduction&lt;/h2&gt;
+&lt;p&gt;This post is part of my &lt;a href=&quot;https://brianobot.tech/blog/advent-of-code-2026/&quot;&gt;Advent of Code 2026 series&lt;/a&gt;. Before committing to this article, I hope you, the reader, have solved or attempted the &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://adventofcode.com/2026/day/5&quot;&gt;puzzle&lt;/a&gt; and are using this article as additional learning material to see how I went about solving mine. Whatever the case, happy reading 🎉&lt;/p&gt;
+&lt;p&gt;If you&#39;re following this series closely, you&#39;ve probably noticed that I took some days off from the daily posts after &lt;a href=&quot;https://brianobot.tech/blog/advent-of-code-2026-day-three/&quot;&gt;day 3&lt;/a&gt;. That was somewhat intentional, or a necessary evil if you must. I spent a couple of days and nights researching and studying combinatorial optimization, which I have written about &lt;a href=&quot;https://brianobot.tech/blog/combinatorial-optimization/&quot;&gt;here&lt;/a&gt;.&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;The post on combinatorial optimization is nowhere near exhaustive; it&#39;s still a work in progress, and the only reason it&#39;s public is to get opinions and questions from people who can contribute to making the resource more useful to learners of all backgrounds. If you try other sources online like &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://en.wikipedia.org/wiki/Combinatorial_optimization&quot;&gt;Wikipedia&lt;/a&gt;, you might be discouraged by the level of prerequisite knowledge needed to start understanding the topic.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h2 id=&quot;the-puzzle-in-plain-words&quot;&gt;The puzzle: In plain words&lt;/h2&gt;
+&lt;h3 id=&quot;part-1&quot;&gt;Part 1&lt;/h3&gt;
+&lt;p&gt;You&#39;re given a set of buttons &lt;code&gt;[A]&lt;/code&gt;, &lt;code&gt;[*A]&lt;/code&gt;, &lt;code&gt;[/A]&lt;/code&gt;, &lt;code&gt;[A-&amp;gt;B]&lt;/code&gt;, &lt;code&gt;[oct]&lt;/code&gt; and &lt;code&gt;[bksp]&lt;/code&gt;. Each button represents an operation that can be performed on a display value in sequence. The &lt;code&gt;A&lt;/code&gt;s and &lt;code&gt;B&lt;/code&gt;s are placeholders for the numeric values on the real buttons, which are the inputs and instructions for the puzzle. The starting value for each sequence of button instructions is zero and the operations are explained as follows:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;[A]&lt;/strong&gt;: When pressed/selected, &lt;code&gt;A&lt;/code&gt; is appended to the display value. If the display value is &lt;code&gt;0&lt;/code&gt;, A simply replaces it. Pressing &lt;code&gt;[A]&lt;/code&gt; again appends A to the previous A, making the display value &lt;code&gt;AA&lt;/code&gt;.&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;[*A]&lt;/strong&gt;: When pressed, multiplies the displayed value by A. If the screen currently shows &lt;code&gt;0&lt;/code&gt;, pushing &lt;code&gt;[*11]&lt;/code&gt; would multiply 0 by 11, leaving the display at &lt;code&gt;0&lt;/code&gt;; if the current display value is &lt;code&gt;123&lt;/code&gt;, pushing &lt;code&gt;[*11]&lt;/code&gt; would change the display value to &lt;code&gt;1353&lt;/code&gt;.&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;[/A]&lt;/strong&gt;: When pressed, divides the displayed value by A, rounding down. If the screen currently shows &lt;code&gt;118&lt;/code&gt;, pushing &lt;code&gt;[/7]&lt;/code&gt; would change the display value to &lt;code&gt;16&lt;/code&gt;; pushing &lt;code&gt;[/7]&lt;/code&gt; again would change it to &lt;code&gt;2&lt;/code&gt;.&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;[A-&amp;gt;B]&lt;/strong&gt;: When pressed, replaces all instances of &lt;code&gt;A&lt;/code&gt; in the displayed value with &lt;code&gt;B&lt;/code&gt;. If the screen currently shows &lt;code&gt;101&lt;/code&gt;, pushing &lt;code&gt;[1-&amp;gt;8]&lt;/code&gt; would change the value to &lt;code&gt;808&lt;/code&gt;. If the screen currently shows &lt;code&gt;0&lt;/code&gt;, pushing &lt;code&gt;[0-&amp;gt;8]&lt;/code&gt; would change the value to &lt;code&gt;8&lt;/code&gt;.&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;[oct]&lt;/strong&gt;: When pressed, replaces the displayed value with the digits of its &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://en.wikipedia.org/wiki/Octal&quot;&gt;octal&lt;/a&gt; representation. If the screen currently shows &lt;code&gt;123&lt;/code&gt;, pushing &lt;code&gt;[oct]&lt;/code&gt; would change the value to &lt;code&gt;173&lt;/code&gt;; pushing &lt;code&gt;[oct]&lt;/code&gt; a second time would change the value to &lt;code&gt;255&lt;/code&gt;.&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;[bksp]&lt;/strong&gt;: When pressed, removes the rightmost digit of the displayed value; if the value has only one digit, it becomes &lt;code&gt;0&lt;/code&gt;. If the display shows &lt;code&gt;26&lt;/code&gt;, pushing &lt;code&gt;[bksp]&lt;/code&gt; would change it to &lt;code&gt;2&lt;/code&gt;, pressing &lt;code&gt;[bksp]&lt;/code&gt; again would change the display value to &lt;code&gt;0&lt;/code&gt;, subsequent presses would keep it at &lt;code&gt;0&lt;/code&gt;.&lt;/p&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;The user is given a sequence of buttons as the puzzle&#39;s input and they are required to find all the numbers that can be obtained by pressing up to 3 keys from the sequence of keys. They are allowed to press a button multiple times, but each sequence can have at most 3 presses.&lt;/p&gt;
+&lt;p&gt;After getting those numbers (the display value) from each sequence of at most 3 presses, the user is asked to add all the unique numbers to get a single value which is the solution to the first part of the puzzle.&lt;/p&gt;
+&lt;p&gt;Suppose, for example, the user is given these buttons:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-l-code z-d-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;[9] [*9] [/2] [1-&amp;gt;9] [oct] [bksp]&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Starting from &lt;code&gt;0&lt;/code&gt; you can obtain the following numbers with at most three button presses. Below, each number obtained is followed by the sequence of button presses that lead to it.&lt;/p&gt;
+&lt;pre class=&quot;giallo z-l-code z-d-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;0: (no buttons pushed)&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;1: [9][oct][bksp]&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;4: [9][/2]&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;8: [9][*9][bksp]&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;9: [9]&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;11: [9][oct]&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;81: [9][*9]&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;89: [9][*9][1-&amp;gt;9]&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;99: [9][9]&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;119: [9][oct][9]&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;819: [9][*9][9]&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;891: [9][9][*9]&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;999: [9][9][9]&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;The sum of all of these numbers (counting each distinct number only once) is &lt;code&gt;4268&lt;/code&gt;.&lt;/p&gt;
+&lt;h3 id=&quot;part-2&quot;&gt;Part 2&lt;/h3&gt;
+&lt;p&gt;Same logic as the first part, but this time around there is no limit on the number of keys that can be pressed, so the sequences can include all the available keys. Also, when a particular key is pressed, if the result of the key&#39;s operation causes the display to exceed &lt;code&gt;4&lt;/code&gt; digits, the key&#39;s operation is silently ignored and the display value remains unchanged after the press.&lt;/p&gt;
+&lt;h2 id=&quot;the-solution-in-pseudocode-ish-python&quot;&gt;The solution: In pseudocode-ish Python&lt;/h2&gt;
+&lt;p&gt;I structure my solution scripts so that they read from a file that contains the input and then perform the analysis on that input.&lt;/p&gt;
+&lt;h3 id=&quot;step-1-read-input-from-a-file&quot;&gt;Step 1: Read input from a file&lt;/h3&gt;
+&lt;p&gt;Here is the input for the puzzle:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-l-code z-d-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;[9] [bksp] [oct] [1-&amp;gt;9] [4] [/3] [*7] [*9] [0-&amp;gt;7]&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h3 id=&quot;step-2-part-1-generate-the-permutation-set&quot;&gt;Step 2 (Part 1): Generate the permutation set&lt;/h3&gt;
+&lt;h4 id=&quot;attempt-1&quot;&gt;Attempt 1&lt;/h4&gt;
+&lt;p&gt;The first thing I did after writing the code to load the data into Python was to search Google for the difference between &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://en.wikipedia.org/wiki/Combination&quot;&gt;combination&lt;/a&gt; and &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://en.wikipedia.org/wiki/Permutation&quot;&gt;permutation&lt;/a&gt;. I knew getting the sets of possible button presses was a problem for one of the two, but I wasn&#39;t sure which was which.&lt;/p&gt;
+&lt;p&gt;I finally decided it was a permutation problem and wrote logic to generate the possible permutations with at most 3 button presses:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-l-code z-d-code&quot; &gt;&lt;code data-lang=&quot;python&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt;from&lt;/span&gt;&lt;span&gt; itertools&lt;/span&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt; import&lt;/span&gt;&lt;span&gt; permutations&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt;def&lt;/span&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt; generate_permutations&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-4&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;z-l-14 z-l-i z-d-10 z-d-i&quot;&gt;btns&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-4&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-14 z-l-i z-d-10 z-d-i&quot;&gt; list&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-4&quot;&gt;[&lt;/span&gt;&lt;span class=&quot;z-l-9 z-l-i z-d-9 z-d-i&quot;&gt;str&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-4&quot;&gt;]&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-4&quot;&gt;,&lt;/span&gt;&lt;span class=&quot;z-l-14 z-l-i z-d-10 z-d-i&quot;&gt; max_presses&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-5&quot;&gt; =&lt;/span&gt;&lt;span class=&quot;z-l-16 z-d-16&quot;&gt; 3&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-4&quot;&gt;)&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-4&quot;&gt;:&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    out&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-5&quot;&gt; =&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-4&quot;&gt; [&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-4&quot;&gt;]&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt;    for&lt;/span&gt;&lt;span&gt; i&lt;/span&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt; in&lt;/span&gt;&lt;span class=&quot;z-l-16 z-l-i z-d-16 z-d-i&quot;&gt; range&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-4&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;z-l-16 z-d-16&quot;&gt;1&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-4&quot;&gt;,&lt;/span&gt;&lt;span&gt; max_presses&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-5&quot;&gt; +&lt;/span&gt;&lt;span class=&quot;z-l-16 z-d-16&quot;&gt; 1&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-4&quot;&gt;)&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-4&quot;&gt;:&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;        out&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-4&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;extend&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-4&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;permutations&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-4&quot;&gt;(&lt;/span&gt;&lt;span&gt;btns&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-4&quot;&gt;,&lt;/span&gt;&lt;span&gt; i&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-4&quot;&gt;)&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-4&quot;&gt;)&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt;    return&lt;/span&gt;&lt;span&gt; out&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h4 id=&quot;attempt-2&quot;&gt;Attempt 2&lt;/h4&gt;
+&lt;p&gt;After a few test runs my answer kept coming up short, and I found out that regular permutations don&#39;t repeat elements. From the nature of the question, each button could potentially be pressed any number of times within the allowed limit of button presses. To support repeating elements, I had to use the &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://en.wikipedia.org/wiki/Cartesian_product&quot;&gt;Cartesian product&lt;/a&gt;, which works like a regular permutation but allows elements to repeat.&lt;/p&gt;
+&lt;pre class=&quot;giallo z-l-code z-d-code&quot; &gt;&lt;code data-lang=&quot;python&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt;from&lt;/span&gt;&lt;span&gt; itertools&lt;/span&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt; import&lt;/span&gt;&lt;span&gt; product&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt;def&lt;/span&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt; generate_permutations&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-4&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;z-l-14 z-l-i z-d-10 z-d-i&quot;&gt;btns&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-4&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-14 z-l-i z-d-10 z-d-i&quot;&gt; list&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-4&quot;&gt;[&lt;/span&gt;&lt;span class=&quot;z-l-9 z-l-i z-d-9 z-d-i&quot;&gt;str&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-4&quot;&gt;]&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-4&quot;&gt;,&lt;/span&gt;&lt;span class=&quot;z-l-14 z-l-i z-d-10 z-d-i&quot;&gt; max_presses&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-5&quot;&gt; =&lt;/span&gt;&lt;span class=&quot;z-l-16 z-d-16&quot;&gt; 3&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-4&quot;&gt;)&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-4&quot;&gt;:&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    out&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-5&quot;&gt; =&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-4&quot;&gt; [&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-4&quot;&gt;]&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt;    for&lt;/span&gt;&lt;span&gt; i&lt;/span&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt; in&lt;/span&gt;&lt;span class=&quot;z-l-16 z-l-i z-d-16 z-d-i&quot;&gt; range&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-4&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;z-l-16 z-d-16&quot;&gt;1&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-4&quot;&gt;,&lt;/span&gt;&lt;span&gt; max_presses&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-5&quot;&gt; +&lt;/span&gt;&lt;span class=&quot;z-l-16 z-d-16&quot;&gt; 1&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-4&quot;&gt;)&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-4&quot;&gt;:&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;        out&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-4&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;extend&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-4&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;product&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-4&quot;&gt;(&lt;/span&gt;&lt;span&gt;btns&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-4&quot;&gt;,&lt;/span&gt;&lt;span class=&quot;z-l-14 z-l-i z-d-10 z-d-i&quot;&gt; repeat&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-5&quot;&gt;=&lt;/span&gt;&lt;span&gt;i&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-4&quot;&gt;)&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-4&quot;&gt;)&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt;    return&lt;/span&gt;&lt;span&gt; out&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h3 id=&quot;step-3-define-logic-that-processes-each-button-sequence-and-returns-a-single-value&quot;&gt;Step 3: Define logic that processes each button sequence and returns a single value&lt;/h3&gt;
+&lt;p&gt;I then defined a function that processed each option from the list of possible button permutations from the previous step,
+and for each button I applied the logic defined by the puzzle to perform the mathematical operations on the display value, starting each button permutation on a display value of &lt;code&gt;0&lt;/code&gt;.&lt;/p&gt;
+&lt;p&gt;Pseudocode for the logic that applies the button operations to the display value:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-l-code z-d-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;for each permutation option&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  set display = 0&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  &lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  for each button in the list of buttons:&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  &lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    strip out left and right square brackets leaving just the inner value of `A` or `*A` etc&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    match each possible inner value to a branch that runs the logic for it&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    &lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    i.e. A goes to a branch that handles A being just a number without a -&amp;gt; &lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;        *A goes to a branch that handles A being a number preceded by a single `*`&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    update the display value according to the rules for each branch&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;return and store the final value of the display value after each permutation&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;put the stored values into a set to remove duplicates&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;sum the elements in the set to get the final result&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h3 id=&quot;step-4-adjust-the-permutation-logic-to-include-all-the-buttons&quot;&gt;Step 4: Adjust the permutation logic to include all the buttons&lt;/h3&gt;
+&lt;p&gt;The first step had a ceiling on the number of buttons a user was allowed to click at most. In the second part of the puzzle, that ceiling was removed and the user was allowed to press all the available buttons, in any order and any number of times. So the logic for generating the possible button press sequences changed too:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-l-code z-d-code&quot; &gt;&lt;code data-lang=&quot;python&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt;def&lt;/span&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt; generate_permutations&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-4&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;z-l-14 z-l-i z-d-10 z-d-i&quot;&gt;btns&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-4&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-14 z-l-i z-d-10 z-d-i&quot;&gt; list&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-4&quot;&gt;[&lt;/span&gt;&lt;span class=&quot;z-l-9 z-l-i z-d-9 z-d-i&quot;&gt;str&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-4&quot;&gt;]&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-4&quot;&gt;,&lt;/span&gt;&lt;span class=&quot;z-l-14 z-l-i z-d-10 z-d-i&quot;&gt; use_len&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-4&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-9 z-l-i z-d-9 z-d-i&quot;&gt; bool&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-5&quot;&gt; =&lt;/span&gt;&lt;span class=&quot;z-l-16 z-d-16&quot;&gt; False&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-4&quot;&gt;)&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-4&quot;&gt;:&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    max_presses&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-5&quot;&gt; =&lt;/span&gt;&lt;span class=&quot;z-l-16 z-l-i z-d-16 z-d-i&quot;&gt; len&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-4&quot;&gt;(&lt;/span&gt;&lt;span&gt;btns&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-4&quot;&gt;)&lt;/span&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt; if&lt;/span&gt;&lt;span&gt; use_len&lt;/span&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt; else&lt;/span&gt;&lt;span class=&quot;z-l-16 z-d-16&quot;&gt; 3&lt;/span&gt;&lt;span&gt; &lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    out&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-4&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-14 z-l-i z-d-10 z-d-i&quot;&gt; list&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-4&quot;&gt;[&lt;/span&gt;&lt;span class=&quot;z-l-14 z-l-i z-d-10 z-d-i&quot;&gt;tuple&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-4&quot;&gt;[&lt;/span&gt;&lt;span class=&quot;z-l-9 z-l-i z-d-9 z-d-i&quot;&gt;str&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-4&quot;&gt;,&lt;/span&gt;&lt;span class=&quot;z-l-14 z-l-i z-d-10 z-d-i&quot;&gt; ...&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-4&quot;&gt;]&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-4&quot;&gt;]&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-5&quot;&gt; =&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-4&quot;&gt; [&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-4&quot;&gt;]&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt;    for&lt;/span&gt;&lt;span&gt; i&lt;/span&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt; in&lt;/span&gt;&lt;span class=&quot;z-l-16 z-l-i z-d-16 z-d-i&quot;&gt; range&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-4&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;z-l-16 z-d-16&quot;&gt;1&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-4&quot;&gt;,&lt;/span&gt;&lt;span&gt; max_presses&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-5&quot;&gt; +&lt;/span&gt;&lt;span class=&quot;z-l-16 z-d-16&quot;&gt; 1&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-4&quot;&gt;)&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-4&quot;&gt;:&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;        out&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-4&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;extend&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-4&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-2&quot;&gt;product&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-4&quot;&gt;(&lt;/span&gt;&lt;span&gt;btns&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-4&quot;&gt;,&lt;/span&gt;&lt;span class=&quot;z-l-14 z-l-i z-d-10 z-d-i&quot;&gt; repeat&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-5&quot;&gt;=&lt;/span&gt;&lt;span&gt;i&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-4&quot;&gt;)&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-4&quot;&gt;)&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt;    return&lt;/span&gt;&lt;span&gt; out&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;blockquote&gt;
+&lt;p&gt;Notice how I kept the logic for the first part, so the same function could be reused for both part 1 button press options and part 2 options.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;blockquote&gt;
+&lt;p&gt;⚠️ &lt;strong&gt;Warning:&lt;/strong&gt;
+Because of how permutations grow, the set of possible button presses for this part became very, very large. At the moment, my implementation takes minutes upon minutes to iterate through the possible values before getting to a final answer. I will keep studying and improving the implementation to find a more optimal solution for this part.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h3 id=&quot;step-5-part-2-put-a-safeguard-in-step-3-to-prevent-a-button-press-from-having-an-effect-if-it-breaks-the-rule-for-part-2&quot;&gt;Step 5 (Part 2): Put a safeguard in step 3 to prevent a button press from having an effect if it breaks the rule for part 2&lt;/h3&gt;
+&lt;p&gt;For the safeguard, I wrote a function that takes both the current display value and an expression that evaluates to the next value, using the branch logic for the button&#39;s operation.&lt;/p&gt;
+&lt;p&gt;I applied the updated display value if the expression did not cross the 4 digit cap as required by the puzzle. If it did, I returned the current display value as provided to the function, so the caller of the function only cares about the return value, and the button presses that would otherwise cause the display value to exceed 4 digits are silently ignored.&lt;/p&gt;
+&lt;pre class=&quot;giallo z-l-code z-d-code&quot; &gt;&lt;code data-lang=&quot;python&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt;def&lt;/span&gt;&lt;span class=&quot;z-l-3 z-l-i z-d-2 z-d-i&quot;&gt; safe_guard&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-4&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;z-l-14 z-l-i z-d-10 z-d-i&quot;&gt;current_value&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-4&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-9 z-l-i z-d-9 z-d-i&quot;&gt; int&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-4&quot;&gt;,&lt;/span&gt;&lt;span class=&quot;z-l-14 z-l-i z-d-10 z-d-i&quot;&gt; expression&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-4&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-l-9 z-l-i z-d-9 z-d-i&quot;&gt; int&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-4&quot;&gt;)&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-4&quot;&gt; -&amp;gt;&lt;/span&gt;&lt;span class=&quot;z-l-9 z-l-i z-d-9 z-d-i&quot;&gt; int&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-4&quot;&gt;:&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt;    return&lt;/span&gt;&lt;span&gt; expression&lt;/span&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt; if&lt;/span&gt;&lt;span class=&quot;z-l-16 z-l-i z-d-16 z-d-i&quot;&gt; len&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-4&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;z-l-9 z-l-i z-d-9 z-d-i&quot;&gt;str&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-4&quot;&gt;(&lt;/span&gt;&lt;span&gt;expression&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-4&quot;&gt;)&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-4&quot;&gt;)&lt;/span&gt;&lt;span class=&quot;z-l-2 z-d-5&quot;&gt; &amp;lt;=&lt;/span&gt;&lt;span class=&quot;z-l-16 z-d-16&quot;&gt; 4&lt;/span&gt;&lt;span class=&quot;z-l-9 z-d-9&quot;&gt; else&lt;/span&gt;&lt;span&gt; current_value&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h2 id=&quot;conclusion&quot;&gt;Conclusion&lt;/h2&gt;
+&lt;p&gt;Day five was rewarding: I revisited concepts like combinations, permutations and the Cartesian product. If you want to see the actual code, you can find &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://github.com/brianobot/advent-of-code-solutions/tree/master/_2026&quot;&gt;my solution on GitHub&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;Merry Christmas again 🎉✨&lt;/p&gt;
+</content>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>Combinatorial Optimization</title>
+        <published>2026-12-05T00:00:00+00:00</published>
+        <updated>2026-12-05T00:00:00+00:00</updated>
+        
+        <author>
+          <name>Brian Obot</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://brianobot.tech/blog/combinatorial-optimization/"/>
+        <id>https://brianobot.tech/blog/combinatorial-optimization/</id>
+        
+        <content type="html" xml:base="https://brianobot.tech/blog/combinatorial-optimization/">&lt;h2 id=&quot;motivation&quot;&gt;Motivation&lt;/h2&gt;
+&lt;p&gt;I have in the past come across different variants of problems that required some path finding or optimization algorithm, and I did study this in my undergraduate years, but I have since not directly applied or mastered the process and science behind it. While attempting the problems in &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://adventofcode.com/2026/day/4&quot;&gt;Advent of Code Day 4&lt;/a&gt;, I came across a &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://www.reddit.com/r/adventofcode/comments/1yctj2l/2026_day_4_part_1_rust_can_you_give_me_an_input/&quot;&gt;Reddit post&lt;/a&gt; that spoke about using a greedy algorithm to find a solution, and my attention was captured. I have seen this term quite recently and I didn&#39;t bother to investigate, but clearly it was crucial to a lot of domains that involved optimization of options from a large set of pieces.&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;This post is nowhere near exhaustive; it&#39;s still a work in progress, and the only reason it&#39;s open is to get public opinion and questions from people that can contribute to making the resource more useful to learners of all backgrounds. If you try using the other sources online like &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://en.wikipedia.org/wiki/Combinatorial_optimizationw&quot;&gt;Wikipedia&lt;/a&gt;, you might be discouraged by the level of prerequisite knowledge needed to start understanding the topic.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h2 id=&quot;what-is-it&quot;&gt;What is it?&lt;/h2&gt;
+&lt;p&gt;Combinatorial Optimization is the study of choosing the best option from a huge but finite collection of discrete possibilities.
+The word combinatorial points at the structure; the options are built by combining pieces. The word optimization points at the goal; each option has a score and you want the best one. A common example of such a problem is deciding in what order to visit a set of cities in order to keep the price of transportation to the minimum.&lt;/p&gt;
+&lt;p&gt;A combinatorial optimization problem has three components. First, a finite &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://mathworld.wolfram.com/GroundSet.html&quot;&gt;ground set&lt;/a&gt; &lt;code&gt;E&lt;/code&gt; of basic elements. Second, a family &lt;code&gt;F&lt;/code&gt; of subsets of &lt;code&gt;E&lt;/code&gt; that counts as feasible solutions. Third, a cost function &lt;code&gt;c&lt;/code&gt; that assigns a number to every feasible solution. The task is to find the feasible solution with the smallest cost (minimization) or the largest cost (maximization).&lt;/p&gt;
+&lt;p&gt;Take a concrete case. Five villages must be connected by road so that you can travel between any two of them, and each possible road has a construction cost. The ground set &lt;code&gt;E&lt;/code&gt; is the list of all possible roads. A feasible solution &lt;code&gt;F&lt;/code&gt; is any set of roads that connects all five villages. The cost of a solution is the sum of its road costs. The problem is to find the cheapest feasible set.&lt;/p&gt;
+&lt;p&gt;A single problem like the one above is called the problem; a particular input, such as these five villages with these exact costs, is called an &lt;strong&gt;instance&lt;/strong&gt;. An algorithm must work for every instance, not just one.&lt;/p&gt;
+&lt;h2 id=&quot;why-bother-when-brute-force-is-an-option&quot;&gt;Why bother, when brute force is an option?&lt;/h2&gt;
+&lt;p&gt;The obvious method is to list every feasible solution, score each and then keep the best. This works for tiny instances and fails almost immediately for real ones. If you have n items and must choose a subset, there are 2^n subsets. For n=50, that is over a quadrillion. If you must order n cities into a tour, there are (n-1)!/2 distinct tours; for 25 cities that is about 3 X 10^23, which a computer doing a billion tours per second would need millions of years to enumerate. Now I dare you to try solving this by listing all feasible solutions and then scoring each.&lt;/p&gt;
+&lt;p&gt;The problem with these problems is not about writing code, it&#39;s about finding a structure that can let you confidently skip almost all options and still be sure you have the best one. Greedy algorithms, dynamic programming, flows and linear programming are different kinds of structure.&lt;/p&gt;
+&lt;h2 id=&quot;three-flavours-of-the-same-problem&quot;&gt;Three Flavours of the same problem&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;A decision problem asks a yes/no question: is there a feasible solution with at most k cost?&lt;/li&gt;
+&lt;li&gt;A search problem asks you to produce a feasible solution.&lt;/li&gt;
+&lt;li&gt;An optimization problem asks for the best one.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;These are closely related, and if you can solve the decision problem quickly, you can solve the optimization version by repeatedly asking the decision with different values of k (a binary search on k). This is why theorists mostly study the decision versions: the yes/no form is cleaner to analyze, and difficulty carries over to the optimization form.&lt;/p&gt;
+&lt;h2 id=&quot;easy-vs-hard-complexity-in-plain-language&quot;&gt;Easy vs Hard: Complexity in Plain Language&lt;/h2&gt;
+&lt;p&gt;An algorithm runs in polynomial time if its running time grows like n^2 or n^3 as the input size n grows. It runs in exponential time if the running time grows like 2^n. The difference is dramatic; doubling n only multiplies it for a polynomial algorithm by a fixed factor, but it squares it for the exponential one.&lt;/p&gt;
+&lt;p&gt;The class P contains the decision problems solvable in polynomial time (yes! the same P going around the media lately in relation to the P = NP math problem). The class NP contains the decision problems where, if someone hands you a proposed solution, you can check it quickly. It says nothing about being able to find the solution easily, only the verification is easy. Every problem in P is also in NP.&lt;/p&gt;
+&lt;h3 id=&quot;p&quot;&gt;P&lt;/h3&gt;
+&lt;p&gt;P stands for Polynomial time. These are problems that can be solved efficiently, e.g. sorting a list&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;O(n²)&lt;/li&gt;
+&lt;li&gt;O(n³)&lt;/li&gt;
+&lt;li&gt;O(n⁴)&lt;/li&gt;
+&lt;li&gt;O(n⁵)&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&quot;np&quot;&gt;NP&lt;/h3&gt;
+&lt;p&gt;NP stands for Nondeterministic Polynomial time. A problem is in NP if when someone gives you a proposed solution, you can verify whether that solution is correct in polynomial time. NP doesn&#39;t mean a problem is difficult to solve, it just means it can be verified easily.&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;P is about solving and NP is about verifying&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h3 id=&quot;np-hard&quot;&gt;NP-Hard&lt;/h3&gt;
+&lt;p&gt;A problem is NP-hard if solving it quickly would let you solve every problem in NP quickly. This doesn&#39;t mean a problem can not be solved efficiently, it means we don&#39;t generally know a polynomial-time algorithm for NP-hard problems. This is a statement about the worst case over all instances. It&#39;s important to note that some NP-Hard problems are not in NP.&lt;/p&gt;
+&lt;h3 id=&quot;np-complete&quot;&gt;NP-Complete&lt;/h3&gt;
+&lt;p&gt;Problems that are both NP and NP-Hard. These are the hardest problems within NP.&lt;/p&gt;
+&lt;hr/&gt;&lt;br/&gt;
+&lt;p&gt;Before we continue, I think it&#39;s only necessary to define some more grammar that would make the coming sections more easy to digest.&lt;/p&gt;
+&lt;h3 id=&quot;more-definitions&quot;&gt;More Definitions&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Reduction&lt;/strong&gt;: is a way to convert one problem into another to compare how hard they are.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Lower bound&lt;/strong&gt;: is the minimum amount of work or resources an algorithm needs to solve a problem.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Pseudo-polynomial&lt;/strong&gt;: are algorithms that work like polynomial time problems based on the value of the input and not the size of the input.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Approximation ratio&lt;/strong&gt;: is the worst-case guarantee of how close a fast (P) algorithm&#39;s answer gets to the true optimal solution (OPT).&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&quot;recognizing-a-problem-shape&quot;&gt;Recognizing a problem shape&lt;/h2&gt;
+&lt;p&gt;Before designing an algorithm for a problem, it is important to recognise the shape of the problem in order to know how to solve it.
+Many problems like connecting electricity substations, assigning workers to jobs, delivering packages, scheduling meetings or placing security cameras might look like completely different problems. But mathematically, many of them are variations of a handful of classic problems.&lt;/p&gt;
+&lt;p&gt;Most algorithmic optimization problems have three ingredients&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;Input: The information you&#39;re given&lt;/li&gt;
+&lt;li&gt;Constraints: The rules your solutions must obey&lt;/li&gt;
+&lt;li&gt;Objective: What you&#39;re trying to maximize or minimise&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;Consider the problem&lt;/p&gt;
+&lt;p&gt;You have five cities and want to connect them using roads. Every possible road has a construction cost. You want every city to be reachable from every other city while spending as little money as possible.&lt;/p&gt;
+&lt;p&gt;The ingredients for this problem:&lt;/p&gt;
+&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th style=&quot;text-align: left&quot;&gt;Ingredient&lt;/th&gt;&lt;th style=&quot;text-align: left&quot;&gt;Our example&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;
+&lt;tr&gt;&lt;td style=&quot;text-align: left&quot;&gt;Input&lt;/td&gt;&lt;td style=&quot;text-align: left&quot;&gt;Five cities and possible roads&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td style=&quot;text-align: left&quot;&gt;Constraint&lt;/td&gt;&lt;td style=&quot;text-align: left&quot;&gt;Every city must be connected&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td style=&quot;text-align: left&quot;&gt;Objective&lt;/td&gt;&lt;td style=&quot;text-align: left&quot;&gt;Minimize construction cost&lt;/td&gt;&lt;/tr&gt;
+&lt;/tbody&gt;&lt;/table&gt;
+&lt;p&gt;This is an optimization problem.&lt;/p&gt;
+&lt;p&gt;There might be thousands of possible combinations of roads, but we don&#39;t want just any combination. We want the cheapest valid combination. This creates a distinction between a feasible solution and an optimal solution, as a feasible solution satisfies all the constraints, but an optimal solution is the best feasible solution according to the objective.&lt;/p&gt;
+&lt;h2 id=&quot;some-classic-problems&quot;&gt;Some classic problems&lt;/h2&gt;
+&lt;h3 id=&quot;minimum-spanning-tree&quot;&gt;Minimum Spanning Tree&lt;/h3&gt;
+&lt;p&gt;&lt;strong&gt;The Problem&lt;/strong&gt;: Imagine you&#39;re responsible for connecting five electricity substations. You have several possible connections, but each connection costs money. Your objective is to connect every substation while spending as little as possible. This is exactly the minimum spanning tree problem.&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;https://brianobot.tech/blog/combinatorial-optimization/minimum-spanning-tree.webp&quot; alt=&quot;Two graphs of five substations A to E. Left: all eight possible connections with costs 2 to 8. Right: the minimum spanning tree, highlighting links B–C (2), A–C (3), D–E (3) and B–D (5) for a total cost of 13&quot; /&gt;&lt;/p&gt;
+&lt;p&gt;When connecting the vertices in the minimum spanning tree problem, cycles must be removed, and a simple math try to ensure this is the case is to ensure that the edges present in the connected graph at the end must be one less than the number of vertices&lt;/p&gt;
+&lt;p&gt;$$V - 1 \text{ edges}$$&lt;/p&gt;
+&lt;p&gt;For our 5 substation example that is 4 edges.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;How to Solve it&lt;/strong&gt;: There are two famous algorithms to solve this problem&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;
+&lt;p&gt;Kruskal&#39;s algorithm:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Sort all edges by increasing weights.&lt;/li&gt;
+&lt;li&gt;Start with no edges selected.&lt;/li&gt;
+&lt;li&gt;Pick the cheapest available edge.&lt;/li&gt;
+&lt;li&gt;If adding it creates a cycle, reject it.&lt;/li&gt;
+&lt;li&gt;Otherwise, accept it.&lt;/li&gt;
+&lt;li&gt;Continue until you have V - 1 edges.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;Prim&#39;s algorithm:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Start from any vertex&lt;/li&gt;
+&lt;li&gt;Look at all the edges connecting your current tree to an unvisited vertex&lt;/li&gt;
+&lt;li&gt;Pick the cheapest one&lt;/li&gt;
+&lt;li&gt;Add the vertex&lt;/li&gt;
+&lt;li&gt;Repeat until every vertex is included&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;Both of these algorithms are greedy algorithms. The important idea here is that they both make the cheapest locally valid optimal and in this particular problem, mathematical properties guarantee that these choices produce a globally optimal solution.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;When to Use MST&lt;/strong&gt;: Use this whenever a problem asks for the following&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Connect all locations.&lt;/li&gt;
+&lt;li&gt;Minimize the total connection cost.&lt;/li&gt;
+&lt;li&gt;Ensure everything is connected.&lt;/li&gt;
+&lt;li&gt;Avoid unnecessary connection.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&quot;shortest-path&quot;&gt;Shortest Path&lt;/h3&gt;
+&lt;p&gt;&lt;strong&gt;The Problem&lt;/strong&gt;: This is easy to confuse with the MST problem in that they both use graphs with weighted edges. But for the shortest path problem the objective is to find the shortest route from a start to a destination from a set of routes. The aim is not to connect the vertices like in the MST problem, but to find the shortest route between two vertices and this means a lot of vertices might not be involved in the solution route.&lt;/p&gt;
+&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Route&lt;/th&gt;&lt;th&gt;Distance&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;
+&lt;tr&gt;&lt;td&gt;A → B&lt;/td&gt;&lt;td&gt;4 km&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;A → C&lt;/td&gt;&lt;td&gt;2 km&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;C → B&lt;/td&gt;&lt;td&gt;1 km&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;B → D&lt;/td&gt;&lt;td&gt;5 km&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;C → D&lt;/td&gt;&lt;td&gt;8 km&lt;/td&gt;&lt;/tr&gt;
+&lt;/tbody&gt;&lt;/table&gt;
+&lt;p&gt;You want to travel from A to D.&lt;/p&gt;
+&lt;p&gt;There are two possible routes worth considering:&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Route 1:&lt;/strong&gt; A → B → D&lt;/p&gt;
+&lt;p&gt;$$4 + 5 = 9 \text{ km}$$&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Route 2:&lt;/strong&gt; A → C → B → D&lt;/p&gt;
+&lt;p&gt;$$2 + 1 + 5 = 8 \text{ km}$$&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;https://brianobot.tech/blog/combinatorial-optimization/shortest-path.webp&quot; alt=&quot;Two copies of a graph with stops A, B, C and D. Left: route 1, A to B to D, highlighted for a total of 9 km. Right: route 2, A to C to B to D, highlighted for a total of 8 km&quot; /&gt;&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;How to solve it&lt;/strong&gt;: Dijkstra&#39;s algorithm solves the shortest path problem when all the edge weights are non-negative.&lt;/p&gt;
+&lt;p&gt;The idea behind it is surprisingly simple once it clicks. You keep a running &quot;best known distance&quot; for every vertex. The start vertex gets 0, and every other vertex gets infinity, because at the beginning we know nothing about how far away they are. Then you repeat these steps:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Pick the unvisited vertex with the smallest known distance.&lt;/li&gt;
+&lt;li&gt;For each of its neighbours, check if going through the current vertex is shorter than the best distance you already have. If it is, update it and remember which vertex you came from.&lt;/li&gt;
+&lt;li&gt;Mark the current vertex as visited. Its distance is now final.&lt;/li&gt;
+&lt;li&gt;Repeat until the destination is visited.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Running it on our example, A starts at 0, and B and C get 4 and 2 from the direct roads. C is the closest unvisited vertex, so we visit it next, and this is where it gets interesting! Going A → C → B costs 2 + 1 = 3 km, which beats the 4 km direct road, so B gets updated. From B, D becomes 3 + 5 = 8 km, which beats the 10 km we found through C. Finally, following the &quot;came from&quot; trail backwards from D gives us D ← B ← C ← A, which is exactly route 2.&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;https://brianobot.tech/blog/combinatorial-optimization/dijkstra.gif&quot; alt=&quot;Animation of Dijkstra&amp;#39;s algorithm on the A, B, C, D graph: starting from A at 0 km, it visits A, C, B and D in order of distance, updates B from 4 km to 3 km and D from 10 km to 8 km, then traces the shortest path A → C → B → D of 8 km&quot; /&gt;&lt;/p&gt;
+&lt;p&gt;Just like Kruskal&#39;s and Prim&#39;s algorithms, Dijkstra&#39;s algorithm is greedy: it always commits to the closest vertex it hasn&#39;t visited yet. The reason this works is that once a vertex is visited, no later path can make it shorter, because every remaining path can only add distance. This is also why the edge weights must be non-negative; a negative edge breaks that promise.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;When to use shortest path&lt;/strong&gt;: Use this whenever the problem asks the following question&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Find the cheapest route between two locations.&lt;/li&gt;
+&lt;li&gt;Find the minimum travel distance.&lt;/li&gt;
+&lt;li&gt;Find the minimum network latency.&lt;/li&gt;
+&lt;li&gt;Find the least expensive sequence of transitions.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&quot;interval-scheduling&quot;&gt;Interval Scheduling&lt;/h3&gt;
+&lt;p&gt;&lt;strong&gt;The Problem&lt;/strong&gt;: This problem is easier to understand with a practical example. Imagine you&#39;re managing a conference room and people request the room for different periods. The goal of the problem is to accept as many meeting requests as possible without overlaps.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;How to solve it&lt;/strong&gt;: The algorithm below is used to solve this problem. You might naively think that starting with the shortest meeting would help you fit more meetings into the interval, but this does not always work; the algorithm that works is starting with the meeting that finishes earliest, cause this would allow you to have more time to allocate for subsequent meetings.&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;https://brianobot.tech/blog/combinatorial-optimization/interval-scheduling.webp&quot; alt=&quot;Two timelines of the same eight meeting requests between 9:00 and 17:00. Picking the shortest meetings first books B, D and F, only 3 meetings, because each short meeting overlaps two longer ones. Picking the meeting that finishes earliest books A, C, E and G back to back, 4 meetings&quot; /&gt;&lt;/p&gt;
+&lt;p&gt;The Algorithm&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Sort meetings according to their finishing time&lt;/li&gt;
+&lt;li&gt;Accept the first meeting&lt;/li&gt;
+&lt;li&gt;Look at the remaining meetings&lt;/li&gt;
+&lt;li&gt;Accept a meeting if its starting time does not overlap with the previously accepted meeting&lt;/li&gt;
+&lt;li&gt;Repeat&lt;/li&gt;
+&lt;/ul&gt;
+&lt;blockquote&gt;
+&lt;p&gt;There is a variant of a problem called interval partitioning. Even though it sounds similar to interval scheduling, this one is more concerned with minimizing the number of rooms needed to accommodate a set of meeting requests. In this case of interval partitioning the minimum number of rooms is determined by the largest number of meetings happening simultaneously, and it&#39;s called the depth of the schedule.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;In the case of interval partitioning problems, the algorithm that works is sorting by their start times as opposed to sorting by their finishing time for interval scheduling.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;When to use interval scheduling/partitioning&lt;/strong&gt;: Whenever you encounter any of these questions:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Booking Systems.&lt;/li&gt;
+&lt;li&gt;Meeting room allocations.&lt;/li&gt;
+&lt;li&gt;CPU task scheduling with time intervals.&lt;/li&gt;
+&lt;li&gt;Selecting non-overlapping events.&lt;/li&gt;
+&lt;li&gt;Maximising the number of compatible activities.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&quot;knapsack&quot;&gt;Knapsack&lt;/h3&gt;
+&lt;p&gt;This is a classic NP-Hard problem, where you need to pick values from a set of values with weight and values in order to maximize the value and ensure the total weight does not exceed a set limit. Choosing the most valuable items first is not necessarily optimal.&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;https://brianobot.tech/blog/combinatorial-optimization/knapsack.webp&quot; alt=&quot;A 10 kg bag and three items: a laptop (6 kg, $30), a camera (5 kg, $20) and rice (5 kg, $20). Taking the most valuable item first packs only the laptop, leaving 4 kg empty, for $30. The best whole-item choice is the camera and the rice, filling the bag exactly for $40. If items can be split, taking the laptop and 4 kg of rice gives $46&quot; /&gt;&lt;/p&gt;
+&lt;h4 id=&quot;fractional-knapsack&quot;&gt;Fractional Knapsack&lt;/h4&gt;
+&lt;p&gt;In this version of the problem, you can take fractions of the item to maximize the selection. Imagine if you had a bag of rice, you don&#39;t have to take the entire bag, you can take half of it.&lt;/p&gt;
+&lt;p&gt;The greedy strategy is to calculate:&lt;/p&gt;
+&lt;p&gt;Value density = Value / Weight&lt;/p&gt;
+&lt;h4 id=&quot;0-1-knapsack&quot;&gt;0/1 Knapsack&lt;/h4&gt;
+&lt;p&gt;&lt;strong&gt;The Problem&lt;/strong&gt;: In this version of the problem, a rule is made where a particular item can not be taken in fraction, it is either taken as a whole or not taken at all. It is called 0/1 Knapsack because every item has possible decisions:&lt;/p&gt;
+&lt;p&gt;x ∈ {0, 1}&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;0 means don&#39;t take the item&lt;/li&gt;
+&lt;li&gt;1 means take the item&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;How to solve it&lt;/strong&gt;: To solve the 0/1 knapsack problem, we use Dynamic Programming. The central idea is to break the problem into smaller subproblems. Instead of asking, &quot;What is the best combination of all of these?&quot;, we ask &quot;What is the best value I can obtain using the first i items with a capacity of w?&quot;&lt;/p&gt;
+&lt;p&gt;Using the same laptop, camera and rice from earlier, we build a table where each row adds one more item and each column is a bag size from 0 to 10 kg. For every cell, we make one small decision: skip the item and keep the value from the row above, or take it and add its value to the best we could already do with the weight that&#39;s left. Whichever is bigger wins. The magic here is that we never have to think about all the combinations at once; every cell only looks at answers we have already worked out. The bottom-right cell ends up at $40, and walking back up the table tells us exactly which items got us there: the camera and the rice, not the laptop the greedy approach went for.&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;https://brianobot.tech/blog/combinatorial-optimization/knapsack-dp.gif&quot; alt=&quot;Animation of the dynamic programming table for a 10 kg bag with a laptop (6 kg, $30), a camera (5 kg, $20) and rice (5 kg, $20). Rows add one item at a time and columns are bag capacities from 0 to 10 kg. Each cell takes the larger of skipping the item (the value above) or taking it (its value plus the best value for the weight left over). The bottom-right cell reaches $40, and walking back up the table shows the rice and the camera were taken, while the laptop was not&quot; /&gt;&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;When to use knapsack&lt;/strong&gt;:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;A limited budget or capacity problem.&lt;/li&gt;
+&lt;li&gt;Items with different costs and values.&lt;/li&gt;
+&lt;li&gt;A requirement to choose a subset.&lt;/li&gt;
+&lt;li&gt;An objective to maximise value without exceeding a constraint.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&quot;set-cover&quot;&gt;Set Cover&lt;/h3&gt;
+&lt;p&gt;&lt;strong&gt;The Problem&lt;/strong&gt;: In this problem, you are given a set of objects that have some area coverage and the objective is to cover a specific area with as few objects as possible. A concrete example is trying to give network coverage to a span of area with a specific number of network towers to cover a particular neighbourhood.&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;https://brianobot.tech/blog/combinatorial-optimization/set-cover.webp&quot; alt=&quot;Two maps of the same 16 houses and 6 possible tower sites, each tower reaching a circle around it. Left: all 6 candidate towers and their overlapping coverage. Right: towers 1, 3 and 5 together reach every house, the fewest possible, since no 2 towers can&quot; /&gt;&lt;/p&gt;
+&lt;h2 id=&quot;greedy-algorithms&quot;&gt;Greedy Algorithms&lt;/h2&gt;
+&lt;p&gt;These are algorithms that build a solution one decision at a time. They do so by taking the best looking option at each step of the process, according to a fixed rule and they don&#39;t undo those choices as they proceed. Imagine you&#39;re traveling and have to choose which road to take at every junction. At each junction you choose the road that looks shortest at the moment. These sort of algorithms are attractive because the logic for making those decisions at each stage is usually fast and easy to implement. It is however dangerous because the intuition that a locally best choice leads to a globally best result is not always true. Most times the more important skill to apply is not writing the greedy algorithm but deciding whether a greedy algorithm is correct and proving it.&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;It&#39;s important to emphasize that once a decision is made, it is not revisited to be remade or changed.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h3 id=&quot;parts-of-a-greedy-algorithm&quot;&gt;Parts of a Greedy Algorithm&lt;/h3&gt;
+&lt;ol&gt;
+&lt;li&gt;Definition of what a partial solution looks like what one step adds it to.&lt;/li&gt;
+&lt;li&gt;A greedy criterion, a rule that ranks the available choices&lt;/li&gt;
+&lt;li&gt;The loop that repeatedly picks the best-ranked choice that keeps the partial solution feasible.&lt;/li&gt;
+&lt;li&gt;A proof that the final result is optimal or a bound on how far from the optimal it can be.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;The fourth step is important to separate a good algorithm from a hunch, because an algorithm that looks and works correctly for certain inputs might not work the same for some unforeseen inputs and hence a proof of its validity is part of the algorithm identity. A proof is a logical argument that explains why it works for every valid input.&lt;/p&gt;
+&lt;h3 id=&quot;how-to-prove-a-greedy-algorithm&quot;&gt;How to Prove a greedy algorithm&lt;/h3&gt;
+&lt;p&gt;It is not enough to show that a greedy algorithm works on some examples; proofs are needed to show that no other solution can generate more optimal solutions than that of the greedy algorithm rule you selected.&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;&lt;h4 id=&quot;stays-ahead&quot;&gt;Stays Ahead&lt;/h4&gt;
+&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;This is an inductive proof technique that works by proving that at each step the choice made by the greedy algorithm is at least as good as any other valid solution&#39;s partial progress according to a specific metric. The name implies the process, which is that the greedy algorithm&#39;s choice at each step stays ahead of the optimal solution&#39;s value at that same step.&lt;/p&gt;
+&lt;p&gt;To represent this, we can represent the choices made by the greedy algorithm as follows&lt;/p&gt;
+&lt;p&gt;$$g_1, g_2, g_3, \cdots, g_k$$&lt;/p&gt;
+&lt;p&gt;where each $g_k$ represent the kth choice made by the greedy algorithm. Let these represent the optimal solution values&lt;/p&gt;
+&lt;p&gt;$$o_1, o_2, o_3, \cdots, o_m$$&lt;/p&gt;
+&lt;p&gt;For example&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;g1 means greedy&#39;s first choice&lt;/li&gt;
+&lt;li&gt;g2 means greedy&#39;s second choice&lt;/li&gt;
+&lt;li&gt;o1 means optimal solution&#39;s first value&lt;/li&gt;
+&lt;li&gt;o2 means optimal solution&#39;s second choice&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;This is mathematical induction. Therefore&lt;/p&gt;
+&lt;p&gt;$$greedy(i) &amp;lt;= optimal(i)$$&lt;/p&gt;
+&lt;ol start=&quot;2&quot;&gt;
+&lt;li&gt;&lt;h4 id=&quot;exchange-argument&quot;&gt;Exchange Argument&lt;/h4&gt;
+&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;This is another method that works by replacing the choices in the optimal solution set with that of the greedy solution that differ from it and proving that those replacement does not make the solution worse.&lt;/p&gt;
+&lt;p&gt;Steps&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Start with an optimal solution.&lt;/li&gt;
+&lt;li&gt;Find the first decision where it differs from greedy.&lt;/li&gt;
+&lt;li&gt;Replace that decision with greedy&#39;s choice.&lt;/li&gt;
+&lt;li&gt;Prove the replacement doesn&#39;t make the solution worse.&lt;/li&gt;
+&lt;li&gt;Repeat until the optimal solution agrees with greedy.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;If you can do this until the optimal solution agrees with the greedy algorithm&#39;s choices, we can prove that the greedy algorithm must also be optimal.&lt;/p&gt;
+&lt;h3 id=&quot;how-to-diagnose-any-new-problem&quot;&gt;How to diagnose any new problem&lt;/h3&gt;
+&lt;p&gt;When you suspect greedy might work, run through this routine. Look for a natural ordering by end time, ratio, deadline, weight, degree. Try each candidate rule on three or four tiny instances by hand and compare against exhaustive search. Ask whether, after one greedy choice, the leftover is a smaller instance of the same problem. Try to use the exchange argument or stays-ahead argument for the rule that survived.&lt;/p&gt;
+&lt;h3 id=&quot;why-greedy-works-matroids-and-submodularity&quot;&gt;Why greedy works: Matroids and Submodularity&lt;/h3&gt;
+&lt;p&gt;it is not satisfying to simply find a greedy rule that makes an optimization problems and not understand the reason behind it, and why does it work for some problems and not others. The single idea behind this is called matroid.&lt;/p&gt;
+&lt;p&gt;&lt;span id=&quot;independence-system&quot;&gt;&lt;/span&gt;
+A Matroid is an abstract (mathematical) structure and when your problem fits it, greedy is guaranteed optimal for every possible set of weights.&lt;/p&gt;
+&lt;p&gt;Many optimization problems have this shape: there is a ground set of elements, each with a weight, and some subsets are allowed, called independent while others are not. If a set is allowed then every subset of that set is allowed too (hereditary). A family with this property is called an &lt;code&gt;independent system&lt;/code&gt;. A collection of sets that satisfies the hereditary property. It is also important to note, that not all independent systems make greedy algorithms work. if a greedy algorithm commits to a local decision that makes it misses an optimal solution down the line, this issue can be understood with matroids.&lt;/p&gt;
+&lt;p&gt;Greedy for such system is&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;sort elements from the heaviest to the lightest&lt;/li&gt;
+&lt;li&gt;add each element if the set stays independent&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;A matroid is an &lt;a href=&quot;https://brianobot.tech/blog/combinatorial-optimization/#independence-system&quot;&gt;independence system&lt;/a&gt; that satisfies an additional property called the exchange property. The exchange property states that if they are 2 independent systems, A and B and say B is larger than A, there is at least one element in B that can be added to A without making A invalid.&lt;/p&gt;
+&lt;p&gt;Mathematically&lt;/p&gt;
+&lt;p&gt;$$ |A| &amp;lt; |B| $$&lt;/p&gt;
+&lt;p&gt;implies that the exist some element&lt;/p&gt;
+&lt;p&gt;$$ x \in B \setminus A $$&lt;/p&gt;
+&lt;p&gt;such that&lt;/p&gt;
+&lt;p&gt;$$ A \cup \left\{x\right\} $$&lt;/p&gt;
+&lt;p&gt;is independent.&lt;/p&gt;
+&lt;p&gt;The set A is never completely stuck while set B has a larger independent set.&lt;/p&gt;
+&lt;p&gt;This means if a smaller independent set is unable to accept elements from a larger independent set, the independence system is not a matroid. This also means that in a matroid, every maximal independent set has the same number of elements. Therefore if you can get stuck with a smaller independent set while a larger one exists, that algorithm is not a matroid.&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;Satisfying that exchange rule does not always make an independent system a matroid, but it&#39;s a stronger promise and all matroids satisfy these rules.&lt;/p&gt;
+&lt;/blockquote&gt;
+</content>
+        
+    </entry>
     <entry xml:lang="en">
         <title>Advent of Code Day Three - 2026</title>
         <published>2026-12-04T00:00:00+00:00</published>

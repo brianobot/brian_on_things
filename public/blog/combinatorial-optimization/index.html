@@ -1,0 +1,624 @@
+<!doctype html><html lang=en><head><meta charset=UTF-8><meta content="IE=edge" http-equiv=X-UA-Compatible><meta content="width=device-width,initial-scale=1.0" name=viewport><link href=https://brianobot.tech/favicon.webp rel=icon type=image/webp><title>Combinatorial Optimization</title><meta content="Combinatorial optimization explained: P vs NP in plain language, plus minimum spanning trees, Dijkstra's shortest path, interval scheduling, knapsack and set cover." name=description><meta content="Brian Obot" name=author><link href=https://brianobot.tech/blog/combinatorial-optimization/ rel=canonical><link href=https://brianobot.tech/blog/combinatorial-optimization/ hreflang=en rel=alternate><link href=https://brianobot.tech/blog/combinatorial-optimization/ hreflang=x-default rel=alternate><meta content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" name=robots><meta media="(prefers-color-scheme: light)" content=#fbfcfd name=theme-color><meta media="(prefers-color-scheme: dark)" content=#0b0b12 name=theme-color><meta content=article property=og:type><meta content="Brian on Things" property=og:site_name><meta content="Combinatorial Optimization" property=og:title><meta content="18 min read · Combinatorial optimization explained: P vs NP in plain language, plus minimum spanning trees, Dijkstra's shortest path, interval scheduling, knapsack and set cover." property=og:description><meta content=https://brianobot.tech/blog/combinatorial-optimization/ property=og:url><meta content=en_US property=og:locale><meta content=2026-12-05T00:00:00+00:00 property=article:published_time><meta content="Brian Obot" property=article:author><meta content=https://brianobot.tech/blog/combinatorial-optimization/cover.webp property=og:image><meta content="Combinatorial Optimization" property=og:image:alt><meta content=https://brianobot.tech/blog/combinatorial-optimization/cover.webp name=twitter:image><meta content=summary_large_image name=twitter:card><meta content="Combinatorial Optimization" name=twitter:title><meta content="18 min read · Combinatorial optimization explained: P vs NP in plain language, plus minimum spanning trees, Dijkstra's shortest path, interval scheduling, knapsack and set cover." name=twitter:description><meta content="Reading time" name=twitter:label1><meta content="18 min read" name=twitter:data1><script type=application/ld+json>
+	{
+		"@context": "https://schema.org",
+		"@type": "BlogPosting",
+		"headline": "Combinatorial Optimization",
+		"description": "Combinatorial optimization explained: P vs NP in plain language, plus minimum spanning trees, Dijkstra's shortest path, interval scheduling, knapsack and set cover.",
+		"url": "https://brianobot.tech/blog/combinatorial-optimization/",
+		"mainEntityOfPage": "https://brianobot.tech/blog/combinatorial-optimization/",
+		"datePublished": "2026-12-05T00:00:00+00:00",
+		"dateModified": "2026-12-05T00:00:00+00:00",
+		"image": "https://brianobot.tech/blog/combinatorial-optimization/cover.webp",
+		"author": {
+			"@type": "Person",
+			"name": "Brian Obot",
+			"url": "https://brianobot.tech/"
+		},
+		"publisher": {
+			"@type": "Person",
+			"name": "Brian Obot",
+			"url": "https://brianobot.tech/"
+		}
+	}
+	</script><link title="Brian on Things" href=https://brianobot.tech/atom.xml rel=alternate type=application/atom+xml><link title="Brian on Things for LLMs" href=https://brianobot.tech/llms.txt rel=alternate type=text/markdown><link as=font crossorigin href=https://brianobot.tech/fonts/inter-latin.woff2 rel=preload type=font/woff2><style>@font-face{font-family:Inter;font-style:normal;font-weight:400 600;font-display:swap;src:url(/fonts/inter-latin.woff2)format("woff2");unicode-range:U+??,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+304,U+308,U+329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}:root{--background:210 33% 99%;--foreground:240 10% 3.9%;--card:0 0% 100%;--card-foreground:240 10% 3.9%;--primary:200 29% 45%;--primary-foreground:0 0% 92.5%;--secondary:240 4.8% 95.9%;--secondary-foreground:240 5.9% 10%;--muted:240 4.8% 95%;--muted-foreground:240 3.8% 28.1%;--accent:240 4.8% 95.9%;--accent-foreground:240 5.9% 10%;--border:240 5.9% 88%;--highlight-color:#659eb9;--radius-xl:.75rem;--radius-2xl:1rem;--radius-md:.375rem}html.dark{--background:240 20.54% 5.2%;--foreground:0 0% 98%;--card:240 10% 3.9%;--card-foreground:0 0% 98%;--primary:195 95% 85%;--primary-foreground:240 3.7% 15.9%;--secondary:240 3.7% 15.9%;--secondary-foreground:0 0% 98%;--muted:240 5.9% 12%;--muted-foreground:240 5% 74.9%;--accent:240 3.7% 15.9%;--accent-foreground:0 0% 98%;--border:240 3.7% 19.9%}*,:before,:after{box-sizing:border-box}body{background-color:hsl(var(--background));color:hsl(var(--foreground));background-image:linear-gradient(#659eb91f,#0000);background-repeat:no-repeat;background-size:100% 100vh;background-attachment:fixed;justify-content:center;margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;line-height:1.6;display:flex}.container{flex-direction:column;width:100%;max-width:70rem;min-height:100dvh;padding-inline:1rem;display:flex}a{color:inherit}.sr-only{clip:rect(0, 0, 0, 0);white-space:nowrap;border-width:0;width:1px;height:1px;margin:-1px;padding:0;position:absolute;overflow:hidden}.header{z-index:30;border-radius:var(--radius-xl);border:1px solid #0000;justify-content:space-between;align-items:center;margin-bottom:3rem;padding-block:.25rem;transition:background-color .3s,border-color .3s,padding .3s;display:flex;position:sticky;top:1rem}.header.not-top{border-color:hsl(var(--border));background-color:hsl(var(--background));padding-inline:.375rem}html.dark .header.not-top{background-color:hsl(var(--muted))}.brand{z-index:30;font-size:1.25rem;font-weight:600;text-decoration:none;transition:margin-inline .3s}.header.not-top .brand{margin-inline-start:.5rem}.brand.festive{position:relative}.santa-hat{pointer-events:none;filter:drop-shadow(0 1px 1px #00000026);width:1.1em;height:auto;position:absolute;top:-.3em;left:-.24em;transform:rotate(-14deg)}.header-end{align-items:center;gap:.5rem;display:flex}.nav{flex-direction:column;justify-content:center;align-items:center;display:flex;overflow:hidden}.nav-link{text-align:right;flex:1 0 auto;width:100%;padding-block:.5rem;font-weight:500;text-decoration:none}.nav-link:hover,.icon-link:hover{color:hsl(var(--primary))}.nav-icons{flex-grow:1;justify-content:flex-end;gap:.75rem;width:100%;display:flex}.icon-link{padding:.5rem .25rem;text-decoration:none;display:inline-flex}.header-buttons{z-index:30;gap:1rem;transition:gap .3s;display:flex}.header.not-top .header-buttons{gap:.5rem}.icon-btn{border:1px solid hsl(var(--border));border-radius:var(--radius-md);color:inherit;cursor:pointer;background:0 0;justify-content:center;align-items:center;padding:.375rem;transition:background-color .2s;display:inline-flex}.icon-btn:hover{background-color:hsl(var(--border))}.icon-btn:hover svg{color:hsl(var(--primary))}svg{width:1.25rem;height:1.25rem;display:block}.icon-system,.icon-light,.icon-dark{display:none}#toggleDarkMode[data-theme=system] .icon-system,#toggleDarkMode[data-theme=light] .icon-light,#toggleDarkMode[data-theme=dark] .icon-dark{display:block}@media (width<=639px){.nav-wrap{inset-inline:0;opacity:0;pointer-events:none;border:1px solid #0000;transition:opacity .3s;position:absolute;top:3rem}.header.expanded .nav-wrap{opacity:1;pointer-events:auto;border-radius:var(--radius-xl);border-color:hsl(var(--border));background-color:hsl(var(--background));padding:.5rem 1rem}html.dark .header.expanded .nav-wrap{background-color:hsl(var(--muted))}}@media (width>=640px){.container{padding-inline:1.75rem}.header{border-radius:var(--radius-2xl);padding-block:0}.header.not-top .brand{margin-inline-start:.75rem}.header.not-top .icon-btn{border-radius:var(--radius-xl)}.nav{flex-direction:row}.nav-link{width:fit-content;padding-inline:.75rem}.nav-icons{gap:1.25rem;width:fit-content}.icon-link{padding-inline:.5rem}.menu-btn{display:none}}@media (width>=1024px){.container{padding-inline:2.5rem}}.footer{width:100%;margin-top:4rem;margin-bottom:1.25rem}.footer-inner{border-top:1px solid hsl(var(--border));justify-content:center;align-items:center;padding-top:1.25rem;display:flex}.footer-meta{color:hsl(var(--muted-foreground));flex-direction:column;align-items:center;gap:.5rem 1rem;font-size:.875rem;display:flex}.footer-meta a{color:hsl(var(--foreground))}.footer-meta a:hover{color:hsl(var(--primary))}@media (width>=640px){.footer-meta{flex-direction:row;gap:1rem}}main{flex:1 0 auto;width:100%}.socials{flex-wrap:wrap;justify-content:center;gap:.75rem 1.75rem;display:flex}.socials a{flex-direction:row;align-items:center;gap:.5rem;text-decoration:none;transition:opacity .2s;display:flex}.socials a:hover{opacity:.75}.muted{color:hsl(var(--muted-foreground))}.pill-link{border:1px solid hsl(var(--border));background-color:hsl(var(--muted));width:fit-content;color:hsl(var(--muted-foreground));border-radius:.5rem;align-self:flex-end;align-items:center;gap:.25rem;padding:.25rem .5rem;font-size:.875rem;text-decoration:none;transition:background-color .2s;display:inline-flex}.pill-link:hover{background-color:hsl(var(--primary-foreground))}.arrow{stroke:hsl(var(--muted-foreground));width:1rem;height:1rem}.arrow-line{transition:transform .3s ease-in-out;transform:translate(1rem)scaleX(0)}.arrow-head{transition:transform .3s ease-in-out;transform:translate(0)}.pill-link:hover .arrow-line,.post-preview a:hover .arrow-line{transform:translate(.25rem)scaleX(1)}.pill-link:hover .arrow-head,.post-preview a:hover .arrow-head{transform:translate(.25rem)}.post-preview a:hover .arrow{stroke:hsl(var(--primary))}.post-list{flex-direction:column;gap:.375rem;margin:0;padding:0;list-style:none;display:flex}.post-preview{border:1px solid hsl(var(--border));border-radius:var(--radius-2xl);background-color:hsl(var(--background));padding:.625rem 1.25rem;transition:background-color .15s ease-in-out}.post-preview:hover{background-color:hsl(var(--muted))}.post-preview a{flex-direction:column;width:100%;text-decoration:none;transition:color .2s;display:flex}.post-preview a:hover{color:hsl(var(--primary))}.post-date{min-width:95px;color:hsl(var(--muted-foreground));padding-block:.25rem;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.75rem}.post-title{flex-grow:1;justify-content:space-between;align-items:center;gap:.5rem;display:flex}.skill-row{flex-direction:column;gap:.5rem;display:flex}.skill-row h3{margin:0;font-size:1rem;font-weight:500}.skill-tags{flex-flow:wrap;gap:.5rem 1rem;display:flex}.tag{border:1px solid hsl(var(--border));border-radius:var(--radius-xl);background-color:hsl(var(--muted));color:hsl(var(--muted-foreground));padding:.25rem .5rem;font-size:.875rem}@media (width>=640px){.post-list{gap:.5rem}.post-preview a{flex-direction:row}}@media (width>=768px){.skill-row{flex-direction:row;gap:1.25rem}.skill-row h3{width:20%}.skill-tags{width:80%}}.page-layout{flex-direction:column;align-items:flex-start;gap:2.5rem;margin-top:1.5rem;display:flex}.page-layout article{flex-grow:1;width:100%;min-width:0}#content-header h1{margin:0;font-size:1.5rem;font-weight:500}.page-description{margin-top:.5rem}#sidebar{display:none}.toc-title{letter-spacing:.04em;text-transform:uppercase;margin:0;font-size:.875rem;font-weight:600}.toc,.toc-sub{margin:0;padding:0;list-style:none}.toc{margin-top:1rem}.toc-sub{padding-inline-start:.75rem}.toc-row{align-items:stretch;display:flex;position:relative}.toc-bar{background-color:#0000;border-radius:2px;width:2px;transition:background-color .3s;position:absolute;inset-block:0;inset-inline-start:0}.toc-item{width:100%;color:hsl(var(--foreground) / .75);border-radius:.5rem;margin-inline-start:.5rem;padding:.25rem .75rem;font-size:.875rem;line-height:1.4;text-decoration:none;transition:color .2s,background-color .2s;display:block}.toc-item:hover{color:hsl(var(--foreground))}.toc-item.active{color:hsl(var(--primary));background-color:hsl(var(--muted));font-weight:500}.toc-row:has(.toc-item.active) .toc-bar{background-color:hsl(var(--primary))}.prose{color:hsl(var(--muted-foreground));margin-top:2rem;font-size:1rem;line-height:1.75}.prose>:first-child{margin-top:0}.prose h2,.prose h3,.prose h4{color:hsl(var(--foreground));scroll-margin-top:5rem;line-height:1.3}.prose h2{margin:2.5rem 0 1rem;font-size:1.375rem;font-weight:600}.prose h3{margin:2rem 0 .75rem;font-size:1.125rem;font-weight:600}.prose p,.prose ul,.prose ol{margin:0 0 1.25rem}.prose li{margin-bottom:.375rem}.prose ul,.prose ol{padding-inline-start:1.25rem}.prose strong{color:hsl(var(--foreground));font-weight:600}.prose a{color:hsl(var(--foreground));text-underline-offset:3px;text-decoration:underline 1px;transition:color .2s}.prose a:hover{color:hsl(var(--primary))}.prose .pill-link{color:hsl(var(--muted-foreground));text-decoration:none}.prose .pill-link:hover{color:hsl(var(--muted-foreground))}.prose img{border-radius:var(--radius-xl);max-width:100%;height:auto;display:block}.prose img[src$=cover\.webp]{width:100%}.prose blockquote{border-inline-start:2px solid hsl(var(--border));margin:0 0 1.25rem;padding-inline-start:1rem;font-style:italic}.prose code{background-color:hsl(var(--muted));border:1px solid hsl(var(--border));border-radius:.375rem;padding:.1rem .3rem;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.875em}.prose pre{border:1px solid hsl(var(--border));border-radius:var(--radius-xl);margin:0 0 1.25rem;padding:1rem 1.25rem;overflow-x:auto}.prose pre code{background:0 0;border:0;padding:0;font-size:.875rem}.prose table{border-collapse:collapse;width:100%;margin:0 0 1.25rem;font-size:.9375rem;display:block;overflow-x:auto}.prose th,.prose td{border:1px solid hsl(var(--border));text-align:left;padding:.5rem .75rem}.prose th{background-color:hsl(var(--muted));color:hsl(var(--foreground));font-weight:600}.prose .footnote-reference{scroll-margin-top:5rem;font-size:.75em;line-height:0}.prose .footnote-reference a{color:hsl(var(--primary));text-decoration:none}.prose .footnotes{border-top:1px solid hsl(var(--border));color:hsl(var(--muted-foreground));margin-top:3rem;padding-top:1rem;font-size:.875rem}.prose .footnotes li{border-radius:var(--radius-md);scroll-margin-top:5rem;transition:background-color .4s}.prose .footnotes p{margin:0}.prose .footnotes li:target{background-color:hsl(var(--muted))}.prose .footnotes a{text-decoration:none}@media (width>=640px){#content-header h1{margin-bottom:.5rem;font-size:1.875rem}}@media (width>=768px){.page-layout{flex-direction:row}#sidebar{flex-basis:15rem;order:2;min-width:12rem;max-height:calc(100vh - 7rem);display:block;position:sticky;top:5rem;overflow-y:auto}.page-layout article{min-width:45ch}}@media (width>=1024px){#sidebar{flex-shrink:0}}.to-top{bottom:2rem;z-index:50;background-color:hsl(var(--muted));width:2.5rem;height:2.5rem;color:hsl(var(--muted-foreground));cursor:pointer;opacity:0;border:2px solid #0000;border-radius:9999px;justify-content:center;align-items:center;padding:0;transition:opacity .3s,transform .3s,border-color .3s,color .2s;display:flex;position:fixed;inset-inline-end:1rem;transform:translateY(7rem)}.to-top[data-show=true]{opacity:1;transform:translateY(0)}.to-top:hover{border-color:hsl(var(--border) / .75);color:hsl(var(--primary))}.to-top-percent{font-variant-numeric:tabular-nums;justify-content:center;align-items:center;font-size:.8125rem;transition:opacity .2s;display:flex;position:absolute;inset:0}.to-top-percent .unit{font-size:.6875rem}.to-top svg{opacity:0;width:1.125rem;height:1.125rem;transition:opacity .2s}.to-top:hover .to-top-percent,.to-top.ended .to-top-percent{opacity:0}.to-top:hover svg,.to-top.ended svg{opacity:1}@media (width>=640px){.to-top{width:3rem;height:3rem;inset-inline-end:2rem}.to-top-percent{font-size:.875rem}.to-top svg{width:1.25rem;height:1.25rem}}@media (prefers-reduced-motion:reduce){.to-top{transition:opacity .2s;transform:none}}.pill-back{align-self:flex-start;margin-bottom:1.5rem}.arrow-back .arrow-line{transform:translate(.75rem)scaleX(0)}.arrow-back .arrow-head{transform:translate(.25rem)}.pill-link:hover .arrow-back .arrow-line{transform:translate(0)scaleX(1)}.pill-link:hover .arrow-back .arrow-head{transform:translate(0)}</style><style>.post-meta{color:hsl(var(--muted-foreground));flex-wrap:wrap;gap:.5rem 1rem;font-size:.75rem;line-height:1.5;display:flex}.meta-item{align-items:center;gap:.25rem;display:flex}.meta-item svg{flex-shrink:0;width:.875rem;height:.875rem}.post-meta time{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}.meta-tags a{color:inherit;text-decoration:none}.meta-tags a:hover{text-underline-offset:4px;text-decoration:underline}.article-info h1{margin-top:1rem}.post-description{color:hsl(var(--muted-foreground));border:0;margin:.75rem 0 0;padding:0;font-size:.875rem;font-style:italic}.header-rule{border-top:1px solid hsl(var(--border));width:50%;margin-top:1rem}.post-citation{border:1px solid hsl(var(--border));border-radius:var(--radius-xl);color:hsl(var(--muted-foreground));flex-direction:column;gap:.5rem;margin-top:3rem;padding:.5rem .75rem;font-size:.875rem;display:flex;position:relative}.citation-title{color:hsl(var(--foreground));font-weight:500}.citation-url{overflow-wrap:anywhere;font-size:.8125rem}.citation-fields{flex-flow:wrap;gap:.25rem 1.25rem;display:flex}.citation-field{gap:.5rem;display:flex}.citation-value{color:hsl(var(--foreground))}.citation-actions{flex-wrap:wrap;gap:.5rem;display:flex}.share-btn{font:inherit;color:hsl(var(--muted-foreground));border-radius:var(--radius-xl);gap:.375rem;padding:.25rem .625rem;font-size:.8125rem;text-decoration:none}.share-btn svg{width:.875rem;height:.875rem}.post-coffee{border:1px solid hsl(var(--border));border-radius:var(--radius-xl);background:hsl(var(--secondary) / .5);align-items:center;gap:.625rem;margin-top:3rem;padding:.5rem .5rem .5rem .875rem;font-size:.875rem;line-height:1.4;display:flex}.post-coffee+.post-citation{margin-top:1rem}.coffee-icon{width:1.125rem;height:1.125rem;color:hsl(var(--primary));flex:none;overflow:visible}.coffee-steam{transform-box:fill-box;transform-origin:bottom;animation:2.4s ease-in-out infinite coffee-steam}.coffee-steam-2{animation-delay:1.2s}.coffee-cup{transform-box:view-box;transform-origin:9px 21px;transition:transform .3s}.post-coffee:hover .coffee-cup{transform:rotate(-8deg)}@keyframes coffee-steam{0%{opacity:0;transform:translateY(3px)scaleY(.6)}35%{opacity:1}to{opacity:0;transform:translateY(-3px)scaleY(1.1)}}@media (prefers-reduced-motion:reduce){.coffee-steam{animation:none}.coffee-cup{transition:none}.post-coffee:hover .coffee-cup{transform:none}}.coffee-text{min-width:0;color:hsl(var(--muted-foreground));flex:1;margin:0}.coffee-text strong{color:hsl(var(--foreground));font-weight:500}.coffee-btn{flex:none;align-self:center;margin:0}@media (width<=560px){.coffee-text{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}}.post-feedback{border:1px solid hsl(var(--border));border-radius:var(--radius-xl);flex-direction:column;gap:.5rem;margin-top:1rem;padding:.75rem 1rem;font-size:.875rem;display:flex}.feedback-title{margin:0;font-size:1rem;font-weight:500}.feedback-text{color:hsl(var(--muted-foreground));margin:0}.post-feedback .socials{justify-content:flex-start;gap:.5rem 1.25rem;margin-top:.25rem}.post-feedback .socials svg{width:1.125rem;height:1.125rem}.reader-notes[hidden],.reader-notes [hidden],.rn-add[hidden],.rn-plus[hidden],.rn-composer[hidden],.rn-composer [hidden],.rn-fab[hidden]{display:none!important}.reader-notes{flex-direction:column;gap:.5rem;margin-top:.25rem;display:flex}.rn-head{justify-content:space-between;align-items:baseline;gap:1rem;display:flex}.rn-title{margin:0;font-size:.9375rem;font-weight:500}.rn-count{color:hsl(var(--muted-foreground));font-size:.8125rem}.rn-foot,.rn-status{color:hsl(var(--muted-foreground));margin:0;font-size:.75rem}.rn-status:empty{display:none}.rn-list{flex-direction:column;gap:.5rem;margin:0;padding:0;list-style:none;display:flex}.rn-card{border:1px solid hsl(var(--border));border-radius:var(--radius-md);background-color:hsl(var(--muted) / .6);padding:.5rem 2rem .5625rem .75rem;position:relative}.rn-note{white-space:pre-wrap;overflow-wrap:anywhere;margin:0}.rn-quote{border-left:2px solid hsl(var(--primary));color:hsl(var(--muted-foreground));overflow-wrap:anywhere;margin:0 0 .25rem;padding:0 0 0 .5625rem;font-size:.8125rem;font-style:italic}.rn-del{border-radius:var(--radius-md);font:inherit;color:hsl(var(--muted-foreground));cursor:pointer;background:0 0;border:0;padding:.125rem .375rem;font-size:1rem;line-height:1;position:absolute;top:.25rem;right:.375rem}.rn-del:hover{background-color:hsl(var(--border));color:hsl(var(--foreground))}.rn-send{flex-wrap:wrap;align-items:center;gap:.5rem;display:flex}.rn-send-label{color:hsl(var(--muted-foreground));font-size:.8125rem}.rn-btn{border:1px solid hsl(var(--border));border-radius:var(--radius-xl);background-color:hsl(var(--secondary));font:inherit;color:hsl(var(--secondary-foreground));white-space:nowrap;cursor:pointer;align-items:center;gap:.375rem;padding:.3125rem .75rem;font-size:.8125rem;text-decoration:none;transition:background-color .2s,opacity .2s;display:inline-flex}.rn-btn:hover{background-color:hsl(var(--border))}.rn-btn.primary{background-color:hsl(var(--primary));color:hsl(var(--primary-foreground));border-color:#0000;font-weight:500}.rn-btn.primary:hover{opacity:.85}.rn-btn svg{width:.9375rem;height:.9375rem}.rn-link{font:inherit;color:hsl(var(--primary));text-underline-offset:2px;cursor:pointer;background:0 0;border:0;padding:0;text-decoration:underline}.rn-divider{background-color:hsl(var(--border));height:1px;margin:.25rem 0}.rn-plus,.rn-marker{z-index:40;border-radius:var(--radius-md);width:28px;height:28px;font:inherit;cursor:pointer;justify-content:center;align-items:center;padding:0;display:flex;position:absolute}.rn-plus{border:1px solid hsl(var(--border));background-color:hsl(var(--background));color:hsl(var(--muted-foreground));opacity:.45;transition:opacity .15s,background-color .15s,color .15s,border-color .15s}.rn-plus svg{width:16px;height:16px}.rn-plus.near{opacity:1}.rn-plus:after{content:attr(data-tip);border:1px solid hsl(var(--border));border-radius:var(--radius-md);background-color:hsl(var(--card));color:hsl(var(--card-foreground));white-space:nowrap;pointer-events:none;opacity:0;padding:.3125rem .625rem;font-size:.75rem;font-weight:500;line-height:1.2;transition:opacity .15s,transform .15s;position:absolute;bottom:calc(100% + 8px);right:0;transform:translateY(3px);box-shadow:0 6px 18px #00000040}.rn-plus:hover:after,.rn-plus:focus-visible:after{opacity:1;transform:translateY(0)}.rn-plus:hover,.rn-plus:focus-visible{background-color:hsl(var(--primary));color:hsl(var(--primary-foreground));border-color:#0000}.rn-marker{background-color:hsl(var(--primary) / .18);font-variant-numeric:tabular-nums;color:hsl(var(--primary));border:0;font-size:.75rem;font-weight:600;transition:background-color .15s}.rn-marker:hover{background-color:hsl(var(--primary) / .32)}@keyframes rn-flash{0%{border-color:hsl(var(--primary));background-color:hsl(var(--primary) / .14)}}.rn-card.flash{animation:1.6s ease-out rn-flash}@media (prefers-reduced-motion:reduce){.rn-card.flash{outline:2px solid hsl(var(--primary) / .5);animation:none}}.rn-add{z-index:60;border-radius:var(--radius-xl);background-color:hsl(var(--primary));font:inherit;color:hsl(var(--primary-foreground));cursor:pointer;border:0;align-items:center;gap:.375rem;padding:.375rem .75rem;font-size:.8125rem;font-weight:500;display:inline-flex;position:fixed;box-shadow:0 6px 20px #00000040}.rn-add svg,.rn-fab svg{width:.9375rem;height:.9375rem}.rn-add.docked{padding:.625rem 1.125rem;font-size:.9375rem;bottom:1.5rem;left:50%;transform:translate(-50%)}.rn-composer{z-index:70;border:1px solid hsl(var(--border));border-radius:var(--radius-xl);background-color:hsl(var(--card));width:min(24rem,100vw - 1.5rem);color:hsl(var(--card-foreground));padding:.75rem;scroll-margin:6rem 0 1.5rem;font-size:.875rem;position:absolute;box-shadow:0 12px 32px #0000004d}.rn-host{position:relative}.rn-host>.rn-composer:not(.sheet){width:auto;left:0;right:0}.rn-composer.sheet{width:auto;max-width:40rem;padding-bottom:calc(.75rem + env(safe-area-inset-bottom));border-bottom-right-radius:0;border-bottom-left-radius:0;margin:0 auto;position:fixed;inset:auto 0 0}.rn-composer .rn-quote{border:1px solid hsl(var(--border));border-left:1px solid hsl(var(--border));border-radius:var(--radius-xl);background-color:hsl(var(--muted) / .6);max-height:4.5rem;margin-bottom:.5rem;padding:.4375rem .625rem .4375rem 1.25rem;position:relative;overflow:auto}.rn-composer .rn-quote:before{content:"";background-color:hsl(var(--primary));border-radius:1px;width:2px;position:absolute;top:.5rem;bottom:.5rem;left:.625rem}.rn-composer textarea{box-sizing:border-box;border:1px solid hsl(var(--border));border-radius:var(--radius-xl);background-color:hsl(var(--background));width:100%;min-height:4.5rem;color:inherit;font:inherit;resize:vertical;padding:.5rem .625rem;font-size:1rem;line-height:1.45;display:block}.rn-composer textarea:focus{outline:2px solid hsl(var(--primary) / .6);outline-offset:0;border-color:#0000}.rn-row{justify-content:space-between;align-items:center;gap:.5rem;margin-top:.625rem;display:flex}.rn-actions{gap:.375rem;display:flex}.rn-hint{color:hsl(var(--muted-foreground));font-size:.75rem}.rn-visually-hidden{clip:rect(0 0 0 0);white-space:nowrap;width:1px;height:1px;position:absolute;overflow:hidden}.rn-fab{bottom:2rem;z-index:50;border-radius:var(--radius-xl);background-color:hsl(var(--primary));height:2.5rem;font:inherit;color:hsl(var(--primary-foreground));cursor:pointer;border:0;align-items:center;gap:.375rem;padding:0 1rem;font-size:.8125rem;font-weight:500;display:inline-flex;position:fixed;inset-inline-end:4rem;box-shadow:0 6px 20px #00000040}@media (width>=640px){.rn-fab{inset-inline-end:5.75rem;bottom:2.25rem}.article-info h1{margin-top:1.5rem}.header-rule{width:33.333%;margin-top:1.5rem}.post-citation{padding:.75rem 1rem}.citation-fields{gap:.25rem 2rem}.citation-field{flex-direction:column;gap:0;min-width:4rem}}</style><style>html:not(.dark) .z-l-code{color:#4c4f69;background-color:#eff1f5}html:not(.dark) .z-l-hl{background-color:#4c4f6912}html:not(.dark) .giallo-ln{color:#8c8fa1}html:not(.dark) .z-l-1{color:#04a5e5}html:not(.dark) .z-l-2{color:#179299}html:not(.dark) .z-l-3{color:#1e66f5}html:not(.dark) .z-l-4{color:#209fb5}html:not(.dark) .z-l-5{color:#40a02b}html:not(.dark) .z-l-6{color:#6c6f85}html:not(.dark) .z-l-7{color:#7287fd}html:not(.dark) .z-l-8{color:#7c7f93}html:not(.dark) .z-l-9{color:#8839ef}html:not(.dark) .z-l-10{color:#d20f39}html:not(.dark) .z-l-11{color:#dc8a78}html:not(.dark) .z-l-12{color:#dd7878}html:not(.dark) .z-l-13{color:#df8e1d}html:not(.dark) .z-l-14{color:#e64553}html:not(.dark) .z-l-15{color:#ea76cb}html:not(.dark) .z-l-16{color:#fe640b}html:not(.dark) .z-l-b{font-weight:700}html:not(.dark) .z-l-i{font-style:italic}html:not(.dark) .z-l-u{text-decoration:underline}html:not(.dark) .z-l-s{text-decoration:line-through}html:not(.dark) .z-l-us{text-decoration:underline line-through}html.dark .z-d-code{color:#cdd6f4;background-color:#1e1e2e}html.dark .z-d-hl{background-color:#cdd6f412}html.dark .giallo-ln{color:#7f849c}html.dark .z-d-1{color:#74c7ec}html.dark .z-d-2{color:#89b4fa}html.dark .z-d-3{color:#89dceb}html.dark .z-d-4{color:#9399b2}html.dark .z-d-5{color:#94e2d5}html.dark .z-d-6{color:#a6adc8}html.dark .z-d-7{color:#a6e3a1}html.dark .z-d-8{color:#b4befe}html.dark .z-d-9{color:#cba6f7}html.dark .z-d-10{color:#eba0ac}html.dark .z-d-11{color:#f2cdcd}html.dark .z-d-12{color:#f38ba8}html.dark .z-d-13{color:#f5c2e7}html.dark .z-d-14{color:#f5e0dc}html.dark .z-d-15{color:#f9e2af}html.dark .z-d-16{color:#fab387}html.dark .z-d-b{font-weight:700}html.dark .z-d-i{font-style:italic}html.dark .z-d-u{text-decoration:underline}html.dark .z-d-s{text-decoration:line-through}html.dark .z-d-us{text-decoration:underline line-through}</style><script>(function () {
+			var t = localStorage.getItem('theme') || 'system'
+			var dark = t === 'dark' || (t === 'system' &&
+				window.matchMedia('(prefers-color-scheme: dark)').matches)
+			document.documentElement.classList.toggle('dark', dark)
+		})()</script><script>document.addEventListener('DOMContentLoaded', function () {
+			var content = document.getElementById('content')
+			if (!content) return
+			var CSS = 'https://brianobot.tech/katex/katex.min.css'
+			var JS = ['https://brianobot.tech/katex/katex.min.js',
+				'https://brianobot.tech/katex/auto-render.min.js']
+			var hasMath = /\$\$|\\\[|\\\(/
+			var targets = Array.prototype.filter.call(
+				content.querySelectorAll('p, li, td, th, blockquote, h2, h3, h4'),
+				function (el) { return hasMath.test(el.textContent) })
+			if (!targets.length) return
+
+			function script(src) {
+				return new Promise(function (resolve, reject) {
+					var s = document.createElement('script')
+					s.src = src
+					s.onload = resolve
+					s.onerror = reject
+					document.head.appendChild(s)
+				})
+			}
+			var started = false
+			function load() {
+				if (started) return
+				started = true
+				var link = document.createElement('link')
+				link.rel = 'stylesheet'
+				link.href = CSS
+				document.head.appendChild(link)
+				script(JS[0]).then(function () { return script(JS[1]) }).then(function () {
+					renderMathInElement(content, {
+						delimiters: [
+							{ left: '$$', right: '$$', display: true },
+							{ left: '\\[', right: '\\]', display: true },
+							{ left: '\\(', right: '\\)', display: false }
+						],
+						throwOnError: false
+					})
+					// e.g. reader notes re-measure paragraphs whose text just changed
+					document.dispatchEvent(new CustomEvent('katex:rendered'))
+				})
+			}
+
+			if (!('IntersectionObserver' in window)) return load()
+			var io = new IntersectionObserver(function (entries) {
+				if (entries.some(function (e) { return e.isIntersecting })) { io.disconnect(); load() }
+			}, { rootMargin: '1200px 0px' })
+			targets.forEach(function (t) { io.observe(t) })
+		})</script><style>.katex-display{padding:.25em 0;overflow:auto hidden}</style><script src="https://www.googletagmanager.com/gtag/js?id=G-CMP23HBBL0" async></script><script>window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-CMP23HBBL0');</script><body><div class=container><header class=header id=siteHeader><a class="brand festive" aria-label=Home href=https://brianobot.tech/><svg viewbox="0 0 40 32" aria-hidden=true class=santa-hat focusable=false><path d="M6 25 C10 12 18 4 30 6 C35 7 37 12 36 17 C33 13 29 12 26 13 C28 17 29 21 30 25 Z" fill=#d42e2e /><rect fill=#fff height=7 rx=3.5 width=30 x=3 y=23 /><circle cx=36 cy=18 fill=#fff r=3.6 /></svg>Brian on Things</a><div class=header-end><div class=nav-wrap id=headerExpandContent><nav class=nav><a aria-label="Nav menu item" class=nav-link href=https://brianobot.tech/about/>About</a><a aria-label="Nav menu item" class=nav-link href=https://brianobot.tech/blog/>Archive</a><a aria-label="Nav menu item" class=nav-link href=https://brianobot.tech/projects/>Projects</a><a aria-label="Nav menu item" class=nav-link href=https://brianobot.tech/contributions/>Contributions</a><a aria-label="Nav menu item" class=nav-link href=https://brianobot.tech/hire/>Hire me</a><div class=nav-icons><a class=icon-link href=https://brianobot.tech/search/ title=Search> <span class=sr-only>Search</span> <svg viewbox="0 0 24 24" aria-hidden=true fill=currentColor height=22 width=22><path d="M5 10a5 5 0 1 1 10 0a5 5 0 0 1-10 0m5-7a7 7 0 1 0 4.192 12.606l5.1 5.101a1 1 0 0 0 1.415-1.414l-5.1-5.1A7 7 0 0 0 10 3"/></svg> </a></div></nav></div><div class=header-buttons><button class=icon-btn data-theme=system id=toggleDarkMode><span class=sr-only>Dark Theme</span> <svg viewbox="0 0 24 24" aria-hidden=true class=icon-system fill=currentColor height=22 width=22><path d="M19 3a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-4v1h1a1 1 0 1 1 0 2H8a1 1 0 1 1 0-2h1v-1H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm-6 15h-2v1h2zm6-13H5v11h14z"/></svg> <svg viewbox="0 0 24 24" aria-hidden=true class=icon-light fill=currentColor height=22 width=22><path d="M12 19a1 1 0 0 1 1 1v1a1 1 0 1 1-2 0v-1a1 1 0 0 1 1-1m6.364-2.05l.707.707a1 1 0 0 1-1.414 1.414l-.707-.707a1 1 0 0 1 1.414-1.414m-12.728 0a1 1 0 0 1 1.497 1.32l-.083.094l-.707.707a1 1 0 0 1-1.497-1.32l.083-.094zM12 6a6 6 0 1 1 0 12a6 6 0 0 1 0-12m0 2a4 4 0 1 0 0 8a4 4 0 0 0 0-8m-8 3a1 1 0 0 1 .117 1.993L4 13H3a1 1 0 0 1-.117-1.993L3 11zm17 0a1 1 0 1 1 0 2h-1a1 1 0 1 1 0-2zM4.929 4.929a1 1 0 0 1 1.32-.083l.094.083l.707.707a1 1 0 0 1-1.32 1.497l-.094-.083l-.707-.707a1 1 0 0 1 0-1.414m14.142 0a1 1 0 0 1 0 1.414l-.707.707a1 1 0 1 1-1.414-1.414l.707-.707a1 1 0 0 1 1.414 0M12 2a1 1 0 0 1 1 1v1a1 1 0 1 1-2 0V3a1 1 0 0 1 1-1"/></svg> <svg viewbox="0 0 24 24" aria-hidden=true class=icon-dark fill=currentColor height=22 width=22><path d="M12.477 4.546a1.01 1.01 0 0 1 1.097-1.409A9 9 0 0 1 12 21c-4.434 0-8.118-3.206-8.863-7.426a1.01 1.01 0 0 1 1.409-1.097a6 6 0 0 0 7.931-7.931m2.404 1.072a8 8 0 0 1-9.263 9.263A7.002 7.002 0 0 0 19 12.001a7 7 0 0 0-4.12-6.383ZM5.565 7.716l.064.14a3.26 3.26 0 0 0 1.237 1.363l.1.059a.068.068 0 0 1 0 .118l-.1.058a3.26 3.26 0 0 0-1.237 1.364l-.064.14a.071.071 0 0 1-.13 0l-.064-.14a3.26 3.26 0 0 0-1.237-1.364l-.1-.058a.068.068 0 0 1 0-.118l.1-.059A3.26 3.26 0 0 0 5.37 7.855l.064-.14a.071.071 0 0 1 .13 0Zm2.832-4.859c.04-.09.166-.09.206 0l.102.222a5.2 5.2 0 0 0 1.97 2.172l.157.092a.108.108 0 0 1 0 .189l-.158.092a5.2 5.2 0 0 0-2.07 2.394a.113.113 0 0 1-.207 0l-.102-.222a5.2 5.2 0 0 0-1.97-2.172l-.158-.092a.108.108 0 0 1 0-.189l.158-.092a5.2 5.2 0 0 0 1.97-2.172z"/></svg></button><button class="icon-btn menu-btn" id=toggleMenu><span class=sr-only>Menu</span> <svg viewbox="0 0 24 24" aria-hidden=true fill=currentColor height=22 width=22><path d="M20 18a1 1 0 0 1 .117 1.993L20 20H4a1 1 0 0 1-.117-1.993L4 18zm0-7a1 1 0 1 1 0 2H4a1 1 0 1 1 0-2zm0-7a1 1 0 1 1 0 2H4a1 1 0 0 1 0-2z"/></svg></button></div></div></header><main><div class=page-layout><aside id=sidebar><h2 class=toc-title>Table of contents</h2><ul class=toc><li><div class=toc-row><span class=toc-bar></span><a aria-label="Scroll to section: Motivation" class=toc-item href=#motivation>Motivation</a></div><li><div class=toc-row><span class=toc-bar></span><a aria-label="Scroll to section: What is it?" class=toc-item href=#what-is-it>What is it?</a></div><li><div class=toc-row><span class=toc-bar></span><a aria-label="Scroll to section: Why bother, when brute force is an option?" class=toc-item href=#why-bother-when-brute-force-is-an-option>Why bother, when brute force is an option?</a></div><li><div class=toc-row><span class=toc-bar></span><a aria-label="Scroll to section: Three Flavours of the same problem" class=toc-item href=#three-flavours-of-the-same-problem>Three Flavours of the same problem</a></div><li><div class=toc-row><span class=toc-bar></span><a aria-label="Scroll to section: Easy vs Hard: Complexity in Plain Language" class=toc-item href=#easy-vs-hard-complexity-in-plain-language>Easy vs Hard: Complexity in Plain Language</a></div> <ul class=toc-sub><li><div class=toc-row><span class=toc-bar></span><a aria-label="Scroll to section: P" class=toc-item href=#p>P</a></div><li><div class=toc-row><span class=toc-bar></span><a aria-label="Scroll to section: NP" class=toc-item href=#np>NP</a></div><li><div class=toc-row><span class=toc-bar></span><a aria-label="Scroll to section: NP-Hard" class=toc-item href=#np-hard>NP-Hard</a></div><li><div class=toc-row><span class=toc-bar></span><a aria-label="Scroll to section: NP-Complete" class=toc-item href=#np-complete>NP-Complete</a></div><li><div class=toc-row><span class=toc-bar></span><a aria-label="Scroll to section: More Definitions" class=toc-item href=#more-definitions>More Definitions</a></div></ul><li><div class=toc-row><span class=toc-bar></span><a aria-label="Scroll to section: Recognizing a problem shape" class=toc-item href=#recognizing-a-problem-shape>Recognizing a problem shape</a></div><li><div class=toc-row><span class=toc-bar></span><a aria-label="Scroll to section: Some classic problems" class=toc-item href=#some-classic-problems>Some classic problems</a></div> <ul class=toc-sub><li><div class=toc-row><span class=toc-bar></span><a aria-label="Scroll to section: Minimum Spanning Tree" class=toc-item href=#minimum-spanning-tree>Minimum Spanning Tree</a></div><li><div class=toc-row><span class=toc-bar></span><a aria-label="Scroll to section: Shortest Path" class=toc-item href=#shortest-path>Shortest Path</a></div><li><div class=toc-row><span class=toc-bar></span><a aria-label="Scroll to section: Interval Scheduling" class=toc-item href=#interval-scheduling>Interval Scheduling</a></div><li><div class=toc-row><span class=toc-bar></span><a aria-label="Scroll to section: Knapsack" class=toc-item href=#knapsack>Knapsack</a></div><li><div class=toc-row><span class=toc-bar></span><a aria-label="Scroll to section: Set Cover" class=toc-item href=#set-cover>Set Cover</a></div></ul><li><div class=toc-row><span class=toc-bar></span><a aria-label="Scroll to section: Greedy Algorithms" class=toc-item href=#greedy-algorithms>Greedy Algorithms</a></div> <ul class=toc-sub><li><div class=toc-row><span class=toc-bar></span><a aria-label="Scroll to section: Parts of a Greedy Algorithm" class=toc-item href=#parts-of-a-greedy-algorithm>Parts of a Greedy Algorithm</a></div><li><div class=toc-row><span class=toc-bar></span><a aria-label="Scroll to section: How to Prove a greedy algorithm" class=toc-item href=#how-to-prove-a-greedy-algorithm>How to Prove a greedy algorithm</a></div><li><div class=toc-row><span class=toc-bar></span><a aria-label="Scroll to section: How to diagnose any new problem" class=toc-item href=#how-to-diagnose-any-new-problem>How to diagnose any new problem</a></div><li><div class=toc-row><span class=toc-bar></span><a aria-label="Scroll to section: Why greedy works: Matroids and Submodularity" class=toc-item href=#why-greedy-works-matroids-and-submodularity>Why greedy works: Matroids and Submodularity</a></div></ul></ul></aside><article><div id=content-header><div class=article-info><div class=post-meta><span class=meta-item> <svg viewbox="0 0 24 24" aria-hidden=true fill=currentColor><path d="M8 2a1 1 0 0 1 1 1v1h6V3a1 1 0 1 1 2 0v1h1a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3h1V3a1 1 0 0 1 1-1M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9zm2-3a1 1 0 0 0-1 1h12a1 1 0 0 0-1-1z"/></svg> <time datetime=2026-12-05>Dec 5, 2026</time> </span><span class=meta-item> <svg viewbox="0 0 24 24" aria-hidden=true fill=currentColor><path d="M12 2a10 10 0 1 1 0 20a10 10 0 0 1 0-20m0 2a8 8 0 1 0 0 16a8 8 0 0 0 0-16m0 2a1 1 0 0 1 1 1v4.586l2.707 2.707a1 1 0 0 1-1.414 1.414l-3-3A1 1 0 0 1 11 12V7a1 1 0 0 1 1-1"/></svg> 18 min read </span></div><h1>Combinatorial Optimization</h1><blockquote class=post-description><q>Combinatorial optimization explained: P vs NP in plain language, plus minimum spanning trees, Dijkstra's shortest path, interval scheduling, knapsack and set cover.</q></blockquote></div><div class=header-rule></div></div><div class=prose id=content><h2 id=motivation>Motivation</h2><p>I have in the past come across different variants of problems that required some path finding or optimization algorithm, and I did study this in my undergraduate years, but I have since not directly applied or mastered the process and science behind it. While attempting the problems in <a rel="noopener external" href=https://adventofcode.com/2026/day/4 target=_blank>Advent of Code Day 4</a>, I came across a <a rel="noopener external" href=https://www.reddit.com/r/adventofcode/comments/1yctj2l/2026_day_4_part_1_rust_can_you_give_me_an_input/ target=_blank>Reddit post</a> that spoke about using a greedy algorithm to find a solution, and my attention was captured. I have seen this term quite recently and I didn't bother to investigate, but clearly it was crucial to a lot of domains that involved optimization of options from a large set of pieces.<blockquote><p>This post is nowhere near exhaustive; it's still a work in progress, and the only reason it's open is to get public opinion and questions from people that can contribute to making the resource more useful to learners of all backgrounds. If you try using the other sources online like <a rel="noopener external" href=https://en.wikipedia.org/wiki/Combinatorial_optimizationw target=_blank>Wikipedia</a>, you might be discouraged by the level of prerequisite knowledge needed to start understanding the topic.</blockquote><h2 id=what-is-it>What is it?</h2><p>Combinatorial Optimization is the study of choosing the best option from a huge but finite collection of discrete possibilities. The word combinatorial points at the structure; the options are built by combining pieces. The word optimization points at the goal; each option has a score and you want the best one. A common example of such a problem is deciding in what order to visit a set of cities in order to keep the price of transportation to the minimum.<p>A combinatorial optimization problem has three components. First, a finite <a rel="noopener external" href=https://mathworld.wolfram.com/GroundSet.html target=_blank>ground set</a> <code>E</code> of basic elements. Second, a family <code>F</code> of subsets of <code>E</code> that counts as feasible solutions. Third, a cost function <code>c</code> that assigns a number to every feasible solution. The task is to find the feasible solution with the smallest cost (minimization) or the largest cost (maximization).<p>Take a concrete case. Five villages must be connected by road so that you can travel between any two of them, and each possible road has a construction cost. The ground set <code>E</code> is the list of all possible roads. A feasible solution <code>F</code> is any set of roads that connects all five villages. The cost of a solution is the sum of its road costs. The problem is to find the cheapest feasible set.<p>A single problem like the one above is called the problem; a particular input, such as these five villages with these exact costs, is called an <strong>instance</strong>. An algorithm must work for every instance, not just one.<h2 id=why-bother-when-brute-force-is-an-option>Why bother, when brute force is an option?</h2><p>The obvious method is to list every feasible solution, score each and then keep the best. This works for tiny instances and fails almost immediately for real ones. If you have n items and must choose a subset, there are 2^n subsets. For n=50, that is over a quadrillion. If you must order n cities into a tour, there are (n-1)!/2 distinct tours; for 25 cities that is about 3 X 10^23, which a computer doing a billion tours per second would need millions of years to enumerate. Now I dare you to try solving this by listing all feasible solutions and then scoring each.<p>The problem with these problems is not about writing code, it's about finding a structure that can let you confidently skip almost all options and still be sure you have the best one. Greedy algorithms, dynamic programming, flows and linear programming are different kinds of structure.<h2 id=three-flavours-of-the-same-problem>Three Flavours of the same problem</h2><ul><li>A decision problem asks a yes/no question: is there a feasible solution with at most k cost?<li>A search problem asks you to produce a feasible solution.<li>An optimization problem asks for the best one.</ul><p>These are closely related, and if you can solve the decision problem quickly, you can solve the optimization version by repeatedly asking the decision with different values of k (a binary search on k). This is why theorists mostly study the decision versions: the yes/no form is cleaner to analyze, and difficulty carries over to the optimization form.<h2 id=easy-vs-hard-complexity-in-plain-language>Easy vs Hard: Complexity in Plain Language</h2><p>An algorithm runs in polynomial time if its running time grows like n^2 or n^3 as the input size n grows. It runs in exponential time if the running time grows like 2^n. The difference is dramatic; doubling n only multiplies it for a polynomial algorithm by a fixed factor, but it squares it for the exponential one.<p>The class P contains the decision problems solvable in polynomial time (yes! the same P going around the media lately in relation to the P = NP math problem). The class NP contains the decision problems where, if someone hands you a proposed solution, you can check it quickly. It says nothing about being able to find the solution easily, only the verification is easy. Every problem in P is also in NP.<h3 id=p>P</h3><p>P stands for Polynomial time. These are problems that can be solved efficiently, e.g. sorting a list<ul><li>O(n²)<li>O(n³)<li>O(n⁴)<li>O(n⁵)</ul><h3 id=np>NP</h3><p>NP stands for Nondeterministic Polynomial time. A problem is in NP if when someone gives you a proposed solution, you can verify whether that solution is correct in polynomial time. NP doesn't mean a problem is difficult to solve, it just means it can be verified easily.<blockquote><p>P is about solving and NP is about verifying</blockquote><h3 id=np-hard>NP-Hard</h3><p>A problem is NP-hard if solving it quickly would let you solve every problem in NP quickly. This doesn't mean a problem can not be solved efficiently, it means we don't generally know a polynomial-time algorithm for NP-hard problems. This is a statement about the worst case over all instances. It's important to note that some NP-Hard problems are not in NP.<h3 id=np-complete>NP-Complete</h3><p>Problems that are both NP and NP-Hard. These are the hardest problems within NP.<hr><br><p>Before we continue, I think it's only necessary to define some more grammar that would make the coming sections more easy to digest.<h3 id=more-definitions>More Definitions</h3><ul><li><strong>Reduction</strong>: is a way to convert one problem into another to compare how hard they are.<li><strong>Lower bound</strong>: is the minimum amount of work or resources an algorithm needs to solve a problem.<li><strong>Pseudo-polynomial</strong>: are algorithms that work like polynomial time problems based on the value of the input and not the size of the input.<li><strong>Approximation ratio</strong>: is the worst-case guarantee of how close a fast (P) algorithm's answer gets to the true optimal solution (OPT).</ul><h2 id=recognizing-a-problem-shape>Recognizing a problem shape</h2><p>Before designing an algorithm for a problem, it is important to recognise the shape of the problem in order to know how to solve it. Many problems like connecting electricity substations, assigning workers to jobs, delivering packages, scheduling meetings or placing security cameras might look like completely different problems. But mathematically, many of them are variations of a handful of classic problems.<p>Most algorithmic optimization problems have three ingredients<ol><li>Input: The information you're given<li>Constraints: The rules your solutions must obey<li>Objective: What you're trying to maximize or minimise</ol><p>Consider the problem<p>You have five cities and want to connect them using roads. Every possible road has a construction cost. You want every city to be reachable from every other city while spending as little money as possible.<p>The ingredients for this problem:<table><thead><tr><th style=text-align:left>Ingredient<th style=text-align:left>Our example<tbody><tr><td style=text-align:left>Input<td style=text-align:left>Five cities and possible roads<tr><td style=text-align:left>Constraint<td style=text-align:left>Every city must be connected<tr><td style=text-align:left>Objective<td style=text-align:left>Minimize construction cost</table><p>This is an optimization problem.<p>There might be thousands of possible combinations of roads, but we don't want just any combination. We want the cheapest valid combination. This creates a distinction between a feasible solution and an optimal solution, as a feasible solution satisfies all the constraints, but an optimal solution is the best feasible solution according to the objective.<h2 id=some-classic-problems>Some classic problems</h2><h3 id=minimum-spanning-tree>Minimum Spanning Tree</h3><p><strong>The Problem</strong>: Imagine you're responsible for connecting five electricity substations. You have several possible connections, but each connection costs money. Your objective is to connect every substation while spending as little as possible. This is exactly the minimum spanning tree problem.<p><img alt="Two graphs of five substations A to E. Left: all eight possible connections with costs 2 to 8. Right: the minimum spanning tree, highlighting links B–C (2), A–C (3), D–E (3) and B–D (5) for a total cost of 13" decoding=async loading=lazy src=https://brianobot.tech/blog/combinatorial-optimization/minimum-spanning-tree.webp><p>When connecting the vertices in the minimum spanning tree problem, cycles must be removed, and a simple math try to ensure this is the case is to ensure that the edges present in the connected graph at the end must be one less than the number of vertices<p>$$V - 1 \text{ edges}$$<p>For our 5 substation example that is 4 edges.<p><strong>How to Solve it</strong>: There are two famous algorithms to solve this problem<ol><li><p>Kruskal's algorithm:</p> <ul><li>Sort all edges by increasing weights.<li>Start with no edges selected.<li>Pick the cheapest available edge.<li>If adding it creates a cycle, reject it.<li>Otherwise, accept it.<li>Continue until you have V - 1 edges.</ul><li><p>Prim's algorithm:</p> <ul><li>Start from any vertex<li>Look at all the edges connecting your current tree to an unvisited vertex<li>Pick the cheapest one<li>Add the vertex<li>Repeat until every vertex is included</ul></ol><p>Both of these algorithms are greedy algorithms. The important idea here is that they both make the cheapest locally valid optimal and in this particular problem, mathematical properties guarantee that these choices produce a globally optimal solution.<p><strong>When to Use MST</strong>: Use this whenever a problem asks for the following<ul><li>Connect all locations.<li>Minimize the total connection cost.<li>Ensure everything is connected.<li>Avoid unnecessary connection.</ul><h3 id=shortest-path>Shortest Path</h3><p><strong>The Problem</strong>: This is easy to confuse with the MST problem in that they both use graphs with weighted edges. But for the shortest path problem the objective is to find the shortest route from a start to a destination from a set of routes. The aim is not to connect the vertices like in the MST problem, but to find the shortest route between two vertices and this means a lot of vertices might not be involved in the solution route.<table><thead><tr><th>Route<th>Distance<tbody><tr><td>A → B<td>4 km<tr><td>A → C<td>2 km<tr><td>C → B<td>1 km<tr><td>B → D<td>5 km<tr><td>C → D<td>8 km</table><p>You want to travel from A to D.<p>There are two possible routes worth considering:<p><strong>Route 1:</strong> A → B → D<p>$$4 + 5 = 9 \text{ km}$$<p><strong>Route 2:</strong> A → C → B → D<p>$$2 + 1 + 5 = 8 \text{ km}$$<p><img alt="Two copies of a graph with stops A, B, C and D. Left: route 1, A to B to D, highlighted for a total of 9 km. Right: route 2, A to C to B to D, highlighted for a total of 8 km" decoding=async loading=lazy src=https://brianobot.tech/blog/combinatorial-optimization/shortest-path.webp><p><strong>How to solve it</strong>: Dijkstra's algorithm solves the shortest path problem when all the edge weights are non-negative.<p>The idea behind it is surprisingly simple once it clicks. You keep a running "best known distance" for every vertex. The start vertex gets 0, and every other vertex gets infinity, because at the beginning we know nothing about how far away they are. Then you repeat these steps:<ul><li>Pick the unvisited vertex with the smallest known distance.<li>For each of its neighbours, check if going through the current vertex is shorter than the best distance you already have. If it is, update it and remember which vertex you came from.<li>Mark the current vertex as visited. Its distance is now final.<li>Repeat until the destination is visited.</ul><p>Running it on our example, A starts at 0, and B and C get 4 and 2 from the direct roads. C is the closest unvisited vertex, so we visit it next, and this is where it gets interesting! Going A → C → B costs 2 + 1 = 3 km, which beats the 4 km direct road, so B gets updated. From B, D becomes 3 + 5 = 8 km, which beats the 10 km we found through C. Finally, following the "came from" trail backwards from D gives us D ← B ← C ← A, which is exactly route 2.<p><img alt="Animation of Dijkstra's algorithm on the A, B, C, D graph: starting from A at 0 km, it visits A, C, B and D in order of distance, updates B from 4 km to 3 km and D from 10 km to 8 km, then traces the shortest path A → C → B → D of 8 km" decoding=async loading=lazy src=https://brianobot.tech/blog/combinatorial-optimization/dijkstra.gif><p>Just like Kruskal's and Prim's algorithms, Dijkstra's algorithm is greedy: it always commits to the closest vertex it hasn't visited yet. The reason this works is that once a vertex is visited, no later path can make it shorter, because every remaining path can only add distance. This is also why the edge weights must be non-negative; a negative edge breaks that promise.<p><strong>When to use shortest path</strong>: Use this whenever the problem asks the following question<ul><li>Find the cheapest route between two locations.<li>Find the minimum travel distance.<li>Find the minimum network latency.<li>Find the least expensive sequence of transitions.</ul><h3 id=interval-scheduling>Interval Scheduling</h3><p><strong>The Problem</strong>: This problem is easier to understand with a practical example. Imagine you're managing a conference room and people request the room for different periods. The goal of the problem is to accept as many meeting requests as possible without overlaps.<p><strong>How to solve it</strong>: The algorithm below is used to solve this problem. You might naively think that starting with the shortest meeting would help you fit more meetings into the interval, but this does not always work; the algorithm that works is starting with the meeting that finishes earliest, cause this would allow you to have more time to allocate for subsequent meetings.<p><img alt="Two timelines of the same eight meeting requests between 9:00 and 17:00. Picking the shortest meetings first books B, D and F, only 3 meetings, because each short meeting overlaps two longer ones. Picking the meeting that finishes earliest books A, C, E and G back to back, 4 meetings" decoding=async loading=lazy src=https://brianobot.tech/blog/combinatorial-optimization/interval-scheduling.webp><p>The Algorithm<ul><li>Sort meetings according to their finishing time<li>Accept the first meeting<li>Look at the remaining meetings<li>Accept a meeting if its starting time does not overlap with the previously accepted meeting<li>Repeat</ul><blockquote><p>There is a variant of a problem called interval partitioning. Even though it sounds similar to interval scheduling, this one is more concerned with minimizing the number of rooms needed to accommodate a set of meeting requests. In this case of interval partitioning the minimum number of rooms is determined by the largest number of meetings happening simultaneously, and it's called the depth of the schedule.</blockquote><p>In the case of interval partitioning problems, the algorithm that works is sorting by their start times as opposed to sorting by their finishing time for interval scheduling.<p><strong>When to use interval scheduling/partitioning</strong>: Whenever you encounter any of these questions:<ul><li>Booking Systems.<li>Meeting room allocations.<li>CPU task scheduling with time intervals.<li>Selecting non-overlapping events.<li>Maximising the number of compatible activities.</ul><h3 id=knapsack>Knapsack</h3><p>This is a classic NP-Hard problem, where you need to pick values from a set of values with weight and values in order to maximize the value and ensure the total weight does not exceed a set limit. Choosing the most valuable items first is not necessarily optimal.<p><img alt="A 10 kg bag and three items: a laptop (6 kg, $30), a camera (5 kg, $20) and rice (5 kg, $20). Taking the most valuable item first packs only the laptop, leaving 4 kg empty, for $30. The best whole-item choice is the camera and the rice, filling the bag exactly for $40. If items can be split, taking the laptop and 4 kg of rice gives $46" decoding=async loading=lazy src=https://brianobot.tech/blog/combinatorial-optimization/knapsack.webp><h4 id=fractional-knapsack>Fractional Knapsack</h4><p>In this version of the problem, you can take fractions of the item to maximize the selection. Imagine if you had a bag of rice, you don't have to take the entire bag, you can take half of it.<p>The greedy strategy is to calculate:<p>Value density = Value / Weight<h4 id=0-1-knapsack>0/1 Knapsack</h4><p><strong>The Problem</strong>: In this version of the problem, a rule is made where a particular item can not be taken in fraction, it is either taken as a whole or not taken at all. It is called 0/1 Knapsack because every item has possible decisions:<p>x ∈ {0, 1}<ul><li>0 means don't take the item<li>1 means take the item</ul><p><strong>How to solve it</strong>: To solve the 0/1 knapsack problem, we use Dynamic Programming. The central idea is to break the problem into smaller subproblems. Instead of asking, "What is the best combination of all of these?", we ask "What is the best value I can obtain using the first i items with a capacity of w?"<p>Using the same laptop, camera and rice from earlier, we build a table where each row adds one more item and each column is a bag size from 0 to 10 kg. For every cell, we make one small decision: skip the item and keep the value from the row above, or take it and add its value to the best we could already do with the weight that's left. Whichever is bigger wins. The magic here is that we never have to think about all the combinations at once; every cell only looks at answers we have already worked out. The bottom-right cell ends up at $40, and walking back up the table tells us exactly which items got us there: the camera and the rice, not the laptop the greedy approach went for.<p><img alt="Animation of the dynamic programming table for a 10 kg bag with a laptop (6 kg, $30), a camera (5 kg, $20) and rice (5 kg, $20). Rows add one item at a time and columns are bag capacities from 0 to 10 kg. Each cell takes the larger of skipping the item (the value above) or taking it (its value plus the best value for the weight left over). The bottom-right cell reaches $40, and walking back up the table shows the rice and the camera were taken, while the laptop was not" decoding=async loading=lazy src=https://brianobot.tech/blog/combinatorial-optimization/knapsack-dp.gif><p><strong>When to use knapsack</strong>:<ul><li>A limited budget or capacity problem.<li>Items with different costs and values.<li>A requirement to choose a subset.<li>An objective to maximise value without exceeding a constraint.</ul><h3 id=set-cover>Set Cover</h3><p><strong>The Problem</strong>: In this problem, you are given a set of objects that have some area coverage and the objective is to cover a specific area with as few objects as possible. A concrete example is trying to give network coverage to a span of area with a specific number of network towers to cover a particular neighbourhood.<p><img alt="Two maps of the same 16 houses and 6 possible tower sites, each tower reaching a circle around it. Left: all 6 candidate towers and their overlapping coverage. Right: towers 1, 3 and 5 together reach every house, the fewest possible, since no 2 towers can" decoding=async loading=lazy src=https://brianobot.tech/blog/combinatorial-optimization/set-cover.webp><h2 id=greedy-algorithms>Greedy Algorithms</h2><p>These are algorithms that build a solution one decision at a time. They do so by taking the best looking option at each step of the process, according to a fixed rule and they don't undo those choices as they proceed. Imagine you're traveling and have to choose which road to take at every junction. At each junction you choose the road that looks shortest at the moment. These sort of algorithms are attractive because the logic for making those decisions at each stage is usually fast and easy to implement. It is however dangerous because the intuition that a locally best choice leads to a globally best result is not always true. Most times the more important skill to apply is not writing the greedy algorithm but deciding whether a greedy algorithm is correct and proving it.<blockquote><p>It's important to emphasize that once a decision is made, it is not revisited to be remade or changed.</blockquote><h3 id=parts-of-a-greedy-algorithm>Parts of a Greedy Algorithm</h3><ol><li>Definition of what a partial solution looks like what one step adds it to.<li>A greedy criterion, a rule that ranks the available choices<li>The loop that repeatedly picks the best-ranked choice that keeps the partial solution feasible.<li>A proof that the final result is optimal or a bound on how far from the optimal it can be.</ol><p>The fourth step is important to separate a good algorithm from a hunch, because an algorithm that looks and works correctly for certain inputs might not work the same for some unforeseen inputs and hence a proof of its validity is part of the algorithm identity. A proof is a logical argument that explains why it works for every valid input.<h3 id=how-to-prove-a-greedy-algorithm>How to Prove a greedy algorithm</h3><p>It is not enough to show that a greedy algorithm works on some examples; proofs are needed to show that no other solution can generate more optimal solutions than that of the greedy algorithm rule you selected.<ol><li><h4 id=stays-ahead>Stays Ahead</h4></ol><p>This is an inductive proof technique that works by proving that at each step the choice made by the greedy algorithm is at least as good as any other valid solution's partial progress according to a specific metric. The name implies the process, which is that the greedy algorithm's choice at each step stays ahead of the optimal solution's value at that same step.<p>To represent this, we can represent the choices made by the greedy algorithm as follows<p>$$g_1, g_2, g_3, \cdots, g_k$$<p>where each $g_k$ represent the kth choice made by the greedy algorithm. Let these represent the optimal solution values<p>$$o_1, o_2, o_3, \cdots, o_m$$<p>For example<ul><li>g1 means greedy's first choice<li>g2 means greedy's second choice<li>o1 means optimal solution's first value<li>o2 means optimal solution's second choice</ul><p>This is mathematical induction. Therefore<p>$$greedy(i) &lt;= optimal(i)$$<ol start=2><li><h4 id=exchange-argument>Exchange Argument</h4></ol><p>This is another method that works by replacing the choices in the optimal solution set with that of the greedy solution that differ from it and proving that those replacement does not make the solution worse.<p>Steps<ul><li>Start with an optimal solution.<li>Find the first decision where it differs from greedy.<li>Replace that decision with greedy's choice.<li>Prove the replacement doesn't make the solution worse.<li>Repeat until the optimal solution agrees with greedy.</ul><p>If you can do this until the optimal solution agrees with the greedy algorithm's choices, we can prove that the greedy algorithm must also be optimal.<h3 id=how-to-diagnose-any-new-problem>How to diagnose any new problem</h3><p>When you suspect greedy might work, run through this routine. Look for a natural ordering by end time, ratio, deadline, weight, degree. Try each candidate rule on three or four tiny instances by hand and compare against exhaustive search. Ask whether, after one greedy choice, the leftover is a smaller instance of the same problem. Try to use the exchange argument or stays-ahead argument for the rule that survived.<h3 id=why-greedy-works-matroids-and-submodularity>Why greedy works: Matroids and Submodularity</h3><p>it is not satisfying to simply find a greedy rule that makes an optimization problems and not understand the reason behind it, and why does it work for some problems and not others. The single idea behind this is called matroid.<p><span id=independence-system></span> A Matroid is an abstract (mathematical) structure and when your problem fits it, greedy is guaranteed optimal for every possible set of weights.<p>Many optimization problems have this shape: there is a ground set of elements, each with a weight, and some subsets are allowed, called independent while others are not. If a set is allowed then every subset of that set is allowed too (hereditary). A family with this property is called an <code>independent system</code>. A collection of sets that satisfies the hereditary property. It is also important to note, that not all independent systems make greedy algorithms work. if a greedy algorithm commits to a local decision that makes it misses an optimal solution down the line, this issue can be understood with matroids.<p>Greedy for such system is<ul><li>sort elements from the heaviest to the lightest<li>add each element if the set stays independent</ul><p>A matroid is an <a href=https://brianobot.tech/blog/combinatorial-optimization/#independence-system>independence system</a> that satisfies an additional property called the exchange property. The exchange property states that if they are 2 independent systems, A and B and say B is larger than A, there is at least one element in B that can be added to A without making A invalid.<p>Mathematically<p>$$ |A| &lt; |B| $$<p>implies that the exist some element<p>$$ x \in B \setminus A $$<p>such that<p>$$ A \cup \left\{x\right\} $$<p>is independent.<p>The set A is never completely stuck while set B has a larger independent set.<p>This means if a smaller independent set is unable to accept elements from a larger independent set, the independence system is not a matroid. This also means that in a matroid, every maximal independent set has the same number of elements. Therefore if you can get stuck with a smaller independent set while a larger one exists, that algorithm is not a matroid.<blockquote><p>Satisfying that exchange rule does not always make an independent system a matroid, but it's a stronger promise and all matroids satisfy these rules.</blockquote></div><aside aria-label="Support my writing" class=post-coffee><svg viewbox="0 0 24 24" aria-hidden=true class=coffee-icon fill=currentColor><path d="M8 2a1 1 0 0 1 1 1v2a1 1 0 0 1-2 0V3a1 1 0 0 1 1-1" class=coffee-steam /><path class="coffee-steam coffee-steam-2" d="M12 2a1 1 0 0 1 1 1v2a1 1 0 0 1-2 0V3a1 1 0 0 1 1-1"/><path d="M17 8h1a4 4 0 0 1 0 8h-1.1A6 6 0 0 1 11 21H9a6 6 0 0 1-6-6V9a1 1 0 0 1 1-1zm-2 2H5v5a4 4 0 0 0 4 4h2a4 4 0 0 0 4-4zm2 4h1a2 2 0 1 0 0-4h-1z" class=coffee-cup /></svg><p class=coffee-text><strong>Found this useful?</strong> Support more posts like it.</p><a class="pill-link coffee-btn" href=https://buymeacoffee.com/brianobot rel=noopener target=_blank> <span>Buy me a coffee</span> <svg viewbox="0 0 24 24" class=arrow fill=none height=16 stroke-linecap=round stroke-linejoin=round stroke-width=2.5 width=16 xmlns=http://www.w3.org/2000/svg><line class=arrow-line x1=5 x2=19 y1=12 y2=12></line><polyline points="12 5 19 12 12 19" class=arrow-head></polyline></svg> </a></aside><div class=post-citation><div class=citation-head><div class=citation-title>Combinatorial Optimization</div><div class=citation-url>https://brianobot.tech/blog/combinatorial-optimization/</div></div><div class=citation-fields><div class=citation-field><span>Author</span><span class=citation-value>Brian Obot</span></div><div class=citation-field><span>Published</span><span class=citation-value>December 5, 2026</span></div></div><div class=citation-actions><button aria-label="Copy link to this post" class="icon-btn share-btn" data-url=https://brianobot.tech/blog/combinatorial-optimization/ id=copy-link type=button><svg viewbox="0 0 24 24" aria-hidden=true fill=currentColor><path d="M10.586 13.414a1 1 0 0 1 0-1.414l4.243-4.243a3 3 0 0 0-4.243-4.243L6.343 7.757a1 1 0 0 1-1.414-1.414l4.243-4.243a5 5 0 0 1 7.071 7.071l-4.243 4.243a1 1 0 0 1-1.414 0m2.828-2.828a1 1 0 0 1 0 1.414l-4.243 4.243a3 3 0 0 0 4.243 4.243l4.243-4.243a1 1 0 0 1 1.414 1.414l-4.243 4.243a5 5 0 0 1-7.071-7.071l4.243-4.243a1 1 0 0 1 1.414 0"/></svg> <span id=copy-link-label>Copy link</span></button><a class="icon-btn share-btn" href="https://x.com/intent/post?url=https%3A%2F%2Fbrianobot%2Etech%2Fblog%2Fcombinatorial%2Doptimization%2F%3Futm%5Fmedium%3Dsocial%26utm%5Fcampaign%3Dshare%5Fbutton%26utm%5Fsource%3Dx&text=Combinatorial%20Optimization" rel=noopener target=_blank> <svg viewbox="0 0 24 24" aria-hidden=true fill=currentColor><path d="M18.244 2.25h3.308l-7.227 8.26l8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg> <span>Share on X</span> </a><a class="icon-btn share-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fbrianobot%2Etech%2Fblog%2Fcombinatorial%2Doptimization%2F%3Futm%5Fmedium%3Dsocial%26utm%5Fcampaign%3Dshare%5Fbutton%26utm%5Fsource%3Dlinkedin" rel=noopener target=_blank> <svg viewbox="0 0 24 24" aria-hidden=true fill=currentColor><path d="M18 3a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3zm0 2H6a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1M8 10a1 1 0 0 1 .993.883L9 11v5a1 1 0 0 1-1.993.117L7 16v-5a1 1 0 0 1 1-1m3-1a1 1 0 0 1 .984.821 5.82 5.82 0 0 1 .623-.313c.667-.285 1.666-.442 2.568-.159.473.15.948.43 1.3.907.315.425.485.942.519 1.523L17 12v4a1 1 0 0 1-1.993.117L15 16v-4c0-.33-.08-.484-.132-.555a.548.548 0 0 0-.293-.188c-.348-.11-.849-.052-1.182.09-.5.214-.958.55-1.27.861L12 12.34V16a1 1 0 0 1-1.993.117L10 16v-6a1 1 0 0 1 1-1M8 7a1 1 0 1 1 0 2 1 1 0 0 1 0-2"/></svg> <span>Share on LinkedIn</span> </a></div></div><aside aria-labelledby=feedback-title class=post-feedback><h2 class=feedback-title id=feedback-title>Thoughts on this post?</h2><p class=feedback-text>Found a mistake, have a question, or just want to say hi? I'd like to hear it.<div data-title="Combinatorial Optimization" class=reader-notes data-email=brianobot9@gmail.com data-url=https://brianobot.tech/blog/combinatorial-optimization/ data-whatsapp data-x-id hidden id=reader-notes><div class=rn-head><h3 class=rn-title>Your notes</h3><span class=rn-count id=rn-count></span></div><ol class=rn-list id=rn-list></ol><div class=rn-send hidden id=rn-send><span class=rn-send-label>Send them to me:</span><a class="rn-btn primary" hidden href=# id=rn-email> <svg viewbox="0 0 24 24" aria-hidden=true fill=currentColor><path d="M19 4a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3zm1 3.6-7.4 5.3a1 1 0 0 1-1.2 0L4 7.6V17a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1zM18.5 6h-13L12 10.8z"/></svg> <span>Email</span> </a><a class=rn-btn hidden href=# id=rn-whatsapp rel=noopener target=_blank> <svg viewbox="0 0 24 24" aria-hidden=true fill=currentColor><path d="M12 2a10 10 0 0 1 0 20c-1.7 0-3.3-.4-4.7-1.2L2.8 22l1.2-4.4A10 10 0 0 1 12 2m0 2a8 8 0 0 0-6.8 12.2l.2.4-.7 2.6 2.7-.7.4.2A8 8 0 1 0 12 4M8.9 7.4c.2 0 .4 0 .5.4l.8 1.8c0 .2.1.3 0 .5l-.4.6-.4.4c-.1.1-.2.3 0 .5.6 1 1.4 1.9 2.4 2.4l.6.3c.2.1.3 0 .5-.1l.8-1c.2-.2.3-.2.5-.1l1.8.8c.2.1.3.2.3.3.1.3 0 1-.3 1.4-.4.5-1.2.9-1.8.9-.5 0-1.1 0-3-.8a9 9 0 0 1-3.6-3.4c-.6-.9-.9-1.8-.9-2.6s.4-1.4.8-1.8c.2-.2.4-.3.6-.3z"/></svg> <span>WhatsApp</span> </a><a class=rn-btn hidden href=# id=rn-x rel=noopener target=_blank> <svg viewbox="0 0 24 24" aria-hidden=true fill=currentColor><path d="M18.244 2.25h3.308l-7.227 8.26l8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg> <span>DM on X</span> </a><button class=rn-btn id=rn-copy type=button><svg viewbox="0 0 24 24" aria-hidden=true fill=currentColor><path d="M15 2a3 3 0 0 1 3 3v1h1a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3v-1H5a3 3 0 0 1-3-3V5a3 3 0 0 1 3-3zm4 6H9a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V9a1 1 0 0 0-1-1m-4-4H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h1V9a3 3 0 0 1 3-3h7V5a1 1 0 0 0-1-1"/></svg> <span id=rn-copy-label>Copy</span></button></div><p class=rn-foot hidden id=rn-foot>Notes are saved only in this browser. Nothing is sent until you press a button. <button class=rn-link id=rn-add-more type=button>Add a general note</button> · <button class=rn-link id=rn-clear type=button>Clear all</button><p aria-live=polite class=rn-status id=rn-status role=status><div class=rn-divider></div></div><button aria-label="Add a note for Brian" data-tip="Add a note for Brian" class=rn-plus hidden id=rn-plus type=button><svg viewbox="0 0 24 24" aria-hidden=true fill=currentColor><path d="M12 4a1 1 0 0 1 1 1v6h6a1 1 0 1 1 0 2h-6v6a1 1 0 1 1-2 0v-6H5a1 1 0 1 1 0-2h6V5a1 1 0 0 1 1-1"/></svg></button><button class=rn-add hidden id=rn-add type=button><svg viewbox="0 0 24 24" aria-hidden=true fill=currentColor><path d="M16.3 3.3a2.4 2.4 0 0 1 3.4 3.4L8.4 18a2 2 0 0 1-.9.5l-3.8 1.1a.8.8 0 0 1-1-1l1.1-3.8a2 2 0 0 1 .5-.9zm-1.4 3.6L6 15.8l-.6 2.1 2.1-.6 8.9-8.9z"/></svg> <span>Add note</span></button><div aria-labelledby=rn-composer-label aria-modal=false class=rn-composer hidden id=rn-composer role=dialog><p class=rn-visually-hidden id=rn-composer-label>Add a note<blockquote class=rn-quote id=rn-composer-quote></blockquote><textarea placeholder="Your note: a question, a correction, a thought…" id=rn-text maxlength=2000 rows=3></textarea><div class=rn-row><span class=rn-hint>Saved in this browser only</span><span class=rn-actions> <button class=rn-btn id=rn-cancel type=button>Cancel</button> <button class="rn-btn primary" id=rn-save type=button>Save note</button> </span></div></div><button class=rn-fab hidden id=rn-fab type=button><svg viewbox="0 0 24 24" aria-hidden=true fill=currentColor><path d="M16.3 3.3a2.4 2.4 0 0 1 3.4 3.4L8.4 18a2 2 0 0 1-.9.5l-3.8 1.1a.8.8 0 0 1-1-1l1.1-3.8a2 2 0 0 1 .5-.9zm-1.4 3.6L6 15.8l-.6 2.1 2.1-.6 8.9-8.9z"/></svg> <span id=rn-fab-label></span></button><div class=socials><a href=https://github.com/brianobot rel=noopener target=_blank> <svg viewbox="0 0 24 24" aria-hidden=true fill=currentColor height=22 width=22><path d="M6.315 6.176c-.25-.638-.24-1.367-.129-2.034a6.8 6.8 0 0 1 2.12 1.07c.28.214.647.283.989.18A9.3 9.3 0 0 1 12 5c.961 0 1.874.14 2.703.391c.342.104.709.034.988-.18a6.8 6.8 0 0 1 2.119-1.07c.111.667.12 1.396-.128 2.033c-.15.384-.075.826.208 1.14C18.614 8.117 19 9.04 19 10c0 2.114-1.97 4.187-5.134 4.818c-.792.158-1.101 1.155-.495 1.726c.389.366.629.882.629 1.456v3a1 1 0 0 0 2 0v-3c0-.57-.12-1.112-.334-1.603C18.683 15.35 21 12.993 21 10c0-1.347-.484-2.585-1.287-3.622c.21-.82.191-1.646.111-2.28c-.071-.568-.17-1.312-.57-1.756c-.595-.659-1.58-.271-2.28-.032a9 9 0 0 0-2.125 1.045A11.4 11.4 0 0 0 12 3c-.994 0-1.953.125-2.851.356a9 9 0 0 0-2.125-1.045c-.7-.24-1.686-.628-2.281.031c-.408.452-.493 1.137-.566 1.719l-.005.038c-.08.635-.098 1.462.112 2.283C3.484 7.418 3 8.654 3 10c0 2.992 2.317 5.35 5.334 6.397A4 4 0 0 0 8 17.98l-.168.034c-.717.099-1.176.01-1.488-.122c-.76-.322-1.152-1.133-1.63-1.753c-.298-.385-.732-.866-1.398-1.088a1 1 0 0 0-.632 1.898c.558.186.944 1.142 1.298 1.566c.373.448.869.916 1.58 1.218c.682.29 1.483.393 2.438.276V21a1 1 0 0 0 2 0v-3c0-.574.24-1.09.629-1.456c.607-.572.297-1.568-.495-1.726C6.969 14.187 5 12.114 5 10c0-.958.385-1.881 1.108-2.684c.283-.314.357-.756.207-1.14"/></svg> <span>GitHub</span> </a><a href=https://www.linkedin.com/in/brian-obot/ rel=noopener target=_blank> <svg viewbox="0 0 24 24" aria-hidden=true fill=currentColor height=22 width=22><path d="M18 3a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3zm0 2H6a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1M8 10a1 1 0 0 1 .993.883L9 11v5a1 1 0 0 1-1.993.117L7 16v-5a1 1 0 0 1 1-1m3-1a1 1 0 0 1 .984.821 5.82 5.82 0 0 1 .623-.313c.667-.285 1.666-.442 2.568-.159.473.15.948.43 1.3.907.315.425.485.942.519 1.523L17 12v4a1 1 0 0 1-1.993.117L15 16v-4c0-.33-.08-.484-.132-.555a.548.548 0 0 0-.293-.188c-.348-.11-.849-.052-1.182.09-.5.214-.958.55-1.27.861L12 12.34V16a1 1 0 0 1-1.993.117L10 16v-6a1 1 0 0 1 1-1M8 7a1 1 0 1 1 0 2 1 1 0 0 1 0-2"/></svg> <span>LinkedIn</span> </a><a href=https://x.com/i_am_brian_obot rel=noopener target=_blank> <svg viewbox="0 0 24 24" aria-hidden=true fill=currentColor height=22 width=22><path d="M18.244 2.25h3.308l-7.227 8.26l8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg> <span>Twitter</span> </a><a href="mailto:brianobot9@gmail.com?subject=Feedback%3A%20Combinatorial%20Optimization"> <svg viewbox="0 0 24 24" aria-hidden=true fill=currentColor height=22 width=22><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2m0 2v.511l8 5.333l8-5.333V6H4m0 12h16V8.915l-7.445 4.963a1 1 0 0 1-1.11 0L4 8.915V18"/></svg> <span>Email</span> </a></div></aside></article></div></main><footer class=footer><div class=footer-inner><div class=footer-meta><span>© 2026 Brian Obot</span><a href=https://brianobot.tech/atom.xml>RSS feed</a></div></div></footer></div><button aria-label="Back to top" class=to-top data-show=false id=to-top-btn type=button><span aria-hidden=true class=to-top-percent><span id=to-top-value>0</span><span class=unit>%</span></span> <svg viewbox="0 0 24 24" aria-hidden=true fill=currentColor><path d="M11.293 8.293a1 1 0 0 1 1.414 0l5.657 5.657a1 1 0 0 1-1.414 1.414L12 10.414l-4.95 4.95a1 1 0 0 1-1.414-1.414z"/></svg></button><script>// Floating header gains its border + background once you leave the top
+		const header = document.getElementById('siteHeader')
+		const onScroll = () => header.classList.toggle('not-top', window.scrollY > 0)
+		onScroll()
+		window.addEventListener('scroll', onScroll, { passive: true })
+
+		// Mobile nav
+		document.getElementById('toggleMenu').addEventListener('click', () => {
+			header.classList.toggle('expanded')
+		})
+
+		// Theme cycles system -> light -> dark
+		const darkBtn = document.getElementById('toggleDarkMode')
+		const order = ['system', 'light', 'dark']
+		const media = window.matchMedia('(prefers-color-scheme: dark)')
+
+		const apply = (theme) => {
+			const dark = theme === 'dark' || (theme === 'system' && media.matches)
+			document.documentElement.classList.toggle('dark', dark)
+			darkBtn.dataset.theme = theme
+		}
+
+		apply(localStorage.getItem('theme') || 'system')
+
+		darkBtn.addEventListener('click', () => {
+			const next = order[(order.indexOf(darkBtn.dataset.theme) + 1) % order.length]
+			localStorage.setItem('theme', next)
+			apply(next)
+		})
+
+		media.addEventListener('change', () => {
+			if (darkBtn.dataset.theme === 'system') apply('system')
+		})</script><script>// Reading progress; on hover it becomes a back-to-top button.
+		(function () {
+			const btn = document.getElementById('to-top-btn')
+			const value = document.getElementById('to-top-value')
+			const article = document.getElementById('content')
+			const header = document.getElementById('content-header')
+
+			btn.addEventListener('click', () => {
+				document.documentElement.scrollTo({ top: 0, behavior: 'smooth' })
+			})
+
+			// reveal once the page heading has scrolled out of view
+			if (header && 'IntersectionObserver' in window) {
+				new IntersectionObserver((entries) => {
+					entries.forEach((e) => { btn.dataset.show = String(!e.isIntersecting) })
+				}).observe(header)
+			} else {
+				const reveal = () => { btn.dataset.show = String(window.scrollY > 240) }
+				reveal()
+				window.addEventListener('scroll', reveal, { passive: true })
+			}
+
+			// percentage read: through the article body where there is one,
+			// otherwise through the whole document
+			const update = () => {
+				const doc = document.documentElement
+				const start = article ? article.offsetTop : 0
+				const height = article ? article.offsetHeight : doc.scrollHeight
+				const end = start + height - window.innerHeight
+				if (end <= start) { btn.classList.add('ended'); return }
+				const pct = Math.round(((window.scrollY - start) / (end - start)) * 100)
+				const clamped = Math.min(100, Math.max(0, pct))
+				value.textContent = String(clamped)
+				btn.classList.toggle('ended', clamped >= 100)
+			}
+
+			update()
+			window.addEventListener('scroll', update, { passive: true })
+			window.addEventListener('resize', update)
+		})()</script><script>// highlight the table-of-contents entry for whatever heading is on screen
+	const links = Array.from(document.querySelectorAll('.toc-item'))
+	const headings = links
+		.map((el) => document.getElementById(decodeURIComponent(el.hash.slice(1))))
+		.filter(Boolean)
+
+	if (headings.length) {
+		const sync = () => {
+			const cutoff = window.scrollY + window.innerHeight * 0.25
+			let active = 0
+			headings.forEach((h, i) => { if (h.offsetTop <= cutoff) active = i })
+			links.forEach((el, i) => el.classList.toggle('active', i === active))
+		}
+		sync()
+		window.addEventListener('scroll', sync, { passive: true })
+		window.addEventListener('resize', sync)
+
+		links.forEach((el, i) => {
+			el.addEventListener('click', (e) => {
+				e.preventDefault()
+				history.pushState(null, '', el.hash)
+				headings[i].scrollIntoView({ behavior: 'smooth' })
+			})
+		})
+	}</script><script>// Reader notes (markup in _reader_notes.html). Notes are kept in localStorage under
+	// "reader-notes:<path>" as [{ id, quote, anchor, note, at }] and only leave the browser when
+	// the reader presses one of the send buttons, which open their own email / WhatsApp / X.
+	//
+	// Adding a note:
+	//  - mouse: hovering a paragraph (or list item, heading, image, code block…) shows a square +
+	//    in the right margin. If text in that block is selected, the note quotes the selection,
+	//    otherwise the start of the block. Blocks with notes get a count square in the margin.
+	//  - touch: no hover, so selecting text shows an "Add note" button docked at the bottom.
+	(function () {
+		const panel = document.getElementById('reader-notes')
+		const content = document.getElementById('content')
+		if (!panel || !content) return
+
+		// storage can be blocked (private mode, strict settings): keep the feature hidden then
+		const KEY = 'reader-notes:' + location.pathname
+		let notes
+		try {
+			notes = JSON.parse(localStorage.getItem(KEY) || '[]')
+			if (!Array.isArray(notes)) notes = []
+			localStorage.setItem('reader-notes:probe', '1')
+			localStorage.removeItem('reader-notes:probe')
+		} catch {
+			return
+		}
+
+		const $ = (id) => document.getElementById(id)
+		const addBtn = $('rn-add'), plusBtn = $('rn-plus'), composer = $('rn-composer'), fab = $('rn-fab')
+		const quoteEl = $('rn-composer-quote'), textEl = $('rn-text'), statusEl = $('rn-status')
+		const { title, url, email, whatsapp, xId } = panel.dataset
+		const mouse = window.matchMedia('(hover: hover) and (pointer: fine)').matches
+		const narrow = window.matchMedia('(max-width: 639px)')
+
+		// floating pieces live on <body> so the article layout can't clip or offset them
+		for (const el of [addBtn, plusBtn, composer, fab]) document.body.appendChild(el)
+		const markers = document.createElement('div')
+		markers.className = 'rn-markers'
+		document.body.appendChild(markers)
+
+		const norm = (s) => s.replace(/\s+/g, ' ').trim()
+		const clip = (s, n) => (s.length > n ? s.slice(0, n).replace(/\s+\S*$/, '') + '…' : s)
+		const persist = () => {
+			try {
+				if (notes.length) localStorage.setItem(KEY, JSON.stringify(notes))
+				else localStorage.removeItem(KEY)
+			} catch {}
+		}
+		let statusTimer
+		const status = (msg) => {
+			statusEl.textContent = msg
+			clearTimeout(statusTimer)
+			statusTimer = setTimeout(() => { statusEl.textContent = '' }, 6000)
+		}
+
+		// ---- the blocks a note can attach to -------------------------------------------------
+		const BLOCKS = ':scope > p, :scope > ul > li, :scope > ol > li, :scope > h2, :scope > h3, :scope > h4,'
+			+ ':scope > pre, :scope > blockquote, :scope > table, :scope > figure'
+		// cached: the hover tracker asks on every frame. Cleared when the layout changes.
+		let blockCache = null
+		const blocks = () => blockCache || (blockCache = Array.from(content.querySelectorAll(BLOCKS))
+			.filter((el) => el.offsetHeight > 0 && (norm(el.textContent) || el.querySelector('img'))))
+
+		// what the block is called in a note: its text, or the image's alt text
+		// visible text only: rendered math keeps a hidden copy of its source for screen readers
+		function visibleText(el) {
+			if (!el.querySelector('.katex-mathml')) return el.textContent
+			const copy = el.cloneNode(true)
+			copy.querySelectorAll('.katex-mathml').forEach((n) => n.remove())
+			return copy.textContent
+		}
+		function blockLabel(el) {
+			const text = norm(visibleText(el))
+			const img = el.querySelector('img')
+			if (img && text.length < 3) return 'Image: ' + clip(norm(img.alt || 'untitled'), 90)
+			return clip(text, 100)
+		}
+		// stable key used to find the block again on the next visit
+		const anchorOf = (el) => norm(el.textContent).slice(0, 80) || 'img:' + (el.querySelector('img')?.getAttribute('src') || '')
+
+		function blockForNote(n, list) {
+			if (n.anchor) {
+				const hit = list.find((el) => anchorOf(el) === n.anchor)
+					|| list.find((el) => n.anchor.length > 20 && anchorOf(el).startsWith(n.anchor.slice(0, 40)))
+				if (hit) return hit
+			}
+			// older notes only have the quote: look for the block containing it
+			const q = (n.quote || '').replace(/…$/, '')
+			return q ? list.find((el) => norm(el.textContent).includes(q)) : null
+		}
+
+		// ---- the message that gets sent ------------------------------------------------------
+		function message() {
+			const lines = [`Notes on "${title}"`, url, '']
+			notes.forEach((n, i) => {
+				lines.push(`${i + 1}. ${n.quote ? `"${n.quote}"` : '(general note)'}`)
+				lines.push('   ' + n.note.replace(/\n/g, '\n   '))
+				lines.push('')
+			})
+			return lines.join('\n').trim()
+		}
+
+		function updateLinks() {
+			const msg = encodeURIComponent(message())
+			const mail = $('rn-email'), wa = $('rn-whatsapp'), x = $('rn-x')
+			mail.hidden = !email
+			if (email) mail.href = `mailto:${email}?subject=${encodeURIComponent('Notes on: ' + title)}&body=${msg}`
+			const digits = (whatsapp || '').replace(/\D/g, '')
+			wa.hidden = !digits
+			if (digits) wa.href = `https://wa.me/${digits}?text=${msg}`
+			x.hidden = !xId
+			if (xId) x.href = `https://x.com/messages/compose?recipient_id=${encodeURIComponent(xId)}&text=${msg}`
+		}
+
+		async function copy() {
+			try {
+				await navigator.clipboard.writeText(message())
+				return true
+			} catch {
+				return false
+			}
+		}
+
+		// ---- margin geometry -----------------------------------------------------------------
+		const SIZE = 28 // px, the + and count squares
+		function gutterX() {
+			const col = content.getBoundingClientRect()
+			// just right of the text; on very narrow desktop windows stay inside the viewport
+			return Math.min(col.right + 8, document.documentElement.clientWidth - SIZE - 4) + window.scrollX
+		}
+		function blockTop(el) {
+			const r = el.getBoundingClientRect()
+			const line = parseFloat(getComputedStyle(el).lineHeight) || 28
+			// centre on the first line of text (or the top of an image/code block)
+			return r.top + window.scrollY + Math.max(0, (Math.min(line, r.height) - SIZE) / 2)
+		}
+
+		// ---- count squares next to blocks that have notes -------------------------------------
+		const marked = new Set() // blocks that currently show a count square
+		function placeMarkers() {
+			markers.replaceChildren()
+			marked.clear()
+			if (!mouse) return
+			const list = blocks()
+			const counts = new Map()
+			for (const n of notes) {
+				const el = blockForNote(n, list)
+				if (el) counts.set(el, (counts.get(el) || 0) + 1)
+			}
+			const x = gutterX()
+			for (const [el, k] of counts) {
+				const b = document.createElement('button')
+				b.type = 'button'
+				b.className = 'rn-marker'
+				b.textContent = k
+				b.setAttribute('aria-label', `${k} note${k === 1 ? '' : 's'} on this part, show them`)
+				b.style.left = x + 'px'
+				b.style.top = blockTop(el) + 'px'
+				b.addEventListener('click', () => showNotesFor(el))
+				markers.append(b)
+				marked.add(el)
+			}
+		}
+
+		function showNotesFor(el) {
+			const list = blocks()
+			const ids = new Set(notes.filter((n) => blockForNote(n, list) === el).map((n) => n.id))
+			const cards = Array.from(document.querySelectorAll('.rn-card')).filter((c) => ids.has(c.dataset.id))
+			if (!cards.length) return
+			cards[0].scrollIntoView({ behavior: 'smooth', block: 'center' })
+			for (const c of cards) {
+				c.classList.remove('flash')
+				void c.offsetWidth // restart the animation
+				c.classList.add('flash')
+			}
+		}
+
+		// ---- the notes list ------------------------------------------------------------------
+		let panelInView = false
+		function render() {
+			const list = $('rn-list')
+			list.replaceChildren()
+			for (const n of notes) {
+				const li = document.createElement('li')
+				li.className = 'rn-card'
+				li.dataset.id = n.id
+				if (n.quote) {
+					const q = document.createElement('blockquote')
+					q.className = 'rn-quote'
+					q.textContent = `“${n.quote}”`
+					li.append(q)
+				}
+				const p = document.createElement('p')
+				p.className = 'rn-note'
+				p.textContent = n.note
+				const del = document.createElement('button')
+				del.type = 'button'
+				del.className = 'rn-del'
+				del.textContent = '×'
+				del.setAttribute('aria-label', 'Delete this note')
+				del.addEventListener('click', () => {
+					notes = notes.filter((m) => m.id !== n.id)
+					persist()
+					render()
+					status('Note deleted.')
+				})
+				li.append(p, del)
+				list.append(li)
+			}
+			const k = notes.length
+			$('rn-count').textContent = k ? `${k} on this post` : ''
+			panel.hidden = k === 0 // the feedback card only grows a notes section once there are notes
+			$('rn-send').hidden = $('rn-foot').hidden = k === 0
+			$('rn-fab-label').textContent = `${k} note${k === 1 ? '' : 's'} · Share`
+			fab.hidden = k === 0 || panelInView
+			updateLinks()
+			placeMarkers()
+		}
+
+		// ---- composing a note ----------------------------------------------------------------
+		let pending = { quote: '', anchor: '' }, returnFocus = null
+
+		function selectionIn(root) {
+			const sel = window.getSelection()
+			if (!sel || sel.isCollapsed || !sel.rangeCount) return null
+			const range = sel.getRangeAt(0)
+			if (!root.contains(range.commonAncestorContainer)) return null
+			const text = norm(sel.toString())
+			if (text.length < 2) return null
+			return { range, text: text.slice(0, 600) }
+		}
+		const blockOfNode = (node) => {
+			const el = node.nodeType === 1 ? node : node.parentElement
+			return blocks().find((b) => b.contains(el)) || null
+		}
+
+		// open under `target` (the block, selected range or button it belongs to), as wide as the
+		// article; a bottom sheet on phones or when there is no target
+		let composerTarget = null
+		function openComposer(quote, anchor, target) {
+			returnFocus = document.activeElement
+			quoteEl.textContent = quote ? `“${quote}”` : ''
+			quoteEl.hidden = !quote
+			pending = { quote, anchor }
+			textEl.value = ''
+			addBtn.hidden = true
+			plusBtn.hidden = true
+			composer.hidden = false
+			const sheet = narrow.matches || !target
+			composerTarget = sheet ? null : target
+			composer.classList.toggle('sheet', sheet)
+			composer.style.top = ''
+			if (sheet) {
+				document.body.appendChild(composer)
+			} else {
+				// live inside the article and take 100% of its width, so the CSS keeps it exactly as
+				// wide as the prose at every screen size (and through resizes) without crossing the TOC
+				const host = content.closest('article') || content.parentElement
+				host.classList.add('rn-host')
+				host.appendChild(composer)
+				placeComposer()
+			}
+			textEl.focus({ preventScroll: true })
+			if (!sheet) revealComposer()
+		}
+
+		// just under its target; re-run when the text reflows so it never ends up over the text
+		function placeComposer() {
+			if (composer.hidden || !composerTarget) return
+			const host = composer.parentElement
+			composer.style.top = composerTarget.getBoundingClientRect().bottom - host.getBoundingClientRect().top + 10 + 'px'
+		}
+		window.addEventListener('resize', placeComposer)
+
+		// bring the whole composer on screen if it opened below the fold (or under the sticky
+		// header); scroll-margin in the CSS keeps it clear of the header and the window edge
+		function revealComposer() {
+			const r = composer.getBoundingClientRect()
+			const header = document.querySelector('.header')
+			const topLimit = header ? header.getBoundingClientRect().bottom : 0
+			if (r.top >= topLimit && r.bottom <= window.innerHeight) return
+			const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+			composer.scrollIntoView({ block: 'nearest', behavior: still ? 'auto' : 'smooth' })
+		}
+
+		function closeComposer() {
+			composer.hidden = true
+			if (returnFocus && document.contains(returnFocus)) returnFocus.focus({ preventScroll: true })
+		}
+
+		function saveNote() {
+			const note = textEl.value.trim()
+			if (!note) { textEl.focus(); return }
+			notes.push({
+				id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+				quote: pending.quote,
+				anchor: pending.anchor,
+				note,
+				at: new Date().toISOString(),
+			})
+			persist()
+			closeComposer()
+			window.getSelection().removeAllRanges()
+			render()
+			status('Note saved.')
+		}
+
+		$('rn-save').addEventListener('click', saveNote)
+		$('rn-cancel').addEventListener('click', closeComposer)
+		textEl.addEventListener('keydown', (e) => {
+			if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) { e.preventDefault(); saveNote() }
+		})
+		document.addEventListener('keydown', (e) => {
+			if (e.key === 'Escape' && !composer.hidden) closeComposer()
+		})
+		// clicking elsewhere closes an empty composer, but never throws away typed text
+		document.addEventListener('pointerdown', (e) => {
+			if (composer.hidden || composer.contains(e.target)) return
+			if (addBtn.contains(e.target) || plusBtn.contains(e.target)) return
+			if (!textEl.value.trim()) composer.hidden = true
+		})
+
+		const general = (e) => openComposer('', '', e.currentTarget)
+		$('rn-add-more').addEventListener('click', general)
+
+		// ---- mouse: the + in the right margin --------------------------------------------------
+		if (mouse) {
+			let current = null, frame = 0, lastX = 0, lastY = 0
+
+			function track() {
+				frame = 0
+				if (!composer.hidden) return
+				const col = content.getBoundingClientRect()
+				const overPlus = plusBtn.matches(':hover')
+				// only react while the pointer is over the article column or its right margin
+				if (!overPlus && (lastX < col.left - 24 || lastX > col.right + SIZE + 40 || lastY < col.top || lastY > col.bottom)) {
+					plusBtn.hidden = true
+					current = null
+					return
+				}
+				if (!overPlus) {
+					const hit = blocks().find((el) => {
+						const r = el.getBoundingClientRect()
+						return lastY >= r.top - 6 && lastY <= r.bottom + 6
+					})
+					if (!hit) { plusBtn.hidden = true; current = null; return }
+					current = hit
+					plusBtn.style.left = gutterX() + 'px'
+					// a block with notes already has a count square there: sit the + just below it
+					plusBtn.style.top = blockTop(hit) + (marked.has(hit) ? SIZE + 6 : 0) + 'px'
+				}
+				plusBtn.hidden = false
+				// faint while reading, solid once the pointer heads for the margin
+				plusBtn.classList.toggle('near', overPlus || lastX > col.right - 140)
+			}
+
+			document.addEventListener('mousemove', (e) => {
+				lastX = e.clientX
+				lastY = e.clientY
+				if (!frame) frame = requestAnimationFrame(track)
+			}, { passive: true })
+			document.addEventListener('scroll', () => { if (!plusBtn.hidden && !frame) frame = requestAnimationFrame(track) }, { passive: true })
+
+			plusBtn.addEventListener('pointerdown', (e) => e.preventDefault()) // keep any selection alive
+			plusBtn.addEventListener('click', () => {
+				if (!current) return
+				// selected text inside this block is quoted as-is, otherwise the start of the block
+				const s = selectionIn(current)
+				const quote = s ? s.text : blockLabel(current)
+				openComposer(quote, anchorOf(current), s ? s.range : current)
+			})
+
+			const reflow = () => { blockCache = null; placeMarkers(); placeComposer() }
+			window.addEventListener('resize', () => { plusBtn.hidden = true; reflow() })
+			// images, GIFs and math change the page height after load
+			if ('ResizeObserver' in window) new ResizeObserver(reflow).observe(content)
+		}
+
+		// ---- touch: select text, then "Add note" docked at the bottom --------------------------
+		if (!mouse) {
+			function updateAddButton() {
+				if (!composer.hidden) return
+				addBtn.hidden = !selectionIn(content)
+			}
+			const openFromSelection = (e) => {
+				e.preventDefault() // keep the selection alive while the button is pressed
+				const s = selectionIn(content)
+				if (!s) return
+				const block = blockOfNode(s.range.startContainer)
+				openComposer(s.text, block ? anchorOf(block) : '', null)
+			}
+			addBtn.classList.add('docked')
+			addBtn.addEventListener('pointerdown', openFromSelection)
+			addBtn.addEventListener('click', (e) => { if (composer.hidden) openFromSelection(e) })
+			let selTimer
+			document.addEventListener('selectionchange', () => {
+				clearTimeout(selTimer)
+				selTimer = setTimeout(updateAddButton, 150)
+			})
+		}
+
+		// ---- sending -------------------------------------------------------------------------
+		$('rn-email').addEventListener('click', async (e) => {
+			// some email apps cut off very long mailto: links, so long notes are copied as a backup
+			if (e.currentTarget.href.length > 1900 && await copy()) {
+				status('Your notes are long, so they were also copied. Paste them in if the email looks cut off.')
+			}
+		})
+		$('rn-copy').addEventListener('click', async () => {
+			const label = $('rn-copy-label')
+			if (await copy()) {
+				label.textContent = 'Copied'
+				status('Copied. Paste them anywhere you can reach me.')
+			} else {
+				status('Copying was blocked by the browser. Select the notes above and copy them instead.')
+			}
+			setTimeout(() => { label.textContent = 'Copy' }, 2000)
+		})
+		$('rn-clear').addEventListener('click', () => {
+			if (!confirm(`Delete all ${notes.length} notes on this post?`)) return
+			notes = []
+			persist()
+			render()
+			status('All notes deleted.')
+		})
+
+		// ---- the floating "N notes · Share" pill -----------------------------------------------
+		fab.addEventListener('click', () => {
+			panel.scrollIntoView({ behavior: 'smooth', block: 'center' })
+		})
+		if ('IntersectionObserver' in window) {
+			new IntersectionObserver(([entry]) => {
+				panelInView = entry.isIntersecting
+				fab.hidden = notes.length === 0 || panelInView
+			}).observe(panel)
+		}
+
+		render()
+		window.addEventListener('load', () => { blockCache = null; placeMarkers() })
+		// math renders lazily (see post.html) and changes the text of the paragraphs it is in
+		document.addEventListener('katex:rendered', () => { blockCache = null; placeMarkers(); placeComposer() })
+	})()</script><script>const copyBtn = document.getElementById('copy-link')
+	const copyLabel = document.getElementById('copy-link-label')
+	copyBtn.addEventListener('click', async () => {
+		try {
+			await navigator.clipboard.writeText(copyBtn.dataset.url)
+			copyLabel.textContent = 'Copied'
+		} catch {
+			copyLabel.textContent = 'Press Ctrl+C'
+		}
+		setTimeout(() => { copyLabel.textContent = 'Copy link' }, 2000)
+	})</script>

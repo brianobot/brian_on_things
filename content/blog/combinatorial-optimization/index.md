@@ -2,7 +2,7 @@
 title = "Combinatorial Optimization"
 date = 2026-12-05
 description = "Combinatorial optimization explained: P vs NP in plain language, plus minimum spanning trees, Dijkstra's shortest path, interval scheduling, knapsack and set cover."
-draft = true
+draft = false
 
 [extra]
 seo_title = "Combinatorial Optimization"
@@ -13,6 +13,8 @@ math = true
 
 ## Motivation
 I have in the past come across different variants of problems that required some path finding or optimization algorithm, and I did study this in my undergraduate years, but I have since not directly applied or mastered the process and science behind it. While attempting the problems in [Advent of Code Day 4](https://adventofcode.com/2026/day/4), I came across a [Reddit post](https://www.reddit.com/r/adventofcode/comments/1yctj2l/2026_day_4_part_1_rust_can_you_give_me_an_input/) that spoke about using a greedy algorithm to find a solution, and my attention was captured. I have seen this term quite recently and I didn't bother to investigate, but clearly it was crucial to a lot of domains that involved optimization of options from a large set of pieces.
+
+> This post is nowhere near exhaustive; it's still a work in progress, and the only reason it's open is to get public opinion and questions from people that can contribute to making the resource more useful to learners of all backgrounds. If you try using the other sources online like [Wikipedia](https://en.wikipedia.org/wiki/Combinatorial_optimizationw), you might be discouraged by the level of prerequisite knowledge needed to start understanding the topic.
 
 ## What is it?
 Combinatorial Optimization is the study of choosing the best option from a huge but finite collection of discrete possibilities.
@@ -302,12 +304,36 @@ When you suspect greedy might work, run through this routine. Look for a natural
 ### Why greedy works: Matroids and Submodularity
 it is not satisfying to simply find a greedy rule that makes an optimization problems and not understand the reason behind it, and why does it work for some problems and not others. The single idea behind this is called matroid. 
 
-A Matroid is an abstract structure and when your problem fits it, greedy is guaranteed optimal for every possible set of weights.
+<span id="independence-system"></span>
+A Matroid is an abstract (mathematical) structure and when your problem fits it, greedy is guaranteed optimal for every possible set of weights.
 
-Many optimization problems have this shape: there is a ground set of elements, each with a weight, and some subsets are allowed, called independent while others are not. If a set is allowed then every subset of that set is allowed too (hereditary). A family with this property is called an independence system. Greedy for such system is
+Many optimization problems have this shape: there is a ground set of elements, each with a weight, and some subsets are allowed, called independent while others are not. If a set is allowed then every subset of that set is allowed too (hereditary). A family with this property is called an `independent system`. A collection of sets that satisfies the hereditary property. It is also important to note, that not all independent systems make greedy algorithms work. if a greedy algorithm commits to a local decision that makes it misses an optimal solution down the line, this issue can be understood with matroids.
+
+Greedy for such system is
 
 - sort elements from the heaviest to the lightest
 - add each element if the set stays independent
 
+A matroid is an [independence system](#independence-system) that satisfies an additional property called the exchange property. The exchange property states that if they are 2 independent systems, A and B and say B is larger than A, there is at least one element in B that can be added to A without making A invalid.
+
+Mathematically 
+
+$$ |A| < |B| $$
+
+implies that the exist some element 
+
+$$ x \in B \setminus A \$$
+
+such that 
+
+$$ A \cup \left\\{x\right\\} $$
+
+is independent.
+
+The set A is never completely stuck while set B has a larger independent set.
+
+This means if a smaller independent set is unable to accept elements from a larger independent set, the independence system is not a matroid. This also means that in a matroid, every maximal independent set has the same number of elements. Therefore if you can get stuck with a smaller independent set while a larger one exists, that algorithm is not a matroid.
+
+> Satisfying that exchange rule does not always make an independent system a matroid, but it's a stronger promise and all matroids satisfy these rules.
 
 
