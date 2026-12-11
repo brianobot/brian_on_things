@@ -556,6 +556,27 @@ main { width: 100%; flex: 1 0 auto; }
 .prose .pill-link { text-decoration: none; color: hsl(var(--muted-foreground)); }
 .prose .pill-link:hover { color: hsl(var(--muted-foreground)); }
 
+/* ---------------------------------------------------------------------------
+   Blue links in long-form text: posts (post.html) plus About and Hire (page.html),
+   via the .prose-links class on their #content. The nav, cards, tags, buttons and
+   the other pages keep their neutral look.
+   Contrast on the page background: 5.6:1 light, 9.3:1 dark.
+   --------------------------------------------------------------------------- */
+.prose-links { --link: 212 80% 42%; }
+html.dark .prose-links { --link: 210 95% 72%; }
+
+.prose-links a:not(.pill-link) {
+	color: hsl(var(--link));
+	text-decoration-color: hsl(var(--link) / 0.4);
+	transition: color 0.2s, text-decoration-color 0.2s;
+}
+
+.prose-links a:not(.pill-link):hover,
+.prose-links a:not(.pill-link):focus-visible {
+	color: hsl(var(--link));
+	text-decoration-color: hsl(var(--link));
+}
+
 /* Images never exceed the article column; height follows to keep the aspect ratio */
 .prose img {
 	display: block;
