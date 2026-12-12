@@ -1,0 +1,20 @@
+{#- Interactive 3D model (glTF / .glb) rendered by self-hosted <model-viewer> (static/model-viewer/).
+    A Tera component (Zola 0.23 removed shortcodes), callable from any post's Markdown:
+
+    {{ <model src="chair.glb" alt="A wooden chair" poster="chair.webp" caption="Drag to rotate" /> }}
+
+    src      path to the .glb, relative to the post (colocated next to index.md) or from the site root
+    alt      required: describes the model for screen readers and the poster image
+    poster   still image shown at first paint, and as the fallback without JavaScript or WebGL
+    caption  optional <figcaption>
+    ratio    CSS aspect-ratio of the viewer, default "4 / 3"
+    rotate   rotate={true} spins it slowly until the reader touches it
+    orbit    optional starting camera-orbit, e.g. "45deg 75deg 2m"
+
+    The poster is a plain <img> child: before the model-viewer script arrives (fetched only when
+    the viewer nears the screen, see post.html) the browser shows it like any image; once the
+    element upgrades it slots in as model-viewer's own poster until the model has loaded.
+    Everything stays on one line so Markdown never wraps pieces of it in <p>. -#}
+{% component model(src, alt, poster="", caption="", ratio="4 / 3", rotate=false, orbit="") %}
+<figure class="model-figure"><model-viewer class="model-viewer" src="{{ src }}" alt="{{ alt }}" camera-controls touch-action="pan-y" loading="lazy" reveal="auto" shadow-intensity="1" interaction-prompt="auto"{% if rotate %} auto-rotate{% endif %}{% if orbit %} camera-orbit="{{ orbit }}"{% endif %} style="aspect-ratio: {{ ratio }}">{% if poster %}<img slot="poster" class="model-poster" src="{{ poster }}" alt="{{ alt }}">{% endif %}</model-viewer>{% if caption %}<figcaption>{{ caption }}</figcaption>{% endif %}</figure>
+{% endcomponent model %}
