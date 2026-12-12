@@ -169,6 +169,43 @@
 
 .post-feedback .socials svg { width: 1.125rem; height: 1.125rem; }
 
+/* --- 3D models (templates/shortcodes/model.html) ------------------------------
+   The viewer reserves its box from aspect-ratio before anything loads, so the
+   page never jumps. Until the module arrives, <model-viewer> is an unknown inline
+   element and its poster <img> child is shown like a normal image. height: auto
+   overrides model-viewer's built-in 150px so the aspect-ratio can apply. */
+.model-figure { margin: 1.5rem 0; }
+
+.model-viewer {
+	display: block;
+	position: relative;
+	width: 100%;
+	height: auto;
+	overflow: hidden;
+	border: 1px solid hsl(var(--border));
+	border-radius: var(--radius-xl);
+	background: hsl(var(--muted-foreground) / 0.06);
+	--poster-color: transparent;
+}
+
+.model-viewer .model-poster {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	margin: 0;
+	object-fit: contain;
+	border: 0;
+	border-radius: 0;
+}
+
+.model-figure figcaption {
+	margin-top: 0.5rem;
+	font-size: 0.875rem;
+	text-align: center;
+	color: hsl(var(--muted-foreground));
+}
+
 /* --- reader notes (inside the feedback card) ---------------------------------
    Markup: _reader_notes.html, behaviour: _reader_notes_script.html. The add button,
    composer and floating pill are moved to <body> by the script. */

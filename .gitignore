@@ -21,6 +21,8 @@
 !*.js
 !*.xml
 !*.woff2
+!*.glb
+!static/model-viewer/LICENSE
 # story videos only; keep other .mp4s out of the repo
 !static/stories/*.mp4
 

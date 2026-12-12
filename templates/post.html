@@ -71,6 +71,32 @@
 		.katex-display { overflow-x: auto; overflow-y: hidden; padding: 0.25em 0; }
 	</style>
 {% endif %}
+{#- 3D models: the `model` shortcode emits <model-viewer>, so posts need no front-matter flag. The
+    ~1 MB module (self-hosted, static/model-viewer/, v4.4.0, three.js bundled) is fetched only
+    when a viewer comes within ~800px of the screen; until then the poster <img> inside it shows.
+    Models compressed with Draco or KTX2 make it fetch decoders from gstatic.com; plain .glb doesn't. -#}
+{% if "<model-viewer" in page.content %}
+	<script>
+		document.addEventListener('DOMContentLoaded', function () {
+			var viewers = document.querySelectorAll('model-viewer')
+			if (!viewers.length) return
+			var started = false
+			function load() {
+				if (started) return
+				started = true
+				var s = document.createElement('script')
+				s.type = 'module'
+				s.src = '{{ get_url(path="model-viewer/model-viewer.min.js", trailing_slash=false) }}'
+				document.head.appendChild(s)
+			}
+			if (!('IntersectionObserver' in window)) return load()
+			var io = new IntersectionObserver(function (entries) {
+				if (entries.some(function (e) { return e.isIntersecting })) { io.disconnect(); load() }
+			}, { rootMargin: '800px 0px' })
+			viewers.forEach(function (v) { io.observe(v) })
+		})
+	</script>
+{% endif %}
 {% endblock head %}
 
 {% block main %}
