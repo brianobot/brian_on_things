@@ -142,6 +142,7 @@ Nov 2022 – Sep 2023 · Windsor, Canada · Remote
 
 ## Posts: Python
 
+- [Partition vs Split for Python Strings](https://brianobot.tech/blog/partition-vs-split/) (2026-12-13): Comparison of partition and split in python strings
 - [Stop Writing Manual Validation: Master Pydantic](https://brianobot.tech/blog/stop-writing-manual-validation-master-pydantic/) (2026-02-02): Replace manual validation in Python with Pydantic: models, type annotations, data coercion, custom validators, serialization and using Pydantic with FastAPI.
 - [Mastering Python Performance: The Small Tweaks That Make Big Speed](https://brianobot.tech/blog/mastering-python-performance-small-tweaks-big-speed/) (2026-01-30): Practical ways to speed up Python: sets for lookups, built-ins, lru_cache and concurrency, plus how memory management, the GIL and Big O affect performance.
 - [How to Implement Autocomplete Functionality for Your CLI Program in Python](https://brianobot.tech/blog/autocomplete-for-your-cli-program-in-python/) (2025-11-17): Add tab autocompletion to a Python CLI with the built-in readline module: build a vocabulary-based completer, bind the Tab key and use it in a command loop.
