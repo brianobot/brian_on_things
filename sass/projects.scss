@@ -143,6 +143,9 @@
 .prose .contrib-prs a.contrib-more { color: hsl(var(--muted-foreground)); }
 .prose .contrib-prs a.contrib-more:hover { color: hsl(var(--primary)); }
 
+.contrib-by { color: hsl(var(--muted-foreground)); white-space: nowrap; }
+.prose .contrib-by a { color: inherit; }
+
 .contrib-num { font-variant-numeric: tabular-nums; color: hsl(var(--muted-foreground)); }
 
 .contrib-prs time {
