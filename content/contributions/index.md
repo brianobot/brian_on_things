@@ -1,8 +1,8 @@
 +++
 title = "Contributions"
-description = "Merged pull requests by Brian Obot to other people's projects: a Rust UI component registry, a typed Rust SDK for Polymarket, Bevy games, and more."
+description = "Merged pull requests by Brian Obot to other people's projects (a Rust UI component registry, a typed Rust SDK for Polymarket, Bevy games and more), and the people who have contributed to his."
 template = "contributions.html"
-updated = 2026-12-01
+updated = 2026-12-13
 
 [extra]
 toc = true
@@ -11,6 +11,7 @@ github_user = "brianobot"
 # Each [[extra.groups]] becomes a heading (and a table-of-contents entry).
 # Each project lists the PRs worth naming; `more` adds a "+N more" link to
 # every PR of yours on that repo, for routine ones like dev → main merges.
+# A PR someone else wrote takes `by = "<github login>"`, shown as "by @login".
 
 # ---- Open source --------------------------------------------------------
 [[extra.groups]]
@@ -110,5 +111,28 @@ description = "A to-do CRUD app."
 language = "JavaScript"
 prs = [
   { number = 1, title = "Add ToDo component", date = 2022-11-22 },
+]
+
+# ---- Contributors to my projects ----------------------------------------
+[[extra.groups]]
+id = "contributors"
+category = "Contributors to my projects"
+blurb = "Pull requests other engineers have had merged into my repositories."
+
+[[extra.groups.projects]]
+repo = "brianobot/brid_enyata_hackathon_project"
+description = "InterVerify, a business verification platform built as a team for the Enyata Hackathon 2026, using Interswitch's identity and payment APIs."
+language = "JavaScript"
+prs = [
+  { number = 18, title = "README update", date = 2026-03-26, by = "Angelle-ace" },
+  { number = 1, title = "Login, signup and landing pages", date = 2026-03-24, by = "ID-Inyang" },
+]
+
+[[extra.groups.projects]]
+repo = "brianobot/fastapi-project-gen8"
+description = "A command-line tool that generates clean, production-ready FastAPI project scaffolds."
+language = "Python"
+prs = [
+  { number = 4, title = "Set the generated app's title, summary and version from user input", date = 2025-12-11, by = "Caldwell10" },
 ]
 +++
