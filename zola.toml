@@ -185,13 +185,12 @@ x_recipient_id = ""
 # link_text = "Read the post"
 
 [[extra.stories]]
-image = "stories/top-songs-2026.webp"
-title = "My 2026 on repeat."
-caption = "The songs I played most this year, according to Spotify Wrapped."
-alt = "Spotify Wrapped cover reading Your Top Songs 2026 over a dark, iridescent background"
-date = "2026-12-03"
-link = "https://open.spotify.com/playlist/37i9dQZEVXgx5SHhU7lvCY"
-link_text = "Listen on Spotify"
+image = "stories/nuclear-cooling-tower-steam.mp4"
+title = "The fear that keeps coal burning."
+alt = "Steam rising from a nuclear cooling tower into a clear blue sky above gum trees, captioned: Nuclear power has prevented roughly 1.8 million air-pollution deaths, yet fear of nuclear helps keep fossil fuels alive"
+date = "2026-12-15"
+link = "https://www.instagram.com/reel/DeNAHHDxVZG/"
+link_text = "Watch on Instagram"
 
 [[extra.stories]]
 image = "stories/github-wrapped-2026.webp"
