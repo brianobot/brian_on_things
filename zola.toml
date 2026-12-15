@@ -62,7 +62,7 @@ og_image = "og-default.jpg"
 # ---- Homepage identity -------------------------------------------------
 # These drive the homepage identity block.
 author = "Brian Obot"
-tagline = "Electrical & Electronic Engineer | Software Engineer | Product Engineer"
+tagline = "Electrical & Electronic Engineer | Software Engineer | Product Engineer | Nuclear Enthusiast"
 # Single role for search engines (structured data Person.jobTitle). Falls back to
 # the tagline above if removed. Keep it to one title, not a list.
 job_title = "Software Engineer"
@@ -70,12 +70,12 @@ job_title = "Software Engineer"
 # this is where the roles you want to be found for belong.
 headline = "Software Engineer · Python & Rust Developer"
 # Roles for structured data (Person.hasOccupation)
-occupations = ["Software Engineer", "Python Developer", "Rust Developer"]
+occupations = ["Software Engineer", "Python Developer", "Rust Developer", "Product Engineer"]
 
 bio = """
 I build tools for the web and write about what I learn along the way - mostly Maths, Physics,
 backend and low level software engineering stuffs. I am becoming quite fond of bytes and the internals of softwares.
-I plan to also occasionally write on movies, books, arts and random stuff.
+I also occasionally write on movies, books, arts and random stuff.
 """
 # Topics you write about / know: becomes Person.knowsAbout in the home page's
 # structured data, which helps Google tie you and this site to these subjects.
