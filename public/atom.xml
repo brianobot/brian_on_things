@@ -5,8 +5,115 @@
     <link rel="self" type="application/atom+xml" href="https://brianobot.tech/atom.xml"/>
     <link rel="alternate" type="text/html" href="https://brianobot.tech"/>
     <generator uri="https://www.getzola.org/">Zola</generator>
-    <updated>2026-12-13T00:00:00+00:00</updated>
+    <updated>2026-12-15T00:00:00+00:00</updated>
     <id>https://brianobot.tech/atom.xml</id>
+    <entry xml:lang="en">
+        <title>Advent of Code Day Six - 2026</title>
+        <published>2026-12-15T00:00:00+00:00</published>
+        <updated>2026-12-15T00:00:00+00:00</updated>
+        
+        <author>
+          <name>Brian Obot</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://brianobot.tech/blog/advent-of-code-2026-day-six/"/>
+        <id>https://brianobot.tech/blog/advent-of-code-2026-day-six/</id>
+        
+        <content type="html" xml:base="https://brianobot.tech/blog/advent-of-code-2026-day-six/">&lt;h2 id=&quot;introduction&quot;&gt;Introduction&lt;/h2&gt;
+&lt;p&gt;This post is part of my &lt;a href=&quot;https://brianobot.tech/blog/advent-of-code-2026/&quot;&gt;Advent of Code 2026 series&lt;/a&gt;. Before committing to this article, I hope you, the reader, have solved or attempted the &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://adventofcode.com/2026/day/6&quot;&gt;puzzle&lt;/a&gt; and are using this article as additional learning material to see how I went about solving mine. Whatever the case, happy reading 🎉.&lt;/p&gt;
+&lt;p&gt;If you&#39;re following this series closely, you&#39;ve probably noticed that I took some days off from the daily posts after &lt;a href=&quot;https://brianobot.tech/blog/advent-of-code-2026-day-five/&quot;&gt;day 5&lt;/a&gt;. That was somewhat intentional, or a necessary evil if you must. I spent a couple of days and nights researching and studying combinatorial optimization, which I have written about &lt;a href=&quot;https://brianobot.tech/blog/combinatorial-optimization/&quot;&gt;here&lt;/a&gt;.&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;The post on combinatorial optimization is nowhere near exhaustive; it&#39;s still a work in progress, and the only reason it&#39;s public is to get opinions and questions from people who can contribute to making the resource more useful to learners of all backgrounds. If you try other sources online like &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://en.wikipedia.org/wiki/Combinatorial_optimization&quot;&gt;Wikipedia&lt;/a&gt;, you might be discouraged by the level of prerequisite knowledge needed to start understanding the topic.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h2 id=&quot;the-puzzle-in-plain-words&quot;&gt;The puzzle: In plain words&lt;/h2&gt;
+&lt;h3 id=&quot;part-1-find-the-bulb-in-the-middle&quot;&gt;Part 1: Find the bulb in the middle&lt;/h3&gt;
+&lt;p&gt;You&#39;re given a map that represents the connections of light bulbs with wires that form a grid with the light bulbs being at the intersections of the grid and the wires connecting them.&lt;/p&gt;
+&lt;p&gt;At the moment the connections of bulbs and wires are tangled up, and the aim of part 1 is to untangle it to form the clean grid structure shown below and then find the ID of the bulb at the center of the grid.&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;https://brianobot.tech/blog/advent-of-code-2026-day-six/light-bulb-tangle.webp&quot; alt=&quot;Nine glowing light bulbs labelled 1 to 9, scattered at random and joined by 12 copper wires as the example instruction manual describes, with several wires crossing each other&quot; /&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;https://brianobot.tech/blog/advent-of-code-2026-day-six/light-bulb-grid.webp&quot; alt=&quot;The same nine bulbs untangled into a 3 by 3 grid. Top row: 7, 8, 3. Middle row: 5, 6, 1. Bottom row: 2, 9, 4. Each wire links a bulb only to its neighbour above, below, left or right, and bulb 6 is in the middle&quot; /&gt;&lt;/p&gt;
+&lt;p&gt;In order to move from the tangled version of the connections to the grid version, the puzzle provides you with an instruction manual on how to connect the bulbs to each other to get the grid version. Each bulb has a unique ID identifying it and the instruction shows the connection between each bulb and its neighbours.&lt;/p&gt;
+&lt;p&gt;For example, suppose you&#39;re given the following instruction manual:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-l-code z-d-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;7-8&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;6-9,8&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;1-4,6&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;5-7,6,2&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;9-2,4&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;3-1&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;8-3&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Each line contains the ID of a bulb, a dash, and then a comma-separated list of other bulbs that the first bulb is connected to. So the line &lt;code&gt;7-8&lt;/code&gt; means bulb &lt;code&gt;7&lt;/code&gt; is connected to bulb &lt;code&gt;8&lt;/code&gt;, while the line &lt;code&gt;5-7,6,2&lt;/code&gt; means bulb &lt;code&gt;5&lt;/code&gt; is connected to bulb &lt;code&gt;7&lt;/code&gt;, bulb &lt;code&gt;6&lt;/code&gt; and bulb &lt;code&gt;2&lt;/code&gt;, but this says nothing about whether the bulbs &lt;code&gt;7&lt;/code&gt;, &lt;code&gt;6&lt;/code&gt; or &lt;code&gt;2&lt;/code&gt; are connected to each other. The puzzle also highlighted that the connections are not directional; &lt;code&gt;1-2&lt;/code&gt; means the same thing as &lt;code&gt;2-1&lt;/code&gt;.&lt;/p&gt;
+&lt;h3 id=&quot;part-2-coming-soon&quot;&gt;Part 2: Coming soon&lt;/h3&gt;
+&lt;blockquote&gt;
+&lt;p&gt;Still solving this&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h2 id=&quot;solution&quot;&gt;Solution:&lt;/h2&gt;
+&lt;blockquote&gt;
+&lt;p&gt;Most concepts below are explained from the POV of the Python programming language.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h3 id=&quot;step-1-read-input-from-a-file&quot;&gt;Step 1: Read input from a file&lt;/h3&gt;
+&lt;p&gt;I&#39;ll reuse the same example provided in the puzzle explanation as the input for the puzzle program:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-l-code z-d-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;7-8&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;6-9,8&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;1-4,6&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;5-7,6,2&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;9-2,4&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;3-1&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;8-3&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h3 id=&quot;step-2-part-1-parse-the-input-into-a-structure-that-represents-a-grid&quot;&gt;Step 2 (Part 1): Parse the input into a structure that represents a grid&lt;/h3&gt;
+&lt;p&gt;I know I just said it very directly and it feels like I am some genius, I can be sometimes, but after I read the puzzle prose and requirements, my first intuition was, well, I didn&#39;t have a first intuition. I did some Wikipedia reading to understand the best way to represent grids; I knew about &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://en.wikipedia.org/wiki/Adjacency_list&quot;&gt;adjacency lists&lt;/a&gt; and &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://en.wikipedia.org/wiki/Adjacency_matrix&quot;&gt;adjacency matrices&lt;/a&gt; way back, so most of the reading was a refresher.&lt;/p&gt;
+&lt;p&gt;I won&#39;t go over the details of those topics, so I highly recommend that you, the reader, read those for yourself too. Nevertheless, the important detail to take away from them is that those structures offer an intuitive way to represent a graph. In the case of the adjacency list (which is the better fit for our puzzle input), it stores nodes as keys in a hash table/dictionary and each key&#39;s value is a list of adjacent &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://en.wikipedia.org/wiki/Graph_(discrete_mathematics)&quot;&gt;nodes&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;There are a few benefits of using the adjacency list over the matrix, the key one being that it doesn&#39;t take up as much space to store the nodes in a graph.&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;In the puzzle, the nodes are the bulbs and the edges are the wires that connect the bulbs.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;In order to parse the puzzle input into an adjacency list, I took the following steps:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Looped over each line in the puzzle&#39;s input
+&lt;ul&gt;
+&lt;li&gt;line 0 -&amp;gt; &lt;code&gt;7-8&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;line 1 -&amp;gt; &lt;code&gt;6-9,8&lt;/code&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;For each line, I partitioned the resulting string by the &lt;code&gt;-&lt;/code&gt; character and stored the first part and the rest in two variables. Read &lt;a href=&quot;https://brianobot.tech/blog/partition-vs-split/&quot;&gt;here&lt;/a&gt; to understand the difference between partitioning and splitting in Python.
+&lt;ul&gt;
+&lt;li&gt;line 0 -&amp;gt; &lt;code&gt;7&lt;/code&gt; for the first variable, &lt;code&gt;8&lt;/code&gt; for the rest variable&lt;/li&gt;
+&lt;li&gt;line 1 -&amp;gt; &lt;code&gt;6&lt;/code&gt; for the first variable, &lt;code&gt;9,8&lt;/code&gt; for the rest variable&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;I then split the rest variable by the comma character, which in the simplest case was a single ID without a comma
+&lt;ul&gt;
+&lt;li&gt;line 0&#39;s second variable -&amp;gt; &lt;code&gt;8&lt;/code&gt;.split(&#39;,&#39;) -&amp;gt; &lt;code&gt;[&#39;8&#39;]&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;line 1&#39;s second variable -&amp;gt; &lt;code&gt;9,8&lt;/code&gt;.split(&#39;,&#39;) -&amp;gt; &lt;code&gt;[&#39;9&#39;, &#39;8&#39;]&lt;/code&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;Looped over each first variable and then over the second variable
+&lt;ul&gt;
+&lt;li&gt;I added a node to a hash table and added each second variable as an element of a list to the node&#39;s value&lt;/li&gt;
+&lt;li&gt;I also added the reverse relationship, adding the second variable as a node to the hash table and adding the node as an element to the list of that second node too.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;blockquote&gt;
+&lt;p&gt;It is important to emphasize the step of adding both relationships to the hash table above, &lt;code&gt;1-2&lt;/code&gt; and &lt;code&gt;2-1&lt;/code&gt;. It is a common mistake to only add one, especially since the puzzle noted that the wires are not directional.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h3 id=&quot;step-3-exploring-the-math-nature-of-square-graphs&quot;&gt;Step 3: Exploring the math nature of square graphs.&lt;/h3&gt;
+&lt;p&gt;A Square graph is a square, and that means it has 4 sides of equal length that are at 90° angles to each other. In order to solve the problem, some interesting properties of a &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://en.wikipedia.org/wiki/Lattice_graph#Square_grid_graph&quot;&gt;square grid graph&lt;/a&gt; are used:&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;https://brianobot.tech/blog/advent-of-code-2026-day-six/grid-node-degrees.webp&quot; alt=&quot;Three copies of a 3 by 3 grid graph side by side. Left: the 4 corner nodes are highlighted, each with 2 wires, so degree 2. Middle: the 4 side nodes are highlighted, each with 3 wires, so degree 3. Right: the centre node is highlighted with 4 wires, so degree 4. Together that is 24 wire ends, or 12 wires&quot; /&gt;&lt;/p&gt;
+&lt;p&gt;Every bulb/node in our graph has some connection to some other bulbs. The bulbs at the outermost corners of the square graph can only have 2 connections. The number of connections a bulb has is formally referred to as the degree of that node.&lt;/p&gt;
+&lt;p&gt;The bulbs on the edges that are not on the corners have 3 connections, as shown in the image above, and finally any bulb not lying along any borders has 4 connections. In order to find the middle bulb, you have to peel away the border bulbs and repeat that until you have only one bulb remaining and that bulb, my friend, would be the middle bulb for the connections that were provided by the instruction manual.&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;https://brianobot.tech/blog/advent-of-code-2026-day-six/peeling-grid-borders.gif&quot; alt=&quot;Animation of a 5 by 5 grid of bulbs, each labelled with its degree. In round 1 the 16 border bulbs, which have fewer than 4 wires, are highlighted and fade away, leaving a 3 by 3 grid whose degrees drop to 2, 3 and 4. In round 2 its 8 border bulbs fade away too, leaving only the middle bulb&quot; /&gt;&lt;/p&gt;
+&lt;p&gt;In order to decide which nodes to peel off at each stage of the iteration, you simply peel away all nodes with a degree of 2 or 3, which would represent the nodes that are along the borders of the square grid, and after removing them, it&#39;s important to recalculate all the degrees for the remaining nodes.&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;This process does not work if the grid does not have an odd number of bulbs per side, which would mean it does not have a single node at its center, but for the case of the puzzle input, this was in fact not a problem.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h3 id=&quot;step-4-part-2-coming-soon&quot;&gt;Step 4 (Part 2): Coming soon.&lt;/h3&gt;
+&lt;blockquote&gt;
+&lt;p&gt;Still solving this&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h2 id=&quot;conclusion&quot;&gt;Conclusion&lt;/h2&gt;
+&lt;p&gt;Day six was rewarding: I revisited concepts like graph theory, adjacency matrices and adjacency lists. I am still working on the solution for part 2. If you want to see the actual code, you can find &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://github.com/brianobot/advent-of-code-solutions/tree/master/_2026&quot;&gt;my solution on GitHub&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;Merry Christmas again 🎉✨&lt;/p&gt;
+</content>
+        
+    </entry>
     <entry xml:lang="en">
         <title>Partition vs Split for Python Strings</title>
         <published>2026-12-13T00:00:00+00:00</published>
