@@ -155,6 +155,10 @@
 			<img class="story-head-avatar" src="{{ get_url(path=config.extra.avatar) }}" alt="" width="32" height="32">
 			<span class="story-head-name">{{ author }}</span>
 			<time class="story-head-time"></time>
+			<button class="story-btn story-share" type="button" aria-label="Share this story">
+				<svg class="i-share" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.6a1 1 0 0 1 .7.3l4 4a1 1 0 0 1-1.4 1.4L13 6v9a1 1 0 1 1-2 0V6L8.7 8.3a1 1 0 0 1-1.4-1.4l4-4a1 1 0 0 1 .7-.3M5 11a1 1 0 0 1 1 1v6.5c0 .3.2.5.5.5h11c.3 0 .5-.2.5-.5V12a1 1 0 1 1 2 0v6.5a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 18.5V12a1 1 0 0 1 1-1"/></svg>
+				<svg class="i-check" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M19.7 6.3a1 1 0 0 1 0 1.4l-10 10a1 1 0 0 1-1.4 0l-5-5a1 1 0 1 1 1.4-1.4L9 15.6l9.3-9.3a1 1 0 0 1 1.4 0"/></svg>
+			</button>
 			<button class="story-btn story-pause" type="button" aria-label="Pause">
 				<svg class="i-pause" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h3v14H7zm7 0h3v14h-3z"/></svg>
 				<svg class="i-play" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5"/></svg>
@@ -178,6 +182,7 @@
 
 <script type="application/json" id="storyData">[
 {% for s in config.extra.stories %}	{
+		"id": {{ s.id | default(value=s.image | split(pat="/") | last | split(pat=".") | first) | json_encode | safe }},
 		"src": {{ get_url(path=s.image) | json_encode | safe }},
 		"title": {{ s.title | default(value="") | json_encode | safe }},
 		"caption": {{ s.caption | default(value="") | json_encode | safe }},
@@ -204,7 +209,7 @@
 		const bars = $('.story-bars'), media = $('.story-media'), bg = $('.story-bg')
 		const stage = $('.story-stage'), timeEl = $('.story-head-time')
 		const titleEl = $('.story-title'), captionEl = $('.story-caption'), linkEl = $('.story-link')
-		const pauseBtn = $('.story-pause')
+		const pauseBtn = $('.story-pause'), shareBtn = $('.story-share')
 
 		const IMAGE_MS = 6000
 		const isVideo = (src) => /\.(mp4|webm|mov|m4v)(\?|$)/i.test(src)
@@ -257,9 +262,23 @@
 			if (video) p ? video.pause() : video.play().catch(() => {})
 		}
 
+		// Each story has its own address, /stories/?story=<id>, kept in the URL bar
+		// while it is on screen so it can be shared or bookmarked. That page carries
+		// the "Stories" link-preview tags and sends visitors back here (/?story=<id>).
+		const STORIES_PATH = {{ (get_url(path="stories") ~ "/") | json_encode | safe }}
+		const storyUrl = (s) => {
+			const u = new URL(s ? STORIES_PATH : location.href, location.href)
+			u.hash = ''
+			if (s) u.search = '?story=' + encodeURIComponent(s.id)
+			else u.searchParams.delete('story')
+			return u.href
+		}
+		const setUrl = (s) => { try { history.replaceState(history.state, '', storyUrl(s)) } catch (e) {} }
+
 		const show = (i) => {
 			index = i
 			const s = stories[i]
+			setUrl(s)
 			barEls.forEach((b, n) => {
 				b.classList.toggle('done', n < i)
 				b.classList.remove('active')
@@ -368,15 +387,41 @@
 		const next = () => { index < stories.length - 1 ? show(index + 1) : dlg.close() }
 		const prev = () => { show(Math.max(0, index - 1)) }
 
-		ring.addEventListener('click', () => {
+		const open = (i) => {
 			setPaused(false)
 			dlg.showModal()
 			dlg.focus() // keep the focus ring off the first button; arrows/space/Esc still work
-			show(0)
+			show(i)
+		}
+		ring.addEventListener('click', () => open(0))
+
+		// Share sheet on phones; elsewhere copy the link and flash a tick
+		let copiedTimer = 0
+		shareBtn.addEventListener('click', async () => {
+			const s = stories[index]
+			const url = storyUrl(s)
+			const wasPaused = paused
+			setPaused(true)
+			try {
+				if (navigator.share) {
+					await navigator.share({ title: s.title || s.caption || document.title, url })
+				} else {
+					await navigator.clipboard.writeText(url)
+					dlg.classList.add('copied')
+					shareBtn.setAttribute('aria-label', 'Link copied')
+					clearTimeout(copiedTimer)
+					copiedTimer = setTimeout(() => {
+						dlg.classList.remove('copied')
+						shareBtn.setAttribute('aria-label', 'Share this story')
+					}, 1800)
+				}
+			} catch (e) { /* share sheet dismissed */ }
+			if (dlg.open) setPaused(wasPaused)
 		})
 
 		dlg.addEventListener('close', () => {
 			loadToken++
+			setUrl(null)
 			setLoading(false)
 			if (video) { video.pause(); video = null }
 			media.textContent = ''
@@ -431,6 +476,14 @@
 		document.addEventListener('visibilitychange', () => {
 			if (document.hidden && dlg.open) setPaused(true)
 		})
+
+		// Arriving from a shared link opens that story. A link to a story that has
+		// since been removed just lands on the homepage.
+		const wanted = new URLSearchParams(location.search).get('story')
+		if (wanted) {
+			const i = stories.findIndex((s) => s.id === wanted)
+			if (i >= 0) open(i); else setUrl(null)
+		}
 	})()
 </script>
 {% endif %}

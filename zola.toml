@@ -183,6 +183,8 @@ x_recipient_id = ""
 # duration = 8                  # optional, seconds
 # link = "/blog/some-post/"     # optional button under the caption
 # link_text = "Read the post"
+# id = "server-setup"           # optional, the share link is /?story=<id>;
+#                               # defaults to the file name without extension
 
 [[extra.stories]]
 image = "stories/nuclear-cooling-tower-steam.mp4"
