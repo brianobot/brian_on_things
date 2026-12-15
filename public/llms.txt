@@ -157,6 +157,7 @@ Nov 2022 – Sep 2023 · Windsor, Canada · Remote
 
 ## Posts: Advent of Code
 
+- [Advent of Code Day Six - 2026](https://brianobot.tech/blog/advent-of-code-2026-day-six/) (2026-12-15): Explainer for day six's puzzles, walking through my approach step by step, with my Python solution linked on GitHub
 - [Advent of Code Day Five - 2026](https://brianobot.tech/blog/advent-of-code-2026-day-five/) (2026-12-09): Explainer for day five's puzzles, walking through my approach step by step in pseudocode, with my Python solution linked on GitHub
 - [Advent of Code Day Three - 2026](https://brianobot.tech/blog/advent-of-code-2026-day-three/) (2026-12-04): Explainer for day three's puzzles, walking through my approach step by step in pseudocode, with my Python and Rust solutions linked on GitHub
 - [Advent of Code Day Two - 2026](https://brianobot.tech/blog/advent-of-code-2026-day-two/) (2026-12-03): Explainer for day two's puzzles, walking through my approach step by step in pseudocode, with my Python solution linked on GitHub
