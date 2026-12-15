@@ -195,7 +195,10 @@ html:has(.story-viewer[open]) { overflow: hidden; }
 .story-btn svg { width: 1.4rem; height: 1.4rem; }
 .story-btn:hover { background: rgb(255 255 255 / 0.12); }
 .story-btn:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
-.story-pause { margin-left: auto; }
+.story-share { margin-left: auto; }
+.story-share .i-check,
+.story-viewer.copied .story-share .i-share { display: none; }
+.story-viewer.copied .story-share .i-check { display: block; }
 .story-pause .i-play,
 .story-viewer.paused .story-pause .i-pause { display: none; }
 .story-viewer.paused .story-pause .i-play { display: block; }

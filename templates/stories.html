@@ -1,0 +1,16 @@
+{% extends "_base.html" %}
+{# Share links for stories point here (/stories/?story=<id>) so link previews on
+   social media get this page's title and description rather than the
+   homepage's. Visitors are sent straight on to the homepage, whose story
+   viewer opens the story named in ?story=. Crawlers don't run the script,
+   so they read the tags above it. #}
+
+{% block title %}{{ page.extra.seo_title | default(value=page.title) }}{% endblock title %}
+
+{% block head %}
+<script>location.replace({{ (get_url(path="/") ~ "/") | json_encode | safe }} + location.search)</script>
+{% endblock head %}
+
+{% block main %}
+<p><a href="{{ get_url(path='/') }}">Watch Brian's stories on the homepage</a></p>
+{% endblock main %}
