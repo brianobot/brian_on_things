@@ -15,6 +15,7 @@
 !*.css
 !*.jpeg
 !*.jpg
+!*.gif
 !*.webp
 !*.html
 !*.yml
@@ -31,9 +32,6 @@
 !*og-default.jpg
 !*robots.txt
 !*llms.txt
-!*square-scan.gif
-!*dijkstra.gif
-!*knapsack-dp.gif
 !*_llms_body.txt
 !*llms-full.txt
 
