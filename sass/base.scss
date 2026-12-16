@@ -585,7 +585,7 @@ html.dark .prose-links { --link: 210 95% 72%; }
 	border-radius: var(--radius-xl);
 }
 
-/* An image with a -light copy (see templates/_content.html): show the one for this theme */
+/* An image with a -light or -dark copy (see templates/_content.html): show the one for this theme */
 html.dark .prose .img-light,
 html:not(.dark) .prose .img-dark { display: none; }
 
