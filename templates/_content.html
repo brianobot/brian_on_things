@@ -1,13 +1,36 @@
-{#- Renders `html` (a page's Markdown output) with images below the fold lazy-loaded, so a post
-    with several figures doesn't download them all before the reader gets there. An image that
-    opens the article (within the first ~2000 characters, e.g. a cover) stays eager: it is usually
-    the largest thing on screen at first paint, and lazy-loading it would delay that paint.
+{#- Renders `html` (a page's Markdown output) with two changes to its images.
+
+    Lazy loading: images below the fold are lazy-loaded, so a post with several figures doesn't
+    download them all before the reader gets there. An image that opens the article (within the
+    first ~2000 characters, e.g. a cover) stays eager: it is usually the largest thing on screen at
+    first paint, and lazy-loading it would delay that paint.
+
+    Light variants: if the page folder holds `name-light.ext` next to `name.ext`, an image of
+    `name.ext` is followed by its light copy, and `.img-dark` / `.img-light` (sass/base.scss) show
+    the one that fits the theme. Both are lazy, so the hidden one is not downloaded.
+
     Zola writes Markdown images as `<img src=…>`, and `<` inside code blocks is escaped, so
     splitting on "<img " only ever touches real images. -#}
 {%- set parts = html | split(pat="<img ") -%}
 {%- for part in parts -%}
 	{%- if loop.first -%}{{ part | safe }}
-	{%- elif loop.index == 2 and parts | first | length < 2000 -%}<img decoding="async" {{ part | safe }}
-	{%- else -%}<img loading="lazy" decoding="async" {{ part | safe }}
+	{%- else -%}
+		{%- set_global light_from = "" -%}
+		{%- set_global light_to = "" -%}
+		{%- set attrs = part | split(pat=">") | first -%}
+		{%- for asset in page.assets | default(value=[]) -%}
+			{%- set file = asset | split(pat="/") | last -%}
+			{%- if "-light." in file -%}
+				{%- set original = file | replace(from="-light.", to=".") -%}
+				{%- if ("/" ~ original ~ '"') in attrs or ('"' ~ original ~ '"') in attrs -%}
+					{%- set_global light_from = original ~ '"' -%}
+					{%- set_global light_to = file ~ '"' -%}
+				{%- endif -%}
+			{%- endif -%}
+		{%- endfor -%}
+		{%- if light_to -%}<img class="img-dark" loading="lazy" decoding="async" {{ attrs | safe }}><img class="img-light" loading="lazy" decoding="async" {{ part | replace(from=light_from, to=light_to) | safe }}
+		{%- elif loop.index == 2 and parts | first | length < 2000 -%}<img decoding="async" {{ part | safe }}
+		{%- else -%}<img loading="lazy" decoding="async" {{ part | safe }}
+		{%- endif -%}
 	{%- endif -%}
 {%- endfor -%}
