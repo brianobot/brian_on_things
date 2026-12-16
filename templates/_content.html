@@ -5,8 +5,9 @@
     first ~2000 characters, e.g. a cover) stays eager: it is usually the largest thing on screen at
     first paint, and lazy-loading it would delay that paint.
 
-    Light variants: if the page folder holds `name-light.ext` next to `name.ext`, an image of
-    `name.ext` is followed by its light copy, and `.img-dark` / `.img-light` (sass/base.scss) show
+    Theme variants: if the page folder holds `name-light.ext` next to `name.ext`, the original is
+    the dark version; if it holds `name-dark.ext`, the original is the light one. An image of
+    `name.ext` is then followed by that copy, and `.img-dark` / `.img-light` (sass/base.scss) show
     the one that fits the theme. Both are lazy, so the hidden one is not downloaded.
 
     Zola writes Markdown images as `<img src=…>`, and `<` inside code blocks is escaped, so
@@ -15,20 +16,25 @@
 {%- for part in parts -%}
 	{%- if loop.first -%}{{ part | safe }}
 	{%- else -%}
-		{%- set_global light_from = "" -%}
-		{%- set_global light_to = "" -%}
+		{%- set_global copy_from = "" -%}
+		{%- set_global copy_to = "" -%}
+		{%- set_global copy_theme = "" -%}
 		{%- set attrs = part | split(pat=">") | first -%}
 		{%- for asset in page.assets | default(value=[]) -%}
 			{%- set file = asset | split(pat="/") | last -%}
-			{%- if "-light." in file -%}
-				{%- set original = file | replace(from="-light.", to=".") -%}
-				{%- if ("/" ~ original ~ '"') in attrs or ('"' ~ original ~ '"') in attrs -%}
-					{%- set_global light_from = original ~ '"' -%}
-					{%- set_global light_to = file ~ '"' -%}
+			{%- for theme in ["light", "dark"] -%}
+				{%- set suffix = "-" ~ theme ~ "." -%}
+				{%- if suffix in file -%}
+					{%- set original = file | replace(from=suffix, to=".") -%}
+					{%- if ("/" ~ original ~ '"') in attrs or ('"' ~ original ~ '"') in attrs -%}
+						{%- set_global copy_from = original ~ '"' -%}
+						{%- set_global copy_to = file ~ '"' -%}
+						{%- set_global copy_theme = theme -%}
+					{%- endif -%}
 				{%- endif -%}
-			{%- endif -%}
+			{%- endfor -%}
 		{%- endfor -%}
-		{%- if light_to -%}<img class="img-dark" loading="lazy" decoding="async" {{ attrs | safe }}><img class="img-light" loading="lazy" decoding="async" {{ part | replace(from=light_from, to=light_to) | safe }}
+		{%- if copy_to -%}<img class="img-{% if copy_theme == "light" %}dark{% else %}light{% endif %}" loading="lazy" decoding="async" {{ attrs | safe }}><img class="img-{{ copy_theme }}" loading="lazy" decoding="async" {{ part | replace(from=copy_from, to=copy_to) | safe }}
 		{%- elif loop.index == 2 and parts | first | length < 2000 -%}<img decoding="async" {{ part | safe }}
 		{%- else -%}<img loading="lazy" decoding="async" {{ part | safe }}
 		{%- endif -%}
