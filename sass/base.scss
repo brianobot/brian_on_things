@@ -37,6 +37,12 @@
 	--radius-md: 0.375rem;
 }
 
+/* set for one frame while the theme toggles (templates/_base.html) so every
+   colour flips at once instead of transitioning behind the page background */
+html.theme-switching *,
+html.theme-switching *::before,
+html.theme-switching *::after { transition: none !important; }
+
 html.dark {
 	--background: 240 20.54% 5.2%;
 	--foreground: 0 0% 98%;

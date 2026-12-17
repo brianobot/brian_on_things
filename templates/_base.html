@@ -327,10 +327,16 @@
 		const order = ['system', 'light', 'dark']
 		const media = window.matchMedia('(prefers-color-scheme: dark)')
 
+		// Hover transitions on cards, pills and links would otherwise animate the
+		// colour swap a beat behind the instant page background, which flickers.
+		const root = document.documentElement
 		const apply = (theme) => {
 			const dark = theme === 'dark' || (theme === 'system' && media.matches)
-			document.documentElement.classList.toggle('dark', dark)
+			root.classList.add('theme-switching')
+			root.classList.toggle('dark', dark)
 			darkBtn.dataset.theme = theme
+			void root.offsetWidth // commit the new colours with transitions still off
+			requestAnimationFrame(() => root.classList.remove('theme-switching'))
 		}
 
 		apply(localStorage.getItem('theme') || 'system')
