@@ -17,8 +17,8 @@
 	<div id="content-header">
 		<h1>{{ page.title }}</h1>
 		<p class="muted page-description">
-			Two of the best animated works of the last decade, and I can't settle it on my own.
-			Which one has the better animation? Pick one, and if you feel like it, tell me why.
+			Two of the biggest films of the season, and I can't settle it on my own.
+			Which is the better film? Pick one, then give me your critical take on both.
 		</p>
 	</div>
 
@@ -27,26 +27,26 @@
 	      data-email="{{ fb_email }}" novalidate>
 
 		<fieldset class="poll-choices">
-			<legend class="sr-only">Which has the better animation?</legend>
+			<legend class="sr-only">Which is the better film?</legend>
 
-			<label class="poll-card poll-arcane">
-				<input type="radio" name="vote" value="Arcane" required>
-				<img class="poll-art" src="{{ get_url(path=page.path ~ 'arcane-poster.webp', trailing_slash=false) }}" alt="" width="900" height="1333" decoding="async">
+			<label class="poll-card poll-doom">
+				<input type="radio" name="vote" value="Avengers: Doomsday" required>
+				<img class="poll-art" src="{{ get_url(path=page.path ~ 'doomsday-poster.webp', trailing_slash=false) }}" alt="" width="497" height="617" decoding="async">
 				<span class="poll-body">
-					<span class="poll-title">Arcane</span>
-					<span class="poll-sub">Painted textures, moody light, every frame a canvas</span>
+					<span class="poll-title">Avengers: Doomsday</span>
+					<span class="poll-sub">Avengers, X-Men and the Fantastic Four against Doctor Doom</span>
 				</span>
 				<span class="poll-check" aria-hidden="true"></span>
 			</label>
 
 			<span class="poll-vs" aria-hidden="true">vs</span>
 
-			<label class="poll-card poll-spidey">
-				<input type="radio" name="vote" value="Spider-Man: Into the Spider-Verse">
-				<img class="poll-art" src="{{ get_url(path=page.path ~ 'spider-verse-poster.webp', trailing_slash=false) }}" alt="" width="454" height="675" decoding="async">
+			<label class="poll-card poll-dune">
+				<input type="radio" name="vote" value="Dune: Part Three">
+				<img class="poll-art" src="{{ get_url(path=page.path ~ 'dune-poster.webp', trailing_slash=false) }}" alt="" width="900" height="1125" decoding="async">
 				<span class="poll-body">
-					<span class="poll-title" data-text="Into the Spider-Verse">Into the Spider-Verse</span>
-					<span class="poll-sub">Comic-book halftones, offset colour, animation on twos</span>
+					<span class="poll-title">Dune: Part Three</span>
+					<span class="poll-sub">Villeneuve's desert epic reaches its conclusion</span>
 				</span>
 				<span class="poll-check" aria-hidden="true"></span>
 			</label>
@@ -54,11 +54,11 @@
 		<p class="field-error" id="poll-vote-error" role="alert"></p>
 
 		<div class="field">
-			<label for="poll-reason">Why? <span class="optional">(optional)</span></label>
-			<p class="field-hint" id="poll-reason-hint">A scene, a style choice, a feeling. One line is plenty.</p>
-			<textarea id="poll-reason" name="reason" rows="4" maxlength="4000"
+			<label for="poll-reason">Your critical evaluation <span class="optional">(optional)</span></label>
+			<p class="field-hint" id="poll-reason-hint">Weigh both films: story, direction, performances, visuals, score and pacing. What worked, what didn't, and why did one land better for you?</p>
+			<textarea id="poll-reason" name="evaluation" rows="8" maxlength="8000"
 			          aria-describedby="poll-reason-hint"
-			          placeholder="e.g. The way the light hits every frame&hellip;"></textarea>
+			          placeholder="e.g. Dune's sound design carries scenes the script doesn't, but&hellip;"></textarea>
 		</div>
 
 		<div class="field">
@@ -70,7 +70,7 @@
 			<label for="poll-gotcha">Leave this empty</label>
 			<input id="poll-gotcha" type="text" name="_gotcha" tabindex="-1" autocomplete="off">
 		</div>
-		<input type="hidden" name="_subject" value="Poll: Arcane vs Spider-Verse">
+		<input type="hidden" name="_subject" value="Poll: Doomsday vs Dune">
 
 		<div class="form-actions">
 			<button type="submit" class="pill-link form-submit">
@@ -92,7 +92,7 @@
 {% block scripts %}
 <script>
 (() => {
-	const KEY = 'poll:arcane-vs-spiderverse'
+	const KEY = 'poll:doomsday-vs-dune'
 	const form = document.getElementById('poll-form')
 	const status = document.getElementById('poll-status')
 	const thanks = document.getElementById('poll-thanks')
@@ -108,6 +108,8 @@
 
 	// a returning visitor sees their earlier pick instead of a blank form
 	let saved = null
+	// forget the vote from the previous poll (Arcane vs Spider-Verse)
+	try { localStorage.removeItem('poll:arcane-vs-spiderverse') } catch {}
 	try { saved = localStorage.getItem(KEY) } catch {}
 	if (saved) showThanks(saved)
 
@@ -146,12 +148,12 @@
 		// no form service configured: hand off to the visitor's mail app
 		if (!form.getAttribute('action')) {
 			const parts = ['My vote: ' + vote]
-			const reason = data.get('reason').trim()
+			const reason = data.get('evaluation').trim()
 			const name = data.get('name').trim()
-			if (reason) parts.push('Why:\n' + reason)
+			if (reason) parts.push('Critical evaluation:\n' + reason)
 			if (name) parts.push('— ' + name)
 			location.href = 'mailto:' + form.dataset.email +
-				'?subject=' + encodeURIComponent('Poll: Arcane vs Spider-Verse') +
+				'?subject=' + encodeURIComponent('Poll: Doomsday vs Dune') +
 				'&body=' + encodeURIComponent(parts.join('\n\n'))
 			remember()
 			status.textContent = 'Opening your email app…'

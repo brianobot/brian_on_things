@@ -1,6 +1,6 @@
 +++
-title = "Arcane or Spider-Verse?"
-description = "Which has the better animation: Arcane or Spider-Man: Into the Spider-Verse? Cast your vote, and tell me why if you like."
+title = "Doomsday or Dune?"
+description = "Which is the better film: Avengers: Doomsday or Dune: Part Three? Cast your vote and give me your critical evaluation of both."
 template = "poll.html"
 
 [extra]

@@ -95,9 +95,9 @@
 	transition: transform 0.6s ease;
 }
 
-/* crop to the faces, away from the posters' own title text */
-.poll-arcane .poll-art { object-position: 50% 22%; }
-.poll-spidey .poll-art { object-position: 50% 30%; }
+/* crop toward the faces, away from the posters' own title text */
+.poll-doom .poll-art { object-position: 50% 20%; }
+.poll-dune .poll-art { object-position: 66% 45%; }
 
 .poll-card:hover .poll-art { transform: scale(1.04); }
 
@@ -109,35 +109,33 @@
 	background: linear-gradient(to top, rgb(0 0 0 / 0.88) 0%, rgb(0 0 0 / 0.55) 28%, transparent 55%);
 }
 
-.poll-arcane .poll-title {
-	font-family: Georgia, "Times New Roman", serif;
-	font-weight: 700;
-	letter-spacing: 0.06em;
+.poll-doom .poll-title {
 	text-transform: uppercase;
-	color: #f1cf86;
+	letter-spacing: 0.02em;
+	color: #d8f5ff;
+	text-shadow: 0 0 14px rgb(0 200 255 / 0.55), 0 2px 8px rgb(0 0 0 / 0.7);
+}
+
+.poll-dune .poll-title {
+	font-weight: 500;
+	letter-spacing: 0.18em;
+	text-transform: uppercase;
+	color: #f4d9a6;
 	text-shadow: 0 2px 10px rgb(0 0 0 / 0.6);
 }
 
-.poll-spidey .poll-title {
-	font-style: italic;
-	text-transform: uppercase;
-	letter-spacing: -0.01em;
-	text-shadow: -3px 0 0 #00e5ff, 3px 0 0 #ff2bd6;
-}
+.poll-doom:hover .poll-title { animation: poll-surge 0.6s ease-out 1; }
 
-.poll-spidey:hover .poll-title { animation: poll-glitch 0.45s steps(2) 1; }
-
-@keyframes poll-glitch {
-	0% { text-shadow: -3px 0 0 #00e5ff, 3px 0 0 #ff2bd6; transform: translateX(0); }
-	33% { text-shadow: 4px 1px 0 #00e5ff, -4px -1px 0 #ff2bd6; transform: translateX(-2px); }
-	66% { text-shadow: -5px 0 0 #00e5ff, 2px 1px 0 #ff2bd6; transform: translateX(2px); }
-	100% { text-shadow: -3px 0 0 #00e5ff, 3px 0 0 #ff2bd6; transform: translateX(0); }
+@keyframes poll-surge {
+	0% { text-shadow: 0 0 14px rgb(0 200 255 / 0.55), 0 2px 8px rgb(0 0 0 / 0.7); }
+	40% { text-shadow: 0 0 26px rgb(90 255 140 / 0.9), 0 2px 8px rgb(0 0 0 / 0.7); }
+	100% { text-shadow: 0 0 14px rgb(0 200 255 / 0.55), 0 2px 8px rgb(0 0 0 / 0.7); }
 }
 
 @media (prefers-reduced-motion: reduce) {
 	.poll-card, .poll-card:hover { transition: none; transform: none; }
 	.poll-card:hover .poll-art { transform: none; }
-	.poll-spidey:hover .poll-title { animation: none; }
+	.poll-doom:hover .poll-title { animation: none; }
 }
 
 /* ---- the rest of the form ------------------------------------------------- */

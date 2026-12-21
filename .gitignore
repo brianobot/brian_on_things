@@ -26,6 +26,9 @@
 !static/model-viewer/LICENSE
 # story videos only; keep other .mp4s out of the repo
 !static/stories/*.mp4
+# branded share copies (scripts/story_shares.py) and the scripts themselves
+!static/stories/share/*.mp4
+!scripts/*.py
 
 !*Brian_Obot_Resume.pdf
 !*brian-obot-resume.pdf
