@@ -1,0 +1,18 @@
+{#- Interactive: the 8 symmetries of a square grid (4 rotations, 4 mirrors), applied to a grid of
+    lights. Click a transform and the grid animates to its new place; dashed rings stay where the
+    lights started. Callable from any post's Markdown:
+
+    {{ <symmetries rows="2 9 4/5 6 1/7 8 3" probe="1" caption="…" /> }}
+
+    rows     the grid, top row first, rows split by "/", IDs by spaces. The bottom-left light sits at
+             (0, 0), x grows to the right and y grows upwards; wires join grid neighbours.
+    probe    optional light whose coordinates the readout follows (default: the light right of the
+             corner, one row up)
+    caption  optional <figcaption>
+
+    Behaviour lives in static/grid-symmetries.js, which templates/post.html loads only on pages
+    whose content holds "sym-figure". Styles: "grid symmetries" in sass/post.scss. Everything stays
+    on one line so Markdown never wraps pieces of it in <p>. -#}
+{% component symmetries(rows, probe="", caption="") %}
+<figure class="sym-figure" data-rows="{{ rows }}" data-probe="{{ probe }}"><div class="sym-buttons" role="group" aria-label="Grid symmetries"><button class="sym-btn" data-t="0" aria-pressed="true"><code>(x, y)</code><span>do nothing</span></button><button class="sym-btn" data-t="1" aria-pressed="false"><code>(−y, x)</code><span>rotate 90° ↺</span></button><button class="sym-btn" data-t="2" aria-pressed="false"><code>(−x, −y)</code><span>rotate 180°</span></button><button class="sym-btn" data-t="3" aria-pressed="false"><code>(y, −x)</code><span>rotate 90° ↻</span></button><button class="sym-btn" data-t="4" aria-pressed="false"><code>(−x, y)</code><span>mirror ↔</span></button><button class="sym-btn" data-t="5" aria-pressed="false"><code>(x, −y)</code><span>mirror ↕</span></button><button class="sym-btn" data-t="6" aria-pressed="false"><code>(y, x)</code><span>mirror on /</span></button><button class="sym-btn" data-t="7" aria-pressed="false"><code>(−y, −x)</code><span>mirror on \</span></button></div><div class="sym-plot"></div><div class="sym-readout" aria-live="polite"></div><noscript><p class="sym-noscript">This interactive grid needs JavaScript.</p></noscript>{% if caption %}<figcaption>{{ caption }}</figcaption>{% endif %}</figure>
+{% endcomponent symmetries %}

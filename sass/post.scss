@@ -206,6 +206,69 @@
 	color: hsl(var(--muted-foreground));
 }
 
+/* --- grid symmetries ----------------------------------------------------------
+   Markup: templates/components/symmetries.html, drawing: static/grid-symmetries.js. */
+.sym-figure {
+	margin: 1.5rem 0;
+	padding: 1rem;
+	border: 1px solid hsl(var(--border));
+	border-radius: var(--radius-xl);
+}
+.sym-buttons { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5rem; }
+.sym-btn {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 0.125rem;
+	padding: 0.5rem 0.25rem;
+	border: 1px solid hsl(var(--border));
+	border-radius: var(--radius-md);
+	background-color: transparent;
+	color: hsl(var(--foreground));
+	font: inherit;
+	cursor: pointer;
+	transition: background-color 0.15s, border-color 0.15s;
+}
+.sym-figure .sym-btn code { padding: 0; border: 0; background: none; font-size: 0.95rem; font-weight: 600; color: inherit; }
+.sym-btn span { font-size: 0.75rem; color: hsl(var(--muted-foreground)); }
+.sym-btn:hover { background-color: hsl(var(--muted)); }
+.sym-btn[aria-pressed=true] { border-color: hsl(var(--primary)); background-color: hsl(var(--primary) / 0.12); }
+.sym-btn:focus-visible { outline: 2px solid hsl(var(--primary)); outline-offset: 2px; }
+.sym-plot { max-width: 26rem; margin: 1rem auto 0; }
+.sym-svg { display: block; width: 100%; height: auto; }
+.sym-gridline { stroke: hsl(var(--border)); stroke-width: 1; }
+.sym-axis { stroke: hsl(var(--muted-foreground)); stroke-width: 1.5; }
+.sym-tick { fill: hsl(var(--muted-foreground)); font-size: 15px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+.sym-ghost { fill: none; stroke: hsl(var(--muted-foreground) / 0.6); stroke-width: 1.5; stroke-dasharray: 4 4; }
+.sym-ghost-wire { stroke: hsl(var(--muted-foreground) / 0.45); stroke-width: 1.5; stroke-dasharray: 4 4; }
+.sym-wire { stroke: hsl(var(--muted-foreground)); stroke-width: 4; }
+.sym-wire.sym-right { stroke: #3b82f6; stroke-width: 5; }
+.sym-wire.sym-up { stroke: #e09a24; stroke-width: 5; }
+.sym-node circle { fill: hsl(var(--background)); stroke: hsl(var(--muted-foreground)); stroke-width: 2.5; }
+.sym-node text { fill: hsl(var(--foreground)); font-size: 18px; font-weight: 600; }
+.sym-corner circle { fill: hsl(217 91% 60% / 0.18); stroke: #3b82f6; }
+.sym-readout {
+	margin-top: 0.75rem;
+	font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+	font-size: 0.875rem;
+	line-height: 1.7;
+}
+.sym-readout div { display: flex; flex-wrap: wrap; column-gap: 0.6rem; }
+.sym-readout div:first-child { column-gap: 1.5rem; }
+.sym-readout span { white-space: nowrap; }
+.sym-right-text { color: #3b82f6; }
+.sym-up-text { color: #c98512; }
+html.dark .sym-up-text { color: #e8a83a; }
+.sym-figure figcaption, .sym-noscript {
+	margin-top: 0.5rem;
+	font-size: 0.875rem;
+	text-align: center;
+	color: hsl(var(--muted-foreground));
+}
+@media (max-width: 560px) {
+	.sym-buttons { grid-template-columns: repeat(2, 1fr); }
+}
+
 /* --- reader notes (inside the feedback card) ---------------------------------
    Markup: _reader_notes.html, behaviour: _reader_notes_script.html. The add button,
    composer and floating pill are moved to <body> by the script. */
@@ -296,9 +359,10 @@
 .rn-divider { height: 1px; margin: 0.25rem 0; background-color: hsl(var(--border)); }
 
 /* mouse: the + in the right margin, and count squares beside blocks that have notes */
+/* below the sticky header (z-index 30), so they slide under it and its menu */
 .rn-plus, .rn-marker {
 	position: absolute;
-	z-index: 40;
+	z-index: 20;
 	display: flex;
 	align-items: center;
 	justify-content: center;
