@@ -326,12 +326,19 @@
 		// ---- mouse: the + in the right margin --------------------------------------------------
 		if (mouse) {
 			let current = null, frame = 0, lastX = 0, lastY = 0
+			const header = document.querySelector('.header')
 
 			function track() {
 				frame = 0
 				if (!composer.hidden) return
 				const col = content.getBoundingClientRect()
 				const overPlus = plusBtn.matches(':hover')
+				// never over the sticky header or its open mobile menu
+				if (header && (header.classList.contains('expanded') || lastY <= header.getBoundingClientRect().bottom)) {
+					plusBtn.hidden = true
+					current = null
+					return
+				}
 				// only react while the pointer is over the article column or its right margin
 				if (!overPlus && (lastX < col.left - 24 || lastX > col.right + SIZE + 40 || lastY < col.top || lastY > col.bottom)) {
 					plusBtn.hidden = true

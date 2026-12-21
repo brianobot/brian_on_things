@@ -97,6 +97,11 @@
 		})
 	</script>
 {% endif %}
+{#- Grid symmetries: the `symmetries` component (templates/components/symmetries.html) is drawn
+    and animated by a small script, loaded only on pages that use it. -#}
+{% if "sym-figure" in page.content %}
+	<script src="{{ get_url(path="grid-symmetries.js", trailing_slash=false) }}" defer></script>
+{% endif %}
 {% endblock head %}
 
 {% block main %}
