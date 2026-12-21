@@ -163,6 +163,8 @@ html:has(.story-viewer[open]) { overflow: hidden; }
 }
 
 .story-head {
+	position: relative;
+	z-index: 2;
 	display: flex;
 	align-items: center;
 	gap: 0.6rem;
@@ -195,7 +197,29 @@ html:has(.story-viewer[open]) { overflow: hidden; }
 .story-btn svg { width: 1.4rem; height: 1.4rem; }
 .story-btn:hover { background: rgb(255 255 255 / 0.12); }
 .story-btn:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
-.story-share { margin-left: auto; }
+.story-share { margin-left: auto; position: relative; }
+.story-share-tip {
+	position: absolute;
+	top: calc(100% + 0.375rem);
+	right: 0;
+	padding: 0.25rem 0.5rem;
+	border-radius: var(--radius-md);
+	background-color: rgb(0 0 0 / 0.78);
+	color: #fff;
+	font-size: 0.75rem;
+	white-space: nowrap;
+	opacity: 0;
+	pointer-events: none;
+	transition: opacity 0.2s;
+}
+.story-viewer.share-preparing .story-share-tip,
+.story-viewer.share-ready .story-share-tip { opacity: 1; }
+.story-viewer.share-preparing .story-share svg { animation: story-share-pulse 0.9s ease-in-out infinite; }
+.story-viewer.share-ready .story-share { box-shadow: 0 0 0 2px rgb(255 255 255 / 0.85); border-radius: 999px; }
+@keyframes story-share-pulse { 50% { opacity: 0.3; } }
+@media (prefers-reduced-motion: reduce) {
+	.story-viewer.share-preparing .story-share svg { animation: none; opacity: 0.5; }
+}
 .story-share .i-check,
 .story-viewer.copied .story-share .i-share { display: none; }
 .story-viewer.copied .story-share .i-check { display: block; }

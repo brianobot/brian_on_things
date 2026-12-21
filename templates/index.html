@@ -158,6 +158,7 @@
 			<button class="story-btn story-share" type="button" aria-label="Share this story">
 				<svg class="i-share" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.6a1 1 0 0 1 .7.3l4 4a1 1 0 0 1-1.4 1.4L13 6v9a1 1 0 1 1-2 0V6L8.7 8.3a1 1 0 0 1-1.4-1.4l4-4a1 1 0 0 1 .7-.3M5 11a1 1 0 0 1 1 1v6.5c0 .3.2.5.5.5h11c.3 0 .5-.2.5-.5V12a1 1 0 1 1 2 0v6.5a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 18.5V12a1 1 0 0 1 1-1"/></svg>
 				<svg class="i-check" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M19.7 6.3a1 1 0 0 1 0 1.4l-10 10a1 1 0 0 1-1.4 0l-5-5a1 1 0 1 1 1.4-1.4L9 15.6l9.3-9.3a1 1 0 0 1 1.4 0"/></svg>
+				<span class="story-share-tip" aria-hidden="true"></span>
 			</button>
 			<button class="story-btn story-pause" type="button" aria-label="Pause">
 				<svg class="i-pause" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h3v14H7zm7 0h3v14h-3z"/></svg>
@@ -180,6 +181,8 @@
 	</div>
 </dialog>
 
+{#- Branded share copies made by scripts/story_shares.py; a story without one shares as a link -#}
+{% set story_shares = load_data(path="static/stories/share/manifest.toml", required=false) %}
 <script type="application/json" id="storyData">[
 {% for s in config.extra.stories %}	{
 		"id": {{ s.id | default(value=s.image | split(pat="/") | last | split(pat=".") | first) | json_encode | safe }},
@@ -190,7 +193,13 @@
 		"date": {{ s.date | default(value="") | json_encode | safe }},
 		"link": {{ s.link | default(value="") | json_encode | safe }},
 		"link_text": {{ s.link_text | default(value="") | json_encode | safe }},
-		"duration": {{ s.duration | default(value=0) }}
+		"duration": {{ s.duration | default(value=0) }},
+		"share": {% if story_shares and story_shares.shares and s.image in story_shares.shares %}{% set sh = story_shares.shares[s.image] %}{
+			"file": {{ get_url(path=sh.file) | json_encode | safe }},
+			"type": {{ sh.type | json_encode | safe }},
+			"name": {{ sh.file | split(pat="/") | last | json_encode | safe }},
+			"v": {{ sh.hash | json_encode | safe }}
+		}{% else %}null{% endif %}
 	}{% if not loop.last %},{% endif %}
 {% endfor %}]</script>
 {% endif %}
@@ -279,6 +288,7 @@
 			index = i
 			const s = stories[i]
 			setUrl(s)
+			dlg.classList.remove('share-preparing', 'share-ready')
 			barEls.forEach((b, n) => {
 				b.classList.toggle('done', n < i)
 				b.classList.remove('active')
@@ -395,13 +405,73 @@
 		}
 		ring.addEventListener('click', () => open(0))
 
+		// Phones that can share files get the story's branded share copy (scripts/story_shares.py):
+		// in WhatsApp Status, Instagram and the like it plays there, badged with the site. The link
+		// rides along as the caption. Everything else shares or copies the link, as before.
+		const canShareFiles = (() => {
+			try { return !!(navigator.canShare && navigator.canShare({ files: [new File([''], 'x.jpg', { type: 'image/jpeg' })] })) } catch (e) { return false }
+		})()
+		const shareFiles = new Map()   // story id -> Promise<File>
+		const readyFiles = new Map()   // story id -> File, once downloaded
+		const shareFile = (s) => {
+			if (!shareFiles.has(s.id)) {
+				shareFiles.set(s.id, fetch(s.share.file + '?v=' + s.share.v)
+					.then((r) => { if (!r.ok) throw new Error(r.status); return r.blob() })
+					.then((b) => {
+						const f = new File([b], s.share.name, { type: s.share.type })
+						readyFiles.set(s.id, f)
+						return f
+					})
+					.catch((e) => { shareFiles.delete(s.id); throw e }))
+			}
+			return shareFiles.get(s.id)
+		}
+		const shareTip = shareBtn.querySelector('.story-share-tip')
+		const setShareState = (state) => {
+			dlg.classList.toggle('share-preparing', state === 'preparing')
+			dlg.classList.toggle('share-ready', state === 'ready')
+			shareTip.textContent = state === 'preparing' ? 'Preparing…' : state === 'ready' ? 'Tap again to share' : ''
+			shareBtn.setAttribute('aria-label', state === 'preparing' ? 'Preparing the story to share'
+				: state === 'ready' ? 'Story ready: share it' : 'Share this story')
+		}
+		// start the download a moment early: the press lands before the click
+		shareBtn.addEventListener('pointerdown', () => {
+			const s = stories[index]
+			if (canShareFiles && s.share) shareFile(s).catch(() => {})
+		})
+
 		// Share sheet on phones; elsewhere copy the link and flash a tick
 		let copiedTimer = 0
+		let pausedBeforeShare = null   // kept across the "tap again" step, so playback resumes as it was
 		shareBtn.addEventListener('click', async () => {
 			const s = stories[index]
 			const url = storyUrl(s)
-			const wasPaused = paused
+			if (pausedBeforeShare === null || !dlg.classList.contains('share-ready')) pausedBeforeShare = paused
+			const wasPaused = pausedBeforeShare
 			setPaused(true)
+			if (canShareFiles && s.share) {
+				// A share sheet has to open straight from the tap. If the file wasn't downloaded yet,
+				// the browser may refuse after the wait; then the next tap shares it at once.
+				let file = readyFiles.get(s.id)
+				const waited = !file
+				if (waited) {
+					setShareState('preparing')
+					try { file = await shareFile(s) } catch (e) { file = null }
+				}
+				if (file && navigator.canShare({ files: [file] })) {
+					try {
+						await navigator.share({ files: [file], text: (s.title ? s.title + '\n' : '') + url })
+						setShareState('')
+						if (dlg.open) setPaused(wasPaused)
+						return
+					} catch (e) {
+						if (e.name === 'NotAllowedError' && waited) { setShareState('ready'); return }
+						setShareState('')
+						if (e.name === 'AbortError') { if (dlg.open) setPaused(wasPaused); return }
+					}
+				}
+				setShareState('')
+			}
 			try {
 				if (navigator.share) {
 					await navigator.share({ title: s.title || s.caption || document.title, url })
@@ -421,6 +491,7 @@
 
 		dlg.addEventListener('close', () => {
 			loadToken++
+			dlg.classList.remove('share-preparing', 'share-ready')
 			setUrl(null)
 			setLoading(false)
 			if (video) { video.pause(); video = null }

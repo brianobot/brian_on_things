@@ -1,0 +1,8 @@
+# Written by scripts/story_shares.py; read by templates/index.html. Don't edit by hand.
+[shares]
+"stories/nuclear-cooling-tower-steam.mp4" = { file = "stories/share/nuclear-cooling-tower-steam.mp4", type = "video/mp4", hash = "5ec0bc1df52ad2d7" }
+"stories/github-wrapped-2026.webp" = { file = "stories/share/github-wrapped-2026.jpg", type = "image/jpeg", hash = "d88d6a36ea507708" }
+"stories/particles-when-no-one-is-looking.mp4" = { file = "stories/share/particles-when-no-one-is-looking.mp4", type = "video/mp4", hash = "85d840cdc2e1283c" }
+"stories/night-flight-city-lights.mp4" = { file = "stories/share/night-flight-city-lights.mp4", type = "video/mp4", hash = "ac970650b9e7969e" }
+"stories/sunset-over-the-rooftops.webp" = { file = "stories/share/sunset-over-the-rooftops.jpg", type = "image/jpeg", hash = "57533da82eed804b" }
+"stories/street-from-the-car-window.webp" = { file = "stories/share/street-from-the-car-window.jpg", type = "image/jpeg", hash = "c45f04a2cdd634ef" }

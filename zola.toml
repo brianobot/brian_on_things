@@ -185,6 +185,13 @@ x_recipient_id = ""
 # link_text = "Read the post"
 # id = "server-setup"           # optional, the share link is /?story=<id>;
 #                               # defaults to the file name without extension
+# credit = "@someone"          # optional: someone else's clip; the share copy says "via @someone"
+# share_file = false            # optional: share this one as a link only, never as a file
+#
+# Sharing: on phones the share button sends a branded copy of the story (corner badge with the
+# avatar and site, plus an end card on videos), so it plays in WhatsApp Status and the like.
+# After adding or changing a story, run `make story-shares` to (re)build those copies in
+# static/stories/share/. A story without a copy just shares its link.
 
 [[extra.stories]]
 image = "stories/nuclear-cooling-tower-steam.mp4"
@@ -193,6 +200,7 @@ alt = "Steam rising from a nuclear cooling tower into a clear blue sky above gum
 date = "2026-12-15"
 link = "https://www.instagram.com/reel/DeNAHHDxVZG/"
 link_text = "Watch on Instagram"
+credit = "@nuclearinsider"
 
 [[extra.stories]]
 image = "stories/github-wrapped-2026.webp"
@@ -210,6 +218,7 @@ alt = "A scientist in a lab coat walks into a lab, captioned: particles for no r
 date = "2026-11-28"
 link = "https://www.instagram.com/reel/DgQEqapo1fO/"
 link_text = "Via @sciencebasednerding"
+credit = "@sciencebasednerding"
 
 [[extra.stories]]
 image = "stories/night-flight-city-lights.mp4"
