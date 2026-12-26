@@ -1,7 +1,7 @@
 +++
 title = "Advent of Code Day Seven - 2026"
 date = 2026-12-21
-description = "Explainer for day seven's puzzles, walking through my approach step by step in Python, with my Python and Rust solution linked on GitHub"
+description = "Explainer for day seven's puzzles, I built a simple Interpreter for the program, walking through my approach step by step in Python, with my Python and Rust solution linked on GitHub"
 draft = false
 
 [extra]
