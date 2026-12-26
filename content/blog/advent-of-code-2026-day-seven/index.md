@@ -1,7 +1,7 @@
 +++
 title = "Advent of Code Day Seven - 2026"
 date = 2026-12-21
-description = "Explainer for day seven's puzzles, I built a simple Interpreter for the program, walking through my approach step by step in Python, with my Python and Rust solution linked on GitHub"
+description = "Explainer for day seven's puzzles, I built a simple Interpreter for the puzzle, walking through my approach step by step in Python, with my Python and Rust solution linked on GitHub"
 draft = false
 
 [extra]
@@ -332,6 +332,6 @@ print(program_state['SHOVEL'])
 ```
 
 ## Conclusion
-If you want to see the actual code, you can find [my solution on GitHub](https://github.com/brianobot/advent-of-code-solutions/tree/master/_2026).
+If you want to see the actual code, you can find [my solution on GitHub](https://github.com/brianobot/advent-of-code-solutions/tree/master/_2026/).
 
 Merry Christmas 🎉✨
