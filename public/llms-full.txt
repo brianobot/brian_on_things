@@ -263,7 +263,7 @@ Know a team that's hiring a Python, Rust or backend engineer? Put me forward.
 - Published: 2026-12-21
 - Author: Brian Obot
 - Reading time: 12 min
-- Summary: Explainer for day seven's puzzles, walking through my approach step by step in Python, with my Python and Rust solution linked on GitHub
+- Summary: Explainer for day seven's puzzles, I built a simple Interpreter for the puzzle, walking through my approach step by step in Python, with my Python and Rust solution linked on GitHub
 
 ## Introduction
 This post is part of my [Advent of Code 2026 series](https://brianobot.tech/blog/advent-of-code-2026/). Before committing to this article, I hope you, the reader, have solved or attempted the [puzzle](https://adventofcode.com/2026/day/7) and are using this article as additional learning material to see how I went about solving mine. Whatever the case, happy reading 🎉.
@@ -586,7 +586,7 @@ print(program_state['SHOVEL'])
 ```
 
 ## Conclusion
-If you want to see the actual code, you can find [my solution on GitHub](https://github.com/brianobot/advent-of-code-solutions/tree/master/_2026).
+If you want to see the actual code, you can find [my solution on GitHub](https://github.com/brianobot/advent-of-code-solutions/tree/master/_2026/).
 
 Merry Christmas 🎉✨
 
