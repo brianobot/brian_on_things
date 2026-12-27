@@ -244,7 +244,7 @@ $$ C = \frac{(A + B)}{2} $$&lt;/p&gt;
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-16 z-l-i z-d-16 z-d-i&quot;&gt;print&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-4&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;z-l-14 z-l-i z-d-10 z-d-i&quot;&gt;program_state&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-4&quot;&gt;[&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;&amp;#39;&lt;/span&gt;&lt;span class=&quot;z-l-5 z-l-i z-d-7 z-d-i&quot;&gt;SHOVEL&lt;/span&gt;&lt;span class=&quot;z-l-5 z-d-7&quot;&gt;&amp;#39;&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-4&quot;&gt;]&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-4&quot;&gt;)&lt;/span&gt;&lt;/span&gt;
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h2 id=&quot;conclusion&quot;&gt;Conclusion&lt;/h2&gt;
-&lt;p&gt;If you want to see the actual code, you can find &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://github.com/brianobot/advent-of-code-solutions/tree/master/_2026&quot;&gt;my solution on GitHub&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;If you want to see the actual code, you can find &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://github.com/brianobot/advent-of-code-solutions/tree/master/_2026/&quot;&gt;my solution on GitHub&lt;/a&gt;.&lt;/p&gt;
 &lt;p&gt;Merry Christmas 🎉✨&lt;/p&gt;
 </content>
         

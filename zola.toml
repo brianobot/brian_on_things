@@ -73,9 +73,16 @@ headline = "Software Engineer · Python & Rust Developer"
 occupations = ["Software Engineer", "Python Developer", "Rust Developer", "Product Engineer"]
 
 bio = """
-I build tools for the web and write about what I learn along the way - mostly Maths, Physics,
-backend and low level software engineering stuffs. I am becoming quite fond of bytes and the internals of softwares.
-I also occasionally write on movies, books, arts and random stuff.
+I build tools for the web and write about what I learn along the way, mostly maths, physics,
+backend and low level software engineering stuff. I am becoming quite fond of bytes and the internals of software.
+
+I work primarily on backend and low-level systems in the Python and Rust programming languages, building the safe, reliable parts that 
+connect larger software systems: high-throughput APIs, data pipelines and services that need to stay up. Right now I'm building 
+ReadPulse, a web service monitor that alerts the moment an endpoint stops answering or answers slowly.
+
+On this blog, you'll find practical guides to Python, Rust, FastAPI and plain-language explainers on maths, computer
+science and physics, from nuclear fission to quantum entanglement. Outside code, I write about movies, books, arts and whatever 
+else has my attention.
 """
 # Topics you write about / know: becomes Person.knowsAbout in the home page's
 # structured data, which helps Google tie you and this site to these subjects.

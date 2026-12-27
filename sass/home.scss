@@ -378,6 +378,25 @@ html:has(.story-viewer[open]) { overflow: hidden; }
 	color: hsl(var(--muted-foreground));
 }
 
+/* From 640px the header sits in a row: avatar left, identity left-aligned beside it, lined up
+   with the left edge of .home-content (same widths as below). Phones keep the centred stack. */
+@media (min-width: 640px) {
+	.home-header {
+		flex-direction: row;
+		gap: 2.5rem;
+		width: 100%;
+		margin-inline: auto;
+		margin-bottom: 3rem;
+	}
+	.home-header .avatar { height: 9.5rem; width: 9.5rem; }
+	.home-header .identity { align-items: flex-start; gap: 0.9rem; }
+	.home-header .identity .headline { text-align: left; }
+	.home-header .socials { justify-content: flex-start; gap: 0.6rem 1.4rem; }
+}
+
+@media (min-width: 768px) { .home-header { width: 80%; } }
+@media (min-width: 1024px) { .home-header { width: 83.333%; } }
+
 .pill-row {
 	display: flex;
 	flex-wrap: wrap;
