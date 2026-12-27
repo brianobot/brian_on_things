@@ -30,11 +30,11 @@
 			<legend class="sr-only">Which is the better film?</legend>
 
 			<label class="poll-card poll-doom">
-				<input type="radio" name="vote" value="Avengers: Doomsday" required>
-				<img class="poll-art" src="{{ get_url(path=page.path ~ 'doomsday-poster.webp', trailing_slash=false) }}" alt="" width="497" height="617" decoding="async">
+				<input type="radio" name="vote" value="Avengers: Doomsday" required aria-labelledby="poll-doom-title poll-doom-sub">
+				<img class="poll-art" src="{{ get_url(path=page.path ~ 'doomsday-poster.webp', trailing_slash=false) }}" alt="Avengers: Doomsday film poster" width="497" height="617" decoding="async">
 				<span class="poll-body">
-					<span class="poll-title">Avengers: Doomsday</span>
-					<span class="poll-sub">Avengers, X-Men and the Fantastic Four against Doctor Doom</span>
+					<span class="poll-title" id="poll-doom-title">Avengers: Doomsday</span>
+					<span class="poll-sub" id="poll-doom-sub">Avengers, X-Men and the Fantastic Four against Doctor Doom</span>
 				</span>
 				<span class="poll-check" aria-hidden="true"></span>
 			</label>
@@ -42,11 +42,11 @@
 			<span class="poll-vs" aria-hidden="true">vs</span>
 
 			<label class="poll-card poll-dune">
-				<input type="radio" name="vote" value="Dune: Part Three">
-				<img class="poll-art" src="{{ get_url(path=page.path ~ 'dune-poster.webp', trailing_slash=false) }}" alt="" width="900" height="1125" decoding="async">
+				<input type="radio" name="vote" value="Dune: Part Three" aria-labelledby="poll-dune-title poll-dune-sub">
+				<img class="poll-art" src="{{ get_url(path=page.path ~ 'dune-poster.webp', trailing_slash=false) }}" alt="Dune: Part Three film poster" width="900" height="1125" decoding="async">
 				<span class="poll-body">
-					<span class="poll-title">Dune: Part Three</span>
-					<span class="poll-sub">Villeneuve's desert epic reaches its conclusion</span>
+					<span class="poll-title" id="poll-dune-title">Dune: Part Three</span>
+					<span class="poll-sub" id="poll-dune-sub">Villeneuve's desert epic reaches its conclusion</span>
 				</span>
 				<span class="poll-check" aria-hidden="true"></span>
 			</label>

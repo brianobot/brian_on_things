@@ -155,7 +155,10 @@
 	<div class="story-frame">
 		<div class="story-bars" aria-hidden="true"></div>
 		<div class="story-head">
-			<img class="story-head-avatar" src="{{ get_url(path=config.extra.avatar) }}" alt="" width="32" height="32">
+			{# decorative (the name sits beside it), so a background image rather than an <img>:
+			   minify_html turns alt="" into a bare `alt`, which SEO checkers report as missing #}
+			<span class="story-head-avatar" aria-hidden="true"
+			      style="background-image: url('{{ get_url(path=config.extra.avatar) }}')"></span>
 			<span class="story-head-name">{{ author }}</span>
 			<time class="story-head-time"></time>
 			<button class="story-btn story-share" type="button" aria-label="Share this story">

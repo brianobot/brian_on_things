@@ -5,6 +5,8 @@
 	<meta http-equiv="X-UA-Compatible" content="IE=edge">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<link rel="icon" href="{{ get_url(path='favicon.webp') }}" type="image/webp">
+	{# iOS home-screen icon: 180x180, opaque (iOS fills transparency with black). Made from favicon.webp #}
+	<link rel="apple-touch-icon" href="{{ get_url(path='apple-touch-icon.png') }}">
 
 	<title>{% block title %}{{ config.extra.home_title | default(value=config.title) }}{% endblock title %}</title>
 
