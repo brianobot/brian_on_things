@@ -818,6 +818,8 @@
 		const COL = 3            /* drift heightmap resolution, px */
 		const MIN_GUTTER = 120   /* margins narrower than this get no drift */
 		let W, H, dpr, flakes = [], heights, gutters = [], maxPile, dark
+		const SNOWMEN_AFTER = 300   /* seconds on the page before the first snowman forms */
+		let elapsed = 0, snowmen = []
 
 		const isDark = () => (dark = document.documentElement.classList.contains('dark'))
 		new MutationObserver(isDark).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] })
@@ -846,10 +848,11 @@
 			gutters = left >= MIN_GUTTER && right >= MIN_GUTTER
 				? [[0, left - 16], [r.right + 16, W]] : []
 			heights = new Float32Array(Math.ceil(W / COL) + 1)
-			maxPile = Math.min(200, H * 0.25)
+			maxPile = Math.min(400, H * 0.4)
 
 			const n = Math.round(Math.min(110, (W * H) / 16000))
 			flakes = Array.from({ length: n }, () => spawn({}, false))
+			placeSnowmen()
 		}
 
 		/* the margin (if any) that x falls in, with its outer screen edge: drifts lean against that edge */
@@ -892,6 +895,12 @@
 					if (diff > steep) { const m = (diff - steep) / 2; heights[o] -= m; heights[n] += m }
 				}
 			}
+			/* one light blur pass rounds off ledges and kinks */
+			for (let k = i0 + 1, prev = heights[i0]; k < i1; k++) {
+				const cur = heights[k]
+				heights[k] = 0.25 * prev + 0.5 * cur + 0.25 * heights[k + 1]
+				prev = cur
+			}
 			for (let k = i0; k <= i1; k++) heights[k] = Math.min(heights[k], cap(k * COL))
 		}
 
@@ -925,9 +934,81 @@
 			}
 		}
 
+		/* one snowman per margin, two in wide ones, each partway up its drift; they form one after another */
+		function placeSnowmen() {
+			snowmen = []
+			for (const g of gutters) {
+				const left = g[0] === 0, w = g[1] - g[0]
+				for (const [k, u] of (w > 340 ? [0.45, 0.68] : [0.55]).entries()) {
+					snowmen.push({
+						x: left ? u * g[1] : W - u * (W - g[0]),
+						size: k ? 0.75 : 1,
+						dir: left ? 1 : -1,   /* faces the content */
+						at: SNOWMEN_AFTER + snowmen.length * 15,
+					})
+				}
+			}
+		}
+
+		const ease = (a, b, p) => { const q = Math.max(0, Math.min(1, (p - a) / (b - a))); return 1 - (1 - q) ** 3 }
+
+		function drawSnowman(m) {
+			const p = (elapsed - m.at) / 3   /* 0 → 1 over three seconds */
+			if (p <= 0) return
+			/* the snow under a snowman is packed into a level patch, which keeps rising with the drift */
+			const a = Math.round((m.x - 14 * m.size) / COL), b = Math.round((m.x + 14 * m.size) / COL)
+			let sum = 0
+			for (let k = a; k <= b; k++) sum += heights[k] || 0
+			const level = sum / (b - a + 1)
+			for (let k = a; k <= b; k++) if (k >= 0 && k < heights.length) heights[k] = level
+			const ground = H - level + 3 * m.size
+			ctx.save()
+			ctx.translate(m.x, ground)
+			ctx.scale(m.size, m.size)
+			ctx.globalAlpha = ease(0, 0.15, p)
+
+			/* the three balls roll into place bottom first */
+			const balls = [[0, -12, 13, 0, 0.4], [0, -33, 9.5, 0.3, 0.7], [0, -48, 7, 0.6, 0.9]]
+			for (const [x, y, r, a, b] of balls) {
+				const e = ease(a, b, p)
+				if (!e) continue
+				const g = ctx.createRadialGradient(x - r * 0.35, y - r * 0.4, r * 0.1, x, y, r)
+				g.addColorStop(0, '#fff')
+				g.addColorStop(1, dark ? '#cfdbe9' : '#dde7f1')
+				ctx.fillStyle = g
+				ctx.strokeStyle = dark ? 'rgba(255,255,255,0.4)' : 'rgba(110,145,180,0.5)'
+				ctx.lineWidth = 1
+				ctx.beginPath(); ctx.arc(x, y, r * e, 0, Math.PI * 2); ctx.fill(); ctx.stroke()
+			}
+
+			const d = ease(0.85, 1, p)   /* then the details */
+			if (d) {
+				ctx.globalAlpha = d
+				/* stick arms */
+				ctx.strokeStyle = '#6b4a2f'; ctx.lineWidth = 1.6; ctx.lineCap = 'round'
+				ctx.beginPath()
+				ctx.moveTo(-8, -35); ctx.lineTo(-21, -44); ctx.moveTo(-17, -41); ctx.lineTo(-20, -48)
+				ctx.moveTo(8, -35); ctx.lineTo(21, -42); ctx.moveTo(17, -40); ctx.lineTo(22, -46)
+				ctx.stroke()
+				/* scarf, matching the Santa hat on the brand */
+				ctx.strokeStyle = '#d42e2e'; ctx.lineWidth = 3
+				ctx.beginPath(); ctx.moveTo(-6.5, -41.5); ctx.quadraticCurveTo(0, -38.5, 6.5, -41.5); ctx.stroke()
+				ctx.beginPath(); ctx.moveTo(-3 * m.dir, -40); ctx.lineTo(-5 * m.dir, -31); ctx.stroke()
+				/* coal eyes and buttons */
+				ctx.fillStyle = '#1d232b'
+				for (const [x, y, r] of [[-2.4 + m.dir, -50, 1.1], [2.4 + m.dir, -50, 1.1], [0, -36, 1.2], [0, -30, 1.2], [0, -18, 1.4]]) {
+					ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill()
+				}
+				/* carrot nose, pointing towards the content */
+				ctx.fillStyle = '#f08a24'
+				ctx.beginPath(); ctx.moveTo(m.dir, -48.5); ctx.lineTo(m.dir * 8, -47); ctx.lineTo(m.dir, -46); ctx.closePath(); ctx.fill()
+			}
+			ctx.restore()
+		}
+
 		let t = 0, last = performance.now()
 		function frame(now) {
-			const dt = Math.min(3, (now - last) / 16.7); last = now; t += 0.01 * dt
+			const dt = Math.min(3, (now - last) / 16.7); last = now; t += 0.01 * dt; elapsed += dt * 16.7 / 1000
 			ctx.clearRect(0, 0, W, H)
 			const wind = Math.sin(t * 0.7) * 0.25
 			ctx.fillStyle = dark ? '#fff' : 'hsl(205, 45%, 72%)'
@@ -939,7 +1020,7 @@
 				const i = Math.round(f.x / COL)
 				const ground = H - (heights[i] || 0)
 				if (f.y >= ground - f.r) {
-					if (cap(f.x) > 0) settle(i, f.r * 12)
+					if (cap(f.x) > 0) settle(i, f.r * 36)
 					spawn(f, true); continue
 				}
 				/* over the content there is no drift: flakes fade out in the last stretch instead */
@@ -948,6 +1029,7 @@
 				ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2); ctx.fill()
 			}
 			ctx.globalAlpha = 1
+			for (const m of snowmen) drawSnowman(m)
 			drawDrift()
 			requestAnimationFrame(frame)
 		}
