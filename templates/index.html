@@ -609,7 +609,7 @@
 			gutters = left >= MIN_GUTTER && right >= MIN_GUTTER
 				? [[0, left - 16], [r.right + 16, W]] : []
 			heights = new Float32Array(Math.ceil(W / COL) + 1)
-			maxPile = Math.min(400, H * 0.4)
+			maxPile = Math.min(600, H * 0.6)
 
 			const n = Math.round(Math.min(110, (W * H) / 16000))
 			flakes = Array.from({ length: n }, () => spawn({}, false))
@@ -645,6 +645,8 @@
 			   smoothly from the corner */
 			const i0 = Math.max(0, Math.floor(g[0] / COL)), i1 = Math.min(heights.length - 1, Math.ceil(g[1] / COL))
 			const leftWall = g[0] === 0
+			/* a tall drift in a narrow margin needs a steeper face near the corner to reach full height */
+			const steepest = Math.max(3.5, 2.2 * maxPile * COL / (g[1] - g[0]))
 			for (let pass = 0; pass < 8; pass++) {
 				for (let s = 0; s < i1 - i0; s++) {
 					const o = leftWall ? i0 + s : i1 - s       /* nearer the screen edge */
@@ -652,15 +654,17 @@
 					const diff = heights[o] - heights[n]
 					if (diff < 0) { heights[o] -= diff / 2; heights[n] += diff / 2 }
 					/* low snow lies nearly flat, higher up it can stand steeper: a concave slope like a real drift */
-					const steep = 0.5 + 3.5 * Math.min(1, heights[o] / maxPile)
+					const steep = 0.5 + steepest * Math.min(1, heights[o] / maxPile)
 					if (diff > steep) { const m = (diff - steep) / 2; heights[o] -= m; heights[n] += m }
 				}
 			}
-			/* one light blur pass rounds off ledges and kinks */
-			for (let k = i0 + 1, prev = heights[i0]; k < i1; k++) {
-				const cur = heights[k]
-				heights[k] = 0.25 * prev + 0.5 * cur + 0.25 * heights[k + 1]
-				prev = cur
+			/* a few light blur passes round off ledges, lumps and kinks */
+			for (let pass = 0; pass < 3; pass++) {
+				for (let k = i0 + 1, prev = heights[i0]; k < i1; k++) {
+					const cur = heights[k]
+					heights[k] = 0.25 * prev + 0.5 * cur + 0.25 * heights[k + 1]
+					prev = cur
+				}
 			}
 			for (let k = i0; k <= i1; k++) heights[k] = Math.min(heights[k], cap(k * COL))
 		}
@@ -781,7 +785,7 @@
 				const i = Math.round(f.x / COL)
 				const ground = H - (heights[i] || 0)
 				if (f.y >= ground - f.r) {
-					if (cap(f.x) > 0) settle(i, f.r * 36)
+					if (cap(f.x) > 0) settle(i, f.r * 60)
 					spawn(f, true); continue
 				}
 				/* over the content there is no drift: flakes fade out in the last stretch instead */
