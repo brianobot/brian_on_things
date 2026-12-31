@@ -298,7 +298,7 @@
 		<footer class="footer">
 			<div class="footer-inner">
 				<div class="footer-meta">
-					<span>&copy; {{ now() | date(format='%Y') }} {{ config.extra.author | default(value='Brian Obot') }}</span>
+					<span>&copy; {{ now() | date(format='%Y', timezone='Africa/Lagos') }} {{ config.extra.author | default(value='Brian Obot') }}</span>
 					<a href="{{ get_url(path='atom.xml', trailing_slash=false) }}">RSS feed</a>
 				</div>
 			</div>
