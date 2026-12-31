@@ -176,6 +176,7 @@ Nov 2022 – Sep 2023 · Windsor, Canada · Remote
 
 ## Posts: Engineering, tools and career
 
+- [2026 Wrapped](https://brianobot.tech/blog/2026-wrapped/) (2026-12-31): Looking back on 2026: the noise that faded, the people who didn't, and why life is still precious.
 - [What I Learned (and Wish I'd Done Differently) at TechCabal's Moonshot](https://brianobot.tech/blog/what-i-learned-at-techcabals-moonshot-2026/) (2026-11-01): Lessons from my first TechCabal Moonshot after moving to Lagos: the sessions, the exhibition floor, the people, and three things I'd do differently next time.
 - [Learning Technical Skills in the Age of SI](https://brianobot.tech/blog/learning-technical-skills-in-the-age-of-si/) (2026-10-17): Why learn technical skills when AI writes code faster? My case for mastery in the age of super intelligence, and what chess teaches us about deep understanding.
 - [Zed: The Text Editor Reimagined for the Modern Developer](https://brianobot.tech/blog/zed-the-text-editor-reimagined-for-the-modern-developer/) (2025-11-05): A guide to setting up the Zed editor: why it's worth trying, how it compares with VS Code, installing the Zed CLI, choosing a theme and learning key bindings.
