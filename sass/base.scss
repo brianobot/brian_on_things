@@ -139,20 +139,6 @@ html.dark .header.not-top { background-color: hsl(var(--muted)); }
 
 .header.not-top .brand { margin-inline-start: 0.5rem; }
 
-/* Seasonal Santa hat on the brand's first letter ([extra].festive) */
-.brand.festive { position: relative; }
-
-.santa-hat {
-	position: absolute;
-	left: -0.24em;
-	top: -0.3em;
-	width: 1.1em;
-	height: auto;
-	transform: rotate(-14deg);
-	pointer-events: none;
-	filter: drop-shadow(0 1px 1px rgb(0 0 0 / 0.15));
-}
-
 .header-end {
 	display: flex;
 	align-items: center;

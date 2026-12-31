@@ -462,14 +462,3 @@ html:has(.story-viewer[open]) { overflow: hidden; }
 /* "+N" and "More" skill tags link to the resume's Skills section */
 a.tag-more { text-decoration: none; transition: color 0.15s, border-color 0.15s; }
 a.tag-more:hover, a.tag-more:focus-visible { color: hsl(var(--primary)); border-color: hsl(var(--primary) / 0.5); }
-
-/* Seasonal snow ([extra].festive): drawn on a fixed canvas by the script in index.html.
-   Below the sticky header (z-index 30), never catches clicks. */
-.snow {
-	position: fixed;
-	inset: 0;
-	width: 100%;
-	height: 100%;
-	z-index: 20;
-	pointer-events: none;
-}
