@@ -2,7 +2,7 @@
 title = "Advent of Code Day Eight - 2026"
 date = 2026-12-30
 description = "Explainer for day eight's puzzles, I built a simple Interpreter for the puzzle, walking through my approach step by step in Python, with my Python and Rust solution linked on GitHub"
-draft = false
+draft = true
 
 [extra]
 seo_title = "Advent of Code Day Eight - 2026"
